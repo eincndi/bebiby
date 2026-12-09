@@ -247,6 +247,27 @@ body.has-mbar .cl-launch{bottom:86px}
 @keyframes tin{from{opacity:0;transform:translateX(-14px)}}
 @keyframes tdrive{0%,100%{left:calc(var(--p) + 5%)}50%{left:calc(var(--p) + 24%)}}
 @media (max-width:640px){form[data-f=track]{grid-template-columns:1fr!important}.trk2 .nd{width:40px;height:40px}.trk-line{top:18px}.trk2 li{font-size:12px}.trk-truck{top:-30px}}
+.tscene{margin:18px 0 6px;border-radius:20px;overflow:hidden;background:#FFF6EF}
+.tscene svg{display:block;width:100%;height:auto}
+.tscene figcaption{padding:10px 16px 12px;font-size:14px;font-weight:700;color:var(--brn);background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
+.tscene *{transform-box:fill-box}
+.sc-c{animation:scroll 70s linear infinite}.sc-1{animation:scroll 34s linear infinite}.sc-2{animation:scroll 15s linear infinite}.sc-3{animation:sdash .7s linear infinite}
+@keyframes scroll{to{transform:translateX(-640px)}}@keyframes sdash{to{transform:translateX(-40px)}}
+.sc-truck{animation:sbump .35s ease-in-out infinite alternate}@keyframes sbump{to{transform:translateY(-1.5px)}}
+.sc-wh{transform-origin:center;animation:sspin .5s linear infinite}@keyframes sspin{to{transform:rotate(360deg)}}
+.sc-puff{transform-origin:center;animation:spuff 1.1s ease-out infinite}.sc-puff.b{animation-delay:.55s}
+@keyframes spuff{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-34px,-10px) scale(1.8)}}
+.sc-rl{stroke-dasharray:var(--l) 400;stroke-dashoffset:var(--l);animation:sline .5s var(--d) ease-out forwards}@keyframes sline{to{stroke-dashoffset:0}}
+.sc-ok{transform-origin:center;animation:spop .5s 1.3s cubic-bezier(.2,1.6,.4,1) both}@keyframes spop{from{transform:scale(0)}}
+.sc-bub{transform-origin:left bottom;animation:spop .5s 1.7s cubic-bezier(.2,1.6,.4,1) both,sfloat 2.4s 2.3s ease-in-out infinite}@keyframes sfloat{50%{transform:translateY(-4px)}}
+.sc-all{animation:sall 5s ease-in-out infinite}@keyframes sall{0%{opacity:0}6%,92%{opacity:1}100%{opacity:0}}
+.sc-drop{animation:sdrop 5s ease-in-out infinite}@keyframes sdrop{0%{transform:translateY(-120px)}28%,100%{transform:translateY(0)}}
+.sc-lid{animation:slid 5s ease-in-out infinite}@keyframes slid{0%,34%{transform:translateY(-70px);opacity:0}48%,100%{transform:translateY(0);opacity:1}}
+.sc-rib{transform-origin:top;animation:srib 5s ease-in-out infinite}@keyframes srib{0%,50%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}
+.sc-bow{transform-origin:center;animation:sbow 5s ease-in-out infinite}@keyframes sbow{0%,58%{transform:scale(0)}68%{transform:scale(1.15)}74%,100%{transform:scale(1)}}
+.sc-heart{animation:sheart 5s ease-out infinite}@keyframes sheart{0%,72%{opacity:0;transform:translateY(6px)}78%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.sc-door{transform-origin:left;animation:sdoor 4.5s ease-in-out infinite}@keyframes sdoor{0%,18%{transform:scaleX(1)}34%,78%{transform:scaleX(.22)}94%,100%{transform:scaleX(1)}}
+.sc-hh{opacity:0;animation:shh 2.7s var(--d) ease-out infinite}@keyframes shh{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
 /* PANEL */
 .pn{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:#FBF8F5}
 .pn aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
