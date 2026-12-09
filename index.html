@@ -1075,7 +1075,8 @@ en:{title:'Track my order',lead:'Enter your order number and the phone number yo
  why:'We ask so that nobody can use your points just by typing your number.'}};
 const K_=()=>TK[L()];
 S.track=null;
-const fmtDate=s=>{try{return new Date(s).toLocaleString(L()==='en'?'en-GB':L()==='ru'?'ru-RU':'az-AZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return s}};
+const MON={az:['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],ru:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const fmtDate=s=>{const d=new Date(s);if(isNaN(d))return s||'';return `${d.getDate()} ${MON[L()][d.getMonth()]}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function trackCard(o){const K=K_(),T=T_();const flow=['new','ok','ship','done'];const at=k=>{const e=(o.log||[]).filter(x=>x.st===k).pop();return e?fmtDate(e.at):''};
  const cur=o.status==='cancel'?-1:flow.indexOf(o.status);
  return `<div class="card" style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:24px">#${o.no}</h2><span class="mut" style="font-size:14px">${fmtDate(o.created_at)}${o.gift?' · '+K.gift:''}</span></div>
