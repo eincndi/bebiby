@@ -1122,7 +1122,7 @@ ${o.status==='cancel'?`<p class="st" style="background:#FCE9E4;color:var(--red);
 <div style="display:flex;justify-content:space-between;padding-top:8px;font-size:18px;font-weight:800"><span>${T.tot}</span><span>${money(+o.tot)}</span></div><p class="mut" style="font-size:14px;margin:10px 0 0">${(T.payM[o.pay]||[o.pay==='someone'?T.someone:o.pay])[0]}</p></div>`}
 const TICON={new:'bag',ok:'check',ship:'truck',done:'home'};
 function trackLine(flow,cur,K,at){const p=Math.max(0,cur)/(flow.length-1)*100;
- return `<div class="trk2" style="--p:${p}%" role="img" aria-label="${K.st[flow[cur]]||''}"><div class="trk-line"><i></i>${flow[cur]==='ship'?`<span class="trk-truck">${ic('truck',20)}</span>`:''}</div>
+ return `<div class="trk2" style="--p:${p}%" role="img" aria-label="${K.st[flow[cur]]||''}"><div class="trk-line"><i></i></div>
 <ol>${flow.map((k,i)=>{const fin=cur===flow.length-1,dn=i<cur||(fin&&i===cur);return `<li class="${dn?'done':''} ${i===cur&&!fin?'cur':''} ${fin&&i===cur?'fin':''}" style="--d:${(.25+i*.32).toFixed(2)}s"><span class="nd">${ic(dn?'check':TICON[k],20,'currentColor',2)}</span><b>${K.st[k]}</b><small>${i<=cur?at(k):''}</small></li>`}).join('')}</ol></div>`}
 function viewTrack(no){const K=K_(),f=Object.assign({no:'',tel:(D.me&&D.me.tel?'+'+D.me.tel:'+994 ')},S.trackForm||{});if(no)f.no=no;
  if(no&&(!S.track||S.track.no!=no)&&!S.trackAuto){S.trackAuto=true;const mine=(D.myOrders||[]).find(x=>x.no==no);const tel=mine?mine.tel:(D.me&&D.me.key?D.me.tel:null);if(tel)setTimeout(()=>doTrack(no,tel),0)}
