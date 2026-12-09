@@ -250,7 +250,7 @@ body.has-mbar .cl-launch{bottom:86px}
 .tscene{margin:18px 0 6px;border-radius:20px;overflow:hidden;background:#FFF6EF}
 .tscene svg{display:block;width:100%;height:auto}
 .tscene figcaption{padding:10px 16px 12px;font-size:14px;font-weight:700;color:var(--brn);background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
-.tscene *{transform-box:fill-box}
+.sc-wh,.sc-puff,.sc-ok,.sc-bub,.sc-rib,.sc-bow,.sc-door,.sc-sign,.sc-hh,.sc-heart{transform-box:fill-box}
 .sc-c{animation:scroll 70s linear infinite}.sc-1{animation:scroll 34s linear infinite}.sc-2{animation:scroll 15s linear infinite}.sc-3{animation:sdash .7s linear infinite}
 @keyframes scroll{to{transform:translateX(-640px)}}@keyframes sdash{to{transform:translateX(-40px)}}
 .sc-truck{animation:sbump .35s ease-in-out infinite alternate}@keyframes sbump{to{transform:translateY(-1.5px)}}
@@ -268,6 +268,9 @@ body.has-mbar .cl-launch{bottom:86px}
 .sc-heart{animation:sheart 5s ease-out infinite}@keyframes sheart{0%,72%{opacity:0;transform:translateY(6px)}78%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 .sc-door{transform-origin:left;animation:sdoor 4.5s ease-in-out infinite}@keyframes sdoor{0%,18%{transform:scaleX(1)}34%,78%{transform:scaleX(.22)}94%,100%{transform:scaleX(1)}}
 .sc-hh{opacity:0;animation:shh 2.7s var(--d) ease-out infinite}@keyframes shh{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
+.sc-n{animation:scroll 6s linear infinite}.sc-sea{animation:ssea 5s linear infinite}@keyframes ssea{to{transform:translateX(-80px)}}
+.sc-speed{animation:sspeed .9s linear infinite}@keyframes sspeed{from{transform:translateX(40px);opacity:0}30%{opacity:1}to{transform:translateX(-60px);opacity:0}}
+.sc-sign{transform-origin:center bottom;animation:ssign 1.8s ease-in-out infinite}@keyframes ssign{50%{transform:rotate(-1.2deg)}}
 /* PANEL */
 .pn{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:#FBF8F5}
 .pn aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
