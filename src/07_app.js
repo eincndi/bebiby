@@ -124,7 +124,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.cartOpen||S.se
 function setSlide(){document.querySelectorAll('.slide').forEach((s,i)=>{s.setAttribute('aria-hidden',i!==S.slide);if(i!==S.slide)s.setAttribute('inert','');else s.removeAttribute('inert')});document.querySelectorAll('[data-slide]').forEach((b,i)=>b.setAttribute('aria-current',i===S.slide))}
 let auto;function restartAuto(){clearInterval(auto);auto=setInterval(()=>{if(document.hidden||!document.querySelector('.slide'))return;const h=document.querySelector('.hero .band');if(h&&h.matches(':hover'))return;S.slide=(S.slide+1)%activeSlides().length;setSlide()},6500)}
 /* boot */
-LOGO=LOGO_SVG;render();restartAuto();trackVisit();loadContent();adminInit();
+LOGO=LOGO_SVG;render();restartAuto();setTimeout(load3d,50);trackVisit();loadContent();adminInit();
 if(sb)sb.auth.onAuthStateChange((ev,sess)=>{if(ev==='SIGNED_IN'&&sess&&!S.admin)adminLoad(sess);if(ev==='SIGNED_OUT'){S.admin=false;rerender()}});
 function tryPop(){if(!D.popup.on||sessionStorage.getItem('bb-pop'))return;const h=location.hash||'#/';
  if(/^#\/(panel|sifaris|ok|hediyye\/gonder)/.test(h)||S.cartOpen||S.search||document.activeElement&&document.activeElement.matches('input,textarea,select')){setTimeout(tryPop,4000);return}
