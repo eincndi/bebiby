@@ -84,8 +84,8 @@ function seed(){
 let D=seed();
 D.orders=[];D.visits={};D.club=[];D.carts=[];D.codes=[];D.reviews=[];D.me=null;
 try{const c=JSON.parse(localStorage.getItem(KEY+'-c')||'null');if(c)Object.assign(D,c)}catch(e){}
-try{const l=JSON.parse(localStorage.getItem(KEY+'-l')||'null');if(l){D.lang=LANGS.includes(l.lang)?l.lang:'az';D.cart=l.cart||[];D.favs=l.favs||[];D.me=l.me||null}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY+'-l',JSON.stringify({lang:D.lang,cart:D.cart,favs:D.favs,me:D.me}))}catch(e){}if(typeof sync==='function')sync()};
+try{const l=JSON.parse(localStorage.getItem(KEY+'-l')||'null');if(l){D.lang=LANGS.includes(l.lang)?l.lang:'az';D.cart=l.cart||[];D.favs=l.favs||[];D.me=l.me||null;D.myOrders=l.myOrders||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-l',JSON.stringify({lang:D.lang,cart:D.cart,favs:D.favs,me:D.me,myOrders:D.myOrders||[]}))}catch(e){}if(typeof sync==='function')sync()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=()=>D.lang;
 const pr=id=>D.products.find(p=>p.id===id);

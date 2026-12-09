@@ -227,6 +227,11 @@ button.cl-row:hover{background:#FFFCF8}
 .cl-act{display:flex;gap:8px;padding:0 16px 16px 76px;align-items:center;flex-wrap:wrap}.cl-act .inp{flex:1;min-width:150px;padding:10px 12px}
 .cl-how{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14px}.cl-how p{margin:6px 0 0;color:var(--mut);line-height:1.55}
 body.has-mbar .cl-launch{bottom:86px}
+ol.trk{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ol.trk li{border-top:4px solid var(--line);padding-top:10px;font-size:14px;color:var(--mut)}
+ol.trk li.on{border-color:var(--brn);color:var(--txt)}ol.trk li.cur b{color:var(--brn)}
+ol.trk b{display:block;font-weight:800}ol.trk small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+@media (max-width:640px){form[data-f=track]{grid-template-columns:1fr!important}ol.trk{grid-template-columns:1fr 1fr}}
 /* PANEL */
 .pn{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:#FBF8F5}
 .pn aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
@@ -398,8 +403,8 @@ function seed(){
 let D=seed();
 D.orders=[];D.visits={};D.club=[];D.carts=[];D.codes=[];D.reviews=[];D.me=null;
 try{const c=JSON.parse(localStorage.getItem(KEY+'-c')||'null');if(c)Object.assign(D,c)}catch(e){}
-try{const l=JSON.parse(localStorage.getItem(KEY+'-l')||'null');if(l){D.lang=LANGS.includes(l.lang)?l.lang:'az';D.cart=l.cart||[];D.favs=l.favs||[];D.me=l.me||null}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY+'-l',JSON.stringify({lang:D.lang,cart:D.cart,favs:D.favs,me:D.me}))}catch(e){}if(typeof sync==='function')sync()};
+try{const l=JSON.parse(localStorage.getItem(KEY+'-l')||'null');if(l){D.lang=LANGS.includes(l.lang)?l.lang:'az';D.cart=l.cart||[];D.favs=l.favs||[];D.me=l.me||null;D.myOrders=l.myOrders||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-l',JSON.stringify({lang:D.lang,cart:D.cart,favs:D.favs,me:D.me,myOrders:D.myOrders||[]}))}catch(e){}if(typeof sync==='function')sync()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=()=>D.lang;
 const pr=id=>D.products.find(p=>p.id===id);
@@ -635,7 +640,7 @@ function header(){const n=cartN(),T=T_(),r=location.hash;
 <button class="cartbtn" id="cartBtn" data-a="cart" aria-label="${T.cart}, ${n}">${ic('bag',20,'#fff')}<span id="cartN">${n}</span></button></div></div>
 ${S.menu?`<nav class="w" style="padding-bottom:16px;display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:17px">${links.map(([h,x])=>`<a href="${h}" style="padding:12px 4px;border-bottom:1px solid var(--line)">${x}</a>`).join('')}<button class="btn line" data-a="search" style="margin-top:10px">${ic('search',18)} ${T.search}</button></nav>`:''}
 </header>`}
-function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/p/uz','#/club'],['#/suallar','#/suallar','#/suallar','#/suallar'],[waLink(T.waAsk),'#','#']];
+function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/p/uz','#/club'],['#/suallar','#/suallar','#/izle','#/suallar'],[waLink(T.waAsk),'#','#']];
  return `<footer class="ft"><div class="w"><div class="cols"><div><a href="#/" aria-label="bebiby" style="display:inline-block">${LOGO}</a><p class="mut" style="margin:16px 0 20px;font-size:15px;line-height:1.6;max-width:320px">${T.ftAbout}</p>
 <form class="nl" data-f="nl"><label class="sr" for="nl">${T.nlPh}</label><input id="nl" placeholder="${T.nlPh}" required><button class="btn sm" type="submit">${T.nlB}</button></form></div>
 ${T.ftCols.map(([h,l],i)=>`<div><p class="h">${h}</p>${l.map((x,j)=>`<a href="${hs[i][j]}" ${i===2&&j===0?'target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`).join('')}</div>
@@ -834,7 +839,7 @@ S.clubTab=0;S.clubOpen=false;S.clubOpenItem=null;
 function award_old(k,n,label){if(!D.me)return;D.me.done=D.me.done||{};D.me.hist=D.me.hist||[];if(k!=='shop'&&D.me.done[k])return;D.me.done[k]=1;D.me.pts+=n;D.me.hist.unshift({d:today(),k,n});const c=D.club.find(x=>x.tel===D.me.tel);if(c)c.pts=D.me.pts;save();toast(R_().earned(n))}
 function joinClub_old(tel){if(!D.me){D.me={tel,pts:0,done:{},hist:[]};D.club.unshift({tel,pts:0,d:today()})}const j=rw('join');if(j&&j.on)award('join',j.pts)}
 function clubBody(full){const R=R_(),me=D.me;const tab=S.clubTab;
- const head=me?`<div class="cl-bal"><span>${R.youHave}</span><b>${me.pts.toLocaleString('az-AZ')} <small>${R.bal}</small></b><span class="mut" style="font-size:12px">${R.rate} · ≈ ${money(me.pts/100)}</span></div>`:
+ const head=me&&!me.key?verifyForm():me?`<div class="cl-bal"><span>${R.youHave}</span><b>${me.pts.toLocaleString('az-AZ')} <small>${R.bal}</small></b><span class="mut" style="font-size:12px">${R.rate} · ≈ ${money(me.pts/100)}</span></div>`:
  `<form class="cl-join" data-f="cjoin"><p style="margin:0 0 10px;font-weight:800;color:var(--brn)">${R.joinFirst}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="sr" for="cjt">${R.tel}</label><input class="inp" id="cjt" type="tel" placeholder="+994 __ ___ __ __" required style="flex:1;min-width:160px"><button class="btn sm" type="submit">${R.joinCta}</button></div></form>`;
  const tabs=`<div class="cl-tabs" role="tablist">${R.tabs.map((x,i)=>`<button role="tab" aria-selected="${tab===i}" data-ctab="${i}">${x}</button>`).join('')}</div>`;
  let list='';
@@ -844,7 +849,7 @@ function clubBody(full){const R=R_(),me=D.me;const tab=S.clubTab;
  else list=D.redeems.filter(r=>r.on).map(r=>{const can=me&&me.pts>=r.cost;return `<div class="cl-item"><div class="cl-row" style="cursor:default"><span class="cl-ic">${ic('coin',22)}</span><span class="cl-tx"><b>${R.rd[r.k].replace(/\d+/,r.amt)}</b><small>${R.rdNote[r.k]} · ${r.cost.toLocaleString('az-AZ')} ${R.bal}</small></span><span class="cl-pts">${can?`<button class="btn sm" data-redeem="${r.k}">${R.get}</button>`:`<small class="mut" style="font-weight:700;text-align:right">${me?R.need(r.cost-me.pts):''}</small>`}</span></div></div>`}).join('')+
   `<div class="cl-how"><b>${R.how}</b><p>${R.howTxt}</p></div>`+(me&&(me.hist||[]).length?`<div class="cl-how"><b>${R.history}</b>${me.hist.slice(0,6).map(h=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>${h.k==='spend'?R.tabs[1]:(R.rw[h.k]||[h.k])[0]} · ${h.d.slice(5)}</span><b style="color:${h.n<0?'var(--red)':'#2E7D4F'}">${h.n>0?'+':''}${h.n}</b></div>`).join('')}</div>`:'');
  return head+tabs+`<div class="cl-list" role="tabpanel">${list}</div>`}
-function clubAction(r){const R=R_();if(!D.me)return `<div class="cl-act"><p class="mut" style="margin:0">${R.joinFirst}</p></div>`;
+function clubAction(r){const R=R_();if(!D.me||!D.me.key)return `<div class="cl-act"><p class="mut" style="margin:0">${R.joinFirst}</p></div>`;
  switch(r.k){
  case'shop':return `<div class="cl-act"><a class="btn sm" href="#/kolleksiya" data-a="closeClub">${T_().goShop}</a></div>`;
  case'ig':return `<div class="cl-act"><a class="btn sm" href="${esc(D.settings.ig)}" target="_blank" rel="noopener" data-igdone>${ic('ig',16,'#fff')} ${R.open}</a></div>`;
@@ -854,20 +859,20 @@ function clubAction(r){const R=R_();if(!D.me)return `<div class="cl-act"><p clas
  case'invite':{const link=`https://bebiby.com/?ref=${encodeURIComponent((D.me.tel||'').replace(/\D/g,'').slice(-4))}`;return `<div class="cl-act" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:8px"><input class="inp" readonly value="${link}" aria-label="${R.copyLink}"><button class="btn sm" data-copy="${link}">${R.copyLink}</button></div><small class="mut">${R.invNote}</small></div>`}
  }return ''}
 function clubDrawer(){const R=R_();return `<div class="drawer cl-drawer" data-a="closeClub"><div role="dialog" aria-modal="true" aria-labelledby="clT" data-stop><div class="cl-top"><h2 id="clT">${R.title}</h2><button class="ico" data-a="closeClub" aria-label="${T_().close}" style="color:#fff">${ic('x',22)}</button></div><div class="cl-in">${clubBody()}</div></div></div>`}
-function clubLauncher(){const R=R_();return `<button class="cl-launch" data-a="openClub" aria-label="${R.title}">${ic('coin',18)}<span>${R.launcher}${D.me?` · ${D.me.pts}`:''}</span></button>`}
+function clubLauncher(){const R=R_();return `<button class="cl-launch" data-a="openClub" aria-label="${R.title}">${ic('coin',18)}<span>${R.launcher}${D.me&&D.me.key?` · ${D.me.pts}`:''}</span></button>`}
 function viewClub(){const R=R_();return `<section class="w" style="padding-top:48px;max-width:720px"><h1 style="font-size:44px;margin-bottom:10px">${R.title}</h1><p class="mut" style="font-size:17px;line-height:1.6;margin:0 0 24px">${R.howTxt}</p><div class="cl-page">${clubBody(true)}</div></section>`}
 /* club events (live) */
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-ctab],[data-citem],[data-redeem],[data-igdone]');if(!el)return;const d=el.dataset;
  if(d.ctab!==undefined){S.clubTab=+d.ctab;S.clubOpenItem=null;rerender();return}
  if(d.citem){S.clubOpenItem=S.clubOpenItem===d.citem?null:d.citem;rerender();setTimeout(()=>{const f=document.querySelector('.cl-act input:not([readonly]),.cl-act textarea');f&&f.focus()},30);return}
- if(d.igdone!==undefined){setTimeout(async()=>{try{D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'ig',p_val:null});save();toast(R_().earned(rw('ig').pts))}catch(err){toast(errText(err))}S.clubOpenItem=null;rerender()},800);return}
- if(d.redeem){if(!D.me)return;el.disabled=true;try{const r=await rpc('member_redeem',{p_tel:D.me.tel,p_k:d.redeem});D.me=r.member;S.promo={c:r.code,amt:+r.amt};save();toast(R_().got+': −'+money(+r.amt))}catch(err){toast(errText(err))}rerender()}});
+ if(d.igdone!==undefined){setTimeout(async()=>{try{D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'ig',p_val:null}),{key:D.me.key});save();toast(R_().earned(rw('ig').pts))}catch(err){toast(errText(err))}S.clubOpenItem=null;rerender()},800);return}
+ if(d.redeem){if(!D.me)return;el.disabled=true;try{const r=await rpc('member_redeem',{p_tel:D.me.tel,p_key:D.me.key,p_k:d.redeem});D.me=Object.assign(r.member,{key:D.me.key});S.promo={c:r.code,amt:+r.amt};save();toast(R_().got+': −'+money(+r.amt))}catch(err){toast(errText(err))}rerender()}});
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!['cjoin','cnews','cbday','crev'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();const R=R_();const b=f.querySelector('button');if(b)b.disabled=true;
  try{
  if(k==='cjoin'){const v=f.querySelector('input').value.trim();if(v.replace(/\D/g,'').length<9){toast(T_().telBad);if(b)b.disabled=false;return}await joinClub(v)}
- if(k==='cnews'){D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'news',p_val:f.querySelector('input').value.trim()});toast(R.earned(rw('news').pts))}
- if(k==='cbday'){D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'bday',p_val:f.querySelector('input').value});toast(R.earned(rw('bday').pts))}
- if(k==='crev'){const txt=f.querySelector('textarea').value.trim();if(txt.length<5){if(b)b.disabled=false;return}D.me=await rpc('add_review',{p_tel:D.me.tel,p_text:txt});toast(R.revOk)}
+ if(k==='cnews'){D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'news',p_val:f.querySelector('input').value.trim()}),{key:D.me.key});toast(R.earned(rw('news').pts))}
+ if(k==='cbday'){D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'bday',p_val:f.querySelector('input').value}),{key:D.me.key});toast(R.earned(rw('bday').pts))}
+ if(k==='crev'){const txt=f.querySelector('textarea').value.trim();if(txt.length<5){if(b)b.disabled=false;return}D.me=Object.assign(await rpc('add_review',{p_tel:D.me.tel,p_key:D.me.key,p_text:txt}),{key:D.me.key});toast(R.revOk)}
  save();S.clubOpenItem=null}catch(err){toast(errText(err))}rerender()},true);
 
 /* ================= admin panel ================= */
@@ -993,7 +998,7 @@ async function loadContent(){if(!sb)return;try{
  const rv=await sb.from('reviews').select('id,name,city,item,body').eq('shown',true).order('created_at',{ascending:false}).limit(12);
  D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body,on:true}));
  localStorage.setItem(KEY+'-c',JSON.stringify(Object.fromEntries(CK.map(k=>[k,D[k]]))));
- if(D.me&&D.me.tel){const m=await rpc('member_get',{p_tel:D.me.tel});if(m)D.me=m}
+ if(D.me&&D.me.tel&&D.me.key){const m=await rpc('member_get',{p_tel:D.me.tel,p_key:D.me.key});if(m)D.me=Object.assign(m,{key:D.me.key});else{D.me=null;save()}}
  snapshot();rerender()}catch(e){console.warn('content',e)}}
 function snapshot(){SNAP={};CK.forEach(k=>SNAP[k]=JSON.stringify(D[k]));SNAP.codes=JSON.stringify(D.codes||[]);SNAP.ord=JSON.stringify((D.orders||[]).map(o=>[o.no,o.st]));SNAP.rev=JSON.stringify((D.reviews||[]).map(r=>[r.id,r.on,r.text||'']))}
 /* admin sync: pushes whatever the panel changed */
@@ -1034,10 +1039,12 @@ async function placeOrder(extra){const btn=document.querySelector('form[data-f=c
  const items=D.cart.map(i=>({t:i.t,id:i.id,q:i.q,c:i.c||0}));
  try{const res=await rpc('place_order',{p:Object.assign({items,city:S.city,pay:S.pay,promo:S.promo?S.promo.c:'',src:sessionStorage.getItem('bb-src')||'direct'},extra)});
   S.lastOrder=Object.assign({},res,{items:D.cart.map(i=>({...i})),gift:extra.gift||null,tel:extra.tel});
-  if(res.member)D.me=res.member;
+  const tel=String(extra.tel||'').replace(/\D/g,'');
+  if(res.member)D.me=res.member;else if(!(D.me&&D.me.key&&D.me.tel===tel)){try{const m=await rpc('member_verify',{p_no:res.no,p_tel:tel});if(m)D.me=m}catch(e){}}
+  D.myOrders=[{no:res.no,tel,d:today(),tot:res.tot},...(D.myOrders||[])].slice(0,30);
   D.cart.forEach(i=>{if(i.t==='p'){const p=pr(i.id);if(p)p.stock=Math.max(0,p.stock-i.q)}});
   D.cart=[];S.promo=null;S.form=null;S.gift=null;save();
-  if(res.pay==='wa')window.open(waLink(T_().waMsg+` #${res.no}\n`+S.lastOrder.items.map(i=>`• ${itemName(i)} × ${i.q}`).join('\n')+`\n${T_().tot}: ${money(res.tot)}`),'_blank','noopener');
+  if(res.pay==='wa')window.open(waLink(T_().waMsg+` #${res.no}\n`+S.lastOrder.items.map(i=>`• ${itemName(i)} × ${i.q}`).join('\n')+`\n${T_().tot}: ${money(res.tot)}\n${location.origin}/#/izle/${res.no}`),'_blank','noopener');
   location.hash='#/ok/'+res.no;return true}
  catch(e){toast(errText(e));if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.t}return false}}
 function viewDone(no){const T=T_(),o=S.lastOrder&&S.lastOrder.no==no?S.lastOrder:{no,pts:0};
@@ -1047,10 +1054,50 @@ function viewDone(no){const T=T_(),o=S.lastOrder&&S.lastOrder.no==no?S.lastOrder
 ${o.gift?`<p class="note" style="display:inline-block">${T.okGift}</p>`:''}
 ${o.pay==='someone'?`<div class="card" style="margin:18px auto;max-width:480px;text-align:left"><b style="color:var(--brn)">${T.payLink}</b><p class="mut" style="font-size:14px;margin:6px 0 10px">${PAYSHARE[L()]}</p><a class="btn full" style="background:#1F7A4D;border-color:#1F7A4D" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(payMsg)}">${ic('wa',18,'#fff')} WhatsApp</a></div>`:''}
 <div class="card" style="text-align:left;margin-top:22px"><h2 style="font-size:20px;margin-bottom:12px">${T.okNext}</h2>${T.okSteps.map((s,i)=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0"><span class="bub" style="width:40px;height:40px;background:var(--blush);color:var(--red);font-weight:900">${i+1}</span><span>${s}</span></div>`).join('')}</div>
-${o.pts?`<p style="margin:18px 0 0;font-weight:800;color:#2E7D4F">${T.okPts(o.pts)}</p>`:''}<p style="margin:26px 0 0"><a class="btn" href="#/">${T.home}</a></p></section>`}
+${o.pts?`<p style="margin:18px 0 0;font-weight:800;color:#2E7D4F">${T.okPts(o.pts)}</p>`:''}<p style="margin:26px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/izle/${esc(o.no)}">${K_().track}</a><a class="btn line" href="#/">${T.home}</a></p></section>`}
 const PAYSHARE={az:'Ödəyəcək şəxsə sifariş nömrəsini və məbləği göndərin. O, WhatsApp-da bizə yazıb ödənişi edəcək.',ru:'Отправьте номер заказа и сумму тому, кто будет платить. Он напишет нам в WhatsApp и оплатит.',en:'Send the order number and amount to the person paying. They message us on WhatsApp to pay.'};
 /* club over RPC */
-async function joinClub(tel){try{D.me=await rpc('member_join',{p_tel:tel});save();toast(R_().earned(rw('join')?rw('join').pts:0))}catch(e){toast(errText(e))}}
+async function joinClub(tel){try{const r=await rpc('member_join',{p_tel:tel});if(r&&r.exists){D.me={tel:tel.replace(/\D/g,'')};save();return}D.me=r;save();toast(R_().earned(rw('join')?rw('join').pts:0))}catch(e){toast(errText(e))}}
+
+/* ================= order tracking + account ================= */
+const TK={
+az:{title:'Sifarişimi izlə',lead:'Sifariş nömrəsini və sifarişdə yazdığınız telefonu daxil edin.',no:'Sifariş nömrəsi',tel:'Telefon',find:'Göstər',notFound:'Bu nömrə və telefonla sifariş tapılmadı.',limit:'Çox cəhd oldu. Bir saat sonra yenidən yoxlayın.',
+ st:{new:'Qəbul olundu',ok:'Təsdiqləndi',ship:'Yoldadır',done:'Çatdırıldı',cancel:'Ləğv olundu'},mine:'Bu cihazdan verilən sifarişlər',track:'Sifarişi izlə',acc:'Hesabım',items:'Sifariş',updated:'Yenilənib',gift:'Hədiyyə sifarişi',
+ exists:'Bu nömrə artıq Club-dadır. Balınızı görmək üçün həmin nömrə ilə verdiyiniz istənilən sifarişin nömrəsini yazın.',verify:'Təsdiqlə',verifyBad:'Sifariş nömrəsi bu telefona uyğun gəlmir.',logout:'Bu cihazdan çıx',orderNoPh:'məs. 1004',noOrders:'Bu cihazdan hələ sifariş verilməyib.',
+ why:'Başqası sizin nömrənizi yazıb balınızı istifadə edə bilməsin deyə bunu soruşuruq.'},
+ru:{title:'Где мой заказ',lead:'Введите номер заказа и телефон, указанный в заказе.',no:'Номер заказа',tel:'Телефон',find:'Показать',notFound:'Заказ с таким номером и телефоном не найден.',limit:'Слишком много попыток. Попробуйте через час.',
+ st:{new:'Принят',ok:'Подтверждён',ship:'В пути',done:'Доставлен',cancel:'Отменён'},mine:'Заказы с этого устройства',track:'Отследить заказ',acc:'Мой профиль',items:'Заказ',updated:'Обновлено',gift:'Подарочный заказ',
+ exists:'Этот номер уже в Club. Чтобы увидеть баллы, введите номер любого заказа, сделанного с этим телефоном.',verify:'Подтвердить',verifyBad:'Номер заказа не совпадает с этим телефоном.',logout:'Выйти на этом устройстве',orderNoPh:'напр. 1004',noOrders:'С этого устройства заказов пока не было.',
+ why:'Мы спрашиваем это, чтобы никто не мог потратить ваши баллы, просто введя ваш номер.'},
+en:{title:'Track my order',lead:'Enter your order number and the phone number you used for the order.',no:'Order number',tel:'Phone',find:'Show',notFound:'No order found with this number and phone.',limit:'Too many attempts. Please try again in an hour.',
+ st:{new:'Received',ok:'Confirmed',ship:'On the way',done:'Delivered',cancel:'Cancelled'},mine:'Orders from this device',track:'Track order',acc:'My account',items:'Order',updated:'Updated',gift:'Gift order',
+ exists:'This number is already in the Club. To see your points, enter the number of any order placed with this phone.',verify:'Verify',verifyBad:'That order number doesn’t match this phone.',logout:'Sign out on this device',orderNoPh:'e.g. 1004',noOrders:'No orders from this device yet.',
+ why:'We ask so that nobody can use your points just by typing your number.'}};
+const K_=()=>TK[L()];
+S.track=null;
+const fmtDate=s=>{try{return new Date(s).toLocaleString(L()==='en'?'en-GB':L()==='ru'?'ru-RU':'az-AZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return s}};
+function trackCard(o){const K=K_(),T=T_();const flow=['new','ok','ship','done'];const at=k=>{const e=(o.log||[]).filter(x=>x.st===k).pop();return e?fmtDate(e.at):''};
+ const cur=o.status==='cancel'?-1:flow.indexOf(o.status);
+ return `<div class="card" style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:24px">#${o.no}</h2><span class="mut" style="font-size:14px">${fmtDate(o.created_at)}${o.gift?' · '+K.gift:''}</span></div>
+${o.status==='cancel'?`<p class="st" style="background:#FCE9E4;color:var(--red);margin:16px 0 0">${K.st.cancel}</p>`:`<ol class="trk">${flow.map((k,i)=>`<li class="${i<=cur?'on':''} ${i===cur?'cur':''}"><b>${K.st[k]}</b><small>${i<=cur?at(k):''}</small></li>`).join('')}</ol>`}
+<h3 style="font-size:16px;margin:22px 0 6px">${K.items}</h3>${(o.items||[]).map(i=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px"><span>${esc(itemName(i)||i.id)} × ${i.q}</span><b>${money(i.p*i.q)}</b></div>`).join('')}
+<div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:15px" class="mut"><span>${T.ship}</span><span>${+o.ship?money(+o.ship):T.free}</span></div>${+o.disc?`<div style="display:flex;justify-content:space-between;font-size:15px;color:#2E7D4F"><span>${T.disc}</span><span>−${money(+o.disc)}</span></div>`:''}
+<div style="display:flex;justify-content:space-between;padding-top:8px;font-size:18px;font-weight:800"><span>${T.tot}</span><span>${money(+o.tot)}</span></div><p class="mut" style="font-size:14px;margin:10px 0 0">${(T.payM[o.pay]||[o.pay==='someone'?T.someone:o.pay])[0]}</p></div>`}
+function viewTrack(no){const K=K_(),f=S.trackForm||{no:no||'',tel:(D.me&&D.me.tel?'+'+D.me.tel:'+994 ')};
+ if(no&&(!S.track||S.track.no!=no)&&!S.trackAuto){S.trackAuto=true;const mine=(D.myOrders||[]).find(x=>x.no==no);if(mine)setTimeout(()=>doTrack(no,mine.tel),0)}
+ return `<section class="w" style="padding-top:48px;max-width:720px"><h1 style="font-size:44px;margin-bottom:10px">${K.title}</h1><p class="mut" style="font-size:16px;margin:0 0 20px">${K.lead}</p>
+<form class="card" data-f="track" style="display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;align-items:end"><div class="fld" style="margin:0"><label for="tk_no">${K.no}</label><input class="inp" id="tk_no" inputmode="numeric" value="${esc(f.no)}" placeholder="${K.orderNoPh}" required></div><div class="fld" style="margin:0"><label for="tk_tel">${K.tel}</label><input class="inp" id="tk_tel" type="tel" value="${esc(f.tel)}" required></div><button class="btn" type="submit">${K.find}</button></form>
+${S.trackErr?`<p style="color:var(--red);font-weight:700;margin:14px 0 0">${S.trackErr}</p>`:''}${S.track?trackCard(S.track):''}${myOrdersBlock()}</section>`}
+function myOrdersBlock(){const K=K_(),m=(D.myOrders||[]);return `<h2 style="font-size:22px;margin:40px 0 12px">${K.mine}</h2>${m.length?`<div class="card" style="padding:8px 20px">${m.slice(0,10).map(o=>`<a href="#/izle/${o.no}" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--txt)"><span><b style="color:var(--brn)">#${o.no}</b> <span class="mut" style="font-size:14px">· ${o.d||''}${o.tot!=null?' · '+money(o.tot):''}</span></span><span class="tl">${K.track} →</span></a>`).join('')}</div>`:`<p class="mut">${K.noOrders}</p>`}`}
+async function doTrack(no,tel){S.trackErr='';try{const r=await rpc('order_track',{p_no:+no,p_tel:tel});if(!r){S.track=null;S.trackErr=K_().notFound}else{S.track=r;S.trackForm={no,tel}}}catch(e){S.track=null;S.trackErr=/limit/.test(e.message||'')?K_().limit:errText(e)}rerender()}
+function verifyForm(){const K=K_();return `<form class="cl-join" data-f="cverify"><p style="margin:0 0 6px;font-weight:800;color:var(--brn)">${K.exists}</p><p class="mut" style="font-size:13px;margin:0 0 10px">${K.why}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="sr" for="cvn">${K.no}</label><input class="inp" id="cvn" inputmode="numeric" placeholder="${K.no}" required style="flex:1;min-width:120px"><button class="btn sm" type="submit">${K.verify}</button></div><button type="button" class="tl" data-a="clubOut" style="border:0;background:none;margin-top:10px;font-size:13px;cursor:pointer">${K.logout}</button></form>`}
+/* account page = club + my orders */
+function viewClub(){const R=R_(),K=K_();return `<section class="w" style="padding-top:48px;max-width:720px"><h1 style="font-size:44px;margin-bottom:10px">${K.acc}</h1><p class="mut" style="font-size:16px;line-height:1.6;margin:0 0 24px">${R.howTxt}</p><div class="cl-page">${clubBody(true)}</div>${myOrdersBlock()}<p style="margin-top:16px"><a class="tl" href="#/izle">${K.title} →</a></p>${D.me&&D.me.key?`<p><button class="tl" data-a="clubOut" style="border:0;background:none;cursor:pointer;padding:0">${K.logout}</button></p>`:''}</section>`}
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(k!=='track'&&k!=='cverify')return;e.preventDefault();e.stopImmediatePropagation();
+ if(k==='track'){const no=f.querySelector('#tk_no').value.replace(/\D/g,''),tel=f.querySelector('#tk_tel').value;S.trackForm={no,tel};if(!no)return;await doTrack(no,tel);return}
+ if(k==='cverify'){const no=f.querySelector('#cvn').value.replace(/\D/g,'');const b=f.querySelector('button[type=submit]');b.disabled=true;
+  try{const m=await rpc('member_verify',{p_no:+no,p_tel:D.me.tel});if(!m){toast(K_().verifyBad)}else{D.me=m;save();toast(T_().joined)}}catch(err){toast(/limit/.test(err.message||'')?K_().limit:errText(err))}rerender()}},true);
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a="clubOut"]');if(!el)return;e.stopImmediatePropagation();D.me=null;save();rerender()},true);
 
 /* ================= router + events ================= */
 const app=document.getElementById('app');
@@ -1058,7 +1105,7 @@ function render(keepScroll){const h=location.hash||'#/',seg=h.slice(2).split('/'
  const isPanel=seg[0]==='panel';document.body.classList.toggle('has-mbar',!isPanel&&['p','qutu'].includes(seg[0]));
  let main;
  if(isPanel)main=viewPanel(seg[1]);
- else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'suallar':main=viewFaq();break;default:main=viewHome()}
+ else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;default:main=viewHome()}
   main=header()+`<main id="main">${main}</main>`+footer()+`<a class="wa" href="${waLink(T_().waAsk)}" target="_blank" rel="noopener" aria-label="WhatsApp — ${T_().waAsk}">${ic('wa',20,'#fff')}<span>${T_().waAsk}</span></a>`+clubLauncher()+mbar(seg)+(S.cartOpen?cartDrawer():'')+(S.clubOpen?clubDrawer():'')+(S.search?searchModal():'')+(S.pop?popupModal():'')}
  app.innerHTML=main;if(!keepScroll)window.scrollTo(0,0);
  document.title=isPanel?'bebiby — Panel':T_().title;
@@ -1066,7 +1113,7 @@ function render(keepScroll){const h=location.hash||'#/',seg=h.slice(2).split('/'
 function mbar(seg){const T=T_();if(seg[0]==='p'){const p=pr(seg[1]);if(!p)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(p.p)}</b><br><small class="mut">${T.taksit}</small></div><button class="btn full" data-add="${p.id}" ${p.stock<=0?'disabled':''}>${T.add}</button></div>`}
  if(seg[0]==='qutu'){const b=bx(seg[1]);if(!b)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(b.p)}</b></div><a class="btn red full" href="#/hediyye/gonder/${b.id}">${T.sendBox}</a></div>`}return ''}
 const rerender=()=>render(true);
-window.addEventListener('hashchange',()=>{S.menu=false;S.cartOpen=false;S.clubOpen=false;S.search=false;S.qty=1;render()});
+window.addEventListener('hashchange',()=>{S.trackAuto=false;S.trackErr='';if(!(location.hash||'').startsWith('#/izle'))S.track=null;S.menu=false;S.cartOpen=false;S.clubOpen=false;S.search=false;S.qty=1;render()});
 function addToCart(id,qty,src){const p=pr(id);if(!p||p.stock<=0)return;const c=S.ci[id]||0;const ex=D.cart.find(i=>i.t==='p'&&i.id===id&&(i.c||0)===c);
  if(ex)ex.q+=qty;else D.cart.push({t:'p',id,q:qty,c});save();const n=document.getElementById('cartN');if(n)n.textContent=cartN();
 fly(src.closest('.pc')?src.closest('.pc').querySelector('.img'):document.querySelector('.gal-main'));toast(T_().added)}

@@ -24,7 +24,7 @@ function header(){const n=cartN(),T=T_(),r=location.hash;
 <button class="cartbtn" id="cartBtn" data-a="cart" aria-label="${T.cart}, ${n}">${ic('bag',20,'#fff')}<span id="cartN">${n}</span></button></div></div>
 ${S.menu?`<nav class="w" style="padding-bottom:16px;display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:17px">${links.map(([h,x])=>`<a href="${h}" style="padding:12px 4px;border-bottom:1px solid var(--line)">${x}</a>`).join('')}<button class="btn line" data-a="search" style="margin-top:10px">${ic('search',18)} ${T.search}</button></nav>`:''}
 </header>`}
-function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/p/uz','#/club'],['#/suallar','#/suallar','#/suallar','#/suallar'],[waLink(T.waAsk),'#','#']];
+function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/p/uz','#/club'],['#/suallar','#/suallar','#/izle','#/suallar'],[waLink(T.waAsk),'#','#']];
  return `<footer class="ft"><div class="w"><div class="cols"><div><a href="#/" aria-label="bebiby" style="display:inline-block">${LOGO}</a><p class="mut" style="margin:16px 0 20px;font-size:15px;line-height:1.6;max-width:320px">${T.ftAbout}</p>
 <form class="nl" data-f="nl"><label class="sr" for="nl">${T.nlPh}</label><input id="nl" placeholder="${T.nlPh}" required><button class="btn sm" type="submit">${T.nlB}</button></form></div>
 ${T.ftCols.map(([h,l],i)=>`<div><p class="h">${h}</p>${l.map((x,j)=>`<a href="${hs[i][j]}" ${i===2&&j===0?'target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`).join('')}</div>

@@ -28,7 +28,7 @@ S.clubTab=0;S.clubOpen=false;S.clubOpenItem=null;
 function award_old(k,n,label){if(!D.me)return;D.me.done=D.me.done||{};D.me.hist=D.me.hist||[];if(k!=='shop'&&D.me.done[k])return;D.me.done[k]=1;D.me.pts+=n;D.me.hist.unshift({d:today(),k,n});const c=D.club.find(x=>x.tel===D.me.tel);if(c)c.pts=D.me.pts;save();toast(R_().earned(n))}
 function joinClub_old(tel){if(!D.me){D.me={tel,pts:0,done:{},hist:[]};D.club.unshift({tel,pts:0,d:today()})}const j=rw('join');if(j&&j.on)award('join',j.pts)}
 function clubBody(full){const R=R_(),me=D.me;const tab=S.clubTab;
- const head=me?`<div class="cl-bal"><span>${R.youHave}</span><b>${me.pts.toLocaleString('az-AZ')} <small>${R.bal}</small></b><span class="mut" style="font-size:12px">${R.rate} · ≈ ${money(me.pts/100)}</span></div>`:
+ const head=me&&!me.key?verifyForm():me?`<div class="cl-bal"><span>${R.youHave}</span><b>${me.pts.toLocaleString('az-AZ')} <small>${R.bal}</small></b><span class="mut" style="font-size:12px">${R.rate} · ≈ ${money(me.pts/100)}</span></div>`:
  `<form class="cl-join" data-f="cjoin"><p style="margin:0 0 10px;font-weight:800;color:var(--brn)">${R.joinFirst}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="sr" for="cjt">${R.tel}</label><input class="inp" id="cjt" type="tel" placeholder="+994 __ ___ __ __" required style="flex:1;min-width:160px"><button class="btn sm" type="submit">${R.joinCta}</button></div></form>`;
  const tabs=`<div class="cl-tabs" role="tablist">${R.tabs.map((x,i)=>`<button role="tab" aria-selected="${tab===i}" data-ctab="${i}">${x}</button>`).join('')}</div>`;
  let list='';
@@ -38,7 +38,7 @@ function clubBody(full){const R=R_(),me=D.me;const tab=S.clubTab;
  else list=D.redeems.filter(r=>r.on).map(r=>{const can=me&&me.pts>=r.cost;return `<div class="cl-item"><div class="cl-row" style="cursor:default"><span class="cl-ic">${ic('coin',22)}</span><span class="cl-tx"><b>${R.rd[r.k].replace(/\d+/,r.amt)}</b><small>${R.rdNote[r.k]} · ${r.cost.toLocaleString('az-AZ')} ${R.bal}</small></span><span class="cl-pts">${can?`<button class="btn sm" data-redeem="${r.k}">${R.get}</button>`:`<small class="mut" style="font-weight:700;text-align:right">${me?R.need(r.cost-me.pts):''}</small>`}</span></div></div>`}).join('')+
   `<div class="cl-how"><b>${R.how}</b><p>${R.howTxt}</p></div>`+(me&&(me.hist||[]).length?`<div class="cl-how"><b>${R.history}</b>${me.hist.slice(0,6).map(h=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>${h.k==='spend'?R.tabs[1]:(R.rw[h.k]||[h.k])[0]} · ${h.d.slice(5)}</span><b style="color:${h.n<0?'var(--red)':'#2E7D4F'}">${h.n>0?'+':''}${h.n}</b></div>`).join('')}</div>`:'');
  return head+tabs+`<div class="cl-list" role="tabpanel">${list}</div>`}
-function clubAction(r){const R=R_();if(!D.me)return `<div class="cl-act"><p class="mut" style="margin:0">${R.joinFirst}</p></div>`;
+function clubAction(r){const R=R_();if(!D.me||!D.me.key)return `<div class="cl-act"><p class="mut" style="margin:0">${R.joinFirst}</p></div>`;
  switch(r.k){
  case'shop':return `<div class="cl-act"><a class="btn sm" href="#/kolleksiya" data-a="closeClub">${T_().goShop}</a></div>`;
  case'ig':return `<div class="cl-act"><a class="btn sm" href="${esc(D.settings.ig)}" target="_blank" rel="noopener" data-igdone>${ic('ig',16,'#fff')} ${R.open}</a></div>`;
@@ -48,18 +48,18 @@ function clubAction(r){const R=R_();if(!D.me)return `<div class="cl-act"><p clas
  case'invite':{const link=`https://bebiby.com/?ref=${encodeURIComponent((D.me.tel||'').replace(/\D/g,'').slice(-4))}`;return `<div class="cl-act" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:8px"><input class="inp" readonly value="${link}" aria-label="${R.copyLink}"><button class="btn sm" data-copy="${link}">${R.copyLink}</button></div><small class="mut">${R.invNote}</small></div>`}
  }return ''}
 function clubDrawer(){const R=R_();return `<div class="drawer cl-drawer" data-a="closeClub"><div role="dialog" aria-modal="true" aria-labelledby="clT" data-stop><div class="cl-top"><h2 id="clT">${R.title}</h2><button class="ico" data-a="closeClub" aria-label="${T_().close}" style="color:#fff">${ic('x',22)}</button></div><div class="cl-in">${clubBody()}</div></div></div>`}
-function clubLauncher(){const R=R_();return `<button class="cl-launch" data-a="openClub" aria-label="${R.title}">${ic('coin',18)}<span>${R.launcher}${D.me?` · ${D.me.pts}`:''}</span></button>`}
+function clubLauncher(){const R=R_();return `<button class="cl-launch" data-a="openClub" aria-label="${R.title}">${ic('coin',18)}<span>${R.launcher}${D.me&&D.me.key?` · ${D.me.pts}`:''}</span></button>`}
 function viewClub(){const R=R_();return `<section class="w" style="padding-top:48px;max-width:720px"><h1 style="font-size:44px;margin-bottom:10px">${R.title}</h1><p class="mut" style="font-size:17px;line-height:1.6;margin:0 0 24px">${R.howTxt}</p><div class="cl-page">${clubBody(true)}</div></section>`}
 /* club events (live) */
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-ctab],[data-citem],[data-redeem],[data-igdone]');if(!el)return;const d=el.dataset;
  if(d.ctab!==undefined){S.clubTab=+d.ctab;S.clubOpenItem=null;rerender();return}
  if(d.citem){S.clubOpenItem=S.clubOpenItem===d.citem?null:d.citem;rerender();setTimeout(()=>{const f=document.querySelector('.cl-act input:not([readonly]),.cl-act textarea');f&&f.focus()},30);return}
- if(d.igdone!==undefined){setTimeout(async()=>{try{D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'ig',p_val:null});save();toast(R_().earned(rw('ig').pts))}catch(err){toast(errText(err))}S.clubOpenItem=null;rerender()},800);return}
- if(d.redeem){if(!D.me)return;el.disabled=true;try{const r=await rpc('member_redeem',{p_tel:D.me.tel,p_k:d.redeem});D.me=r.member;S.promo={c:r.code,amt:+r.amt};save();toast(R_().got+': −'+money(+r.amt))}catch(err){toast(errText(err))}rerender()}});
+ if(d.igdone!==undefined){setTimeout(async()=>{try{D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'ig',p_val:null}),{key:D.me.key});save();toast(R_().earned(rw('ig').pts))}catch(err){toast(errText(err))}S.clubOpenItem=null;rerender()},800);return}
+ if(d.redeem){if(!D.me)return;el.disabled=true;try{const r=await rpc('member_redeem',{p_tel:D.me.tel,p_key:D.me.key,p_k:d.redeem});D.me=Object.assign(r.member,{key:D.me.key});S.promo={c:r.code,amt:+r.amt};save();toast(R_().got+': −'+money(+r.amt))}catch(err){toast(errText(err))}rerender()}});
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!['cjoin','cnews','cbday','crev'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();const R=R_();const b=f.querySelector('button');if(b)b.disabled=true;
  try{
  if(k==='cjoin'){const v=f.querySelector('input').value.trim();if(v.replace(/\D/g,'').length<9){toast(T_().telBad);if(b)b.disabled=false;return}await joinClub(v)}
- if(k==='cnews'){D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'news',p_val:f.querySelector('input').value.trim()});toast(R.earned(rw('news').pts))}
- if(k==='cbday'){D.me=await rpc('member_award',{p_tel:D.me.tel,p_k:'bday',p_val:f.querySelector('input').value});toast(R.earned(rw('bday').pts))}
- if(k==='crev'){const txt=f.querySelector('textarea').value.trim();if(txt.length<5){if(b)b.disabled=false;return}D.me=await rpc('add_review',{p_tel:D.me.tel,p_text:txt});toast(R.revOk)}
+ if(k==='cnews'){D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'news',p_val:f.querySelector('input').value.trim()}),{key:D.me.key});toast(R.earned(rw('news').pts))}
+ if(k==='cbday'){D.me=Object.assign(await rpc('member_award',{p_tel:D.me.tel,p_key:D.me.key,p_k:'bday',p_val:f.querySelector('input').value}),{key:D.me.key});toast(R.earned(rw('bday').pts))}
+ if(k==='crev'){const txt=f.querySelector('textarea').value.trim();if(txt.length<5){if(b)b.disabled=false;return}D.me=Object.assign(await rpc('add_review',{p_tel:D.me.tel,p_key:D.me.key,p_text:txt}),{key:D.me.key});toast(R.revOk)}
  save();S.clubOpenItem=null}catch(err){toast(errText(err))}rerender()},true);

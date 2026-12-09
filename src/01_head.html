@@ -227,6 +227,11 @@ button.cl-row:hover{background:#FFFCF8}
 .cl-act{display:flex;gap:8px;padding:0 16px 16px 76px;align-items:center;flex-wrap:wrap}.cl-act .inp{flex:1;min-width:150px;padding:10px 12px}
 .cl-how{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14px}.cl-how p{margin:6px 0 0;color:var(--mut);line-height:1.55}
 body.has-mbar .cl-launch{bottom:86px}
+ol.trk{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ol.trk li{border-top:4px solid var(--line);padding-top:10px;font-size:14px;color:var(--mut)}
+ol.trk li.on{border-color:var(--brn);color:var(--txt)}ol.trk li.cur b{color:var(--brn)}
+ol.trk b{display:block;font-weight:800}ol.trk small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+@media (max-width:640px){form[data-f=track]{grid-template-columns:1fr!important}ol.trk{grid-template-columns:1fr 1fr}}
 /* PANEL */
 .pn{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:#FBF8F5}
 .pn aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}

@@ -16,7 +16,7 @@ async function loadContent(){if(!sb)return;try{
  const rv=await sb.from('reviews').select('id,name,city,item,body').eq('shown',true).order('created_at',{ascending:false}).limit(12);
  D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body,on:true}));
  localStorage.setItem(KEY+'-c',JSON.stringify(Object.fromEntries(CK.map(k=>[k,D[k]]))));
- if(D.me&&D.me.tel){const m=await rpc('member_get',{p_tel:D.me.tel});if(m)D.me=m}
+ if(D.me&&D.me.tel&&D.me.key){const m=await rpc('member_get',{p_tel:D.me.tel,p_key:D.me.key});if(m)D.me=Object.assign(m,{key:D.me.key});else{D.me=null;save()}}
  snapshot();rerender()}catch(e){console.warn('content',e)}}
 function snapshot(){SNAP={};CK.forEach(k=>SNAP[k]=JSON.stringify(D[k]));SNAP.codes=JSON.stringify(D.codes||[]);SNAP.ord=JSON.stringify((D.orders||[]).map(o=>[o.no,o.st]));SNAP.rev=JSON.stringify((D.reviews||[]).map(r=>[r.id,r.on,r.text||'']))}
 /* admin sync: pushes whatever the panel changed */
@@ -57,10 +57,12 @@ async function placeOrder(extra){const btn=document.querySelector('form[data-f=c
  const items=D.cart.map(i=>({t:i.t,id:i.id,q:i.q,c:i.c||0}));
  try{const res=await rpc('place_order',{p:Object.assign({items,city:S.city,pay:S.pay,promo:S.promo?S.promo.c:'',src:sessionStorage.getItem('bb-src')||'direct'},extra)});
   S.lastOrder=Object.assign({},res,{items:D.cart.map(i=>({...i})),gift:extra.gift||null,tel:extra.tel});
-  if(res.member)D.me=res.member;
+  const tel=String(extra.tel||'').replace(/\D/g,'');
+  if(res.member)D.me=res.member;else if(!(D.me&&D.me.key&&D.me.tel===tel)){try{const m=await rpc('member_verify',{p_no:res.no,p_tel:tel});if(m)D.me=m}catch(e){}}
+  D.myOrders=[{no:res.no,tel,d:today(),tot:res.tot},...(D.myOrders||[])].slice(0,30);
   D.cart.forEach(i=>{if(i.t==='p'){const p=pr(i.id);if(p)p.stock=Math.max(0,p.stock-i.q)}});
   D.cart=[];S.promo=null;S.form=null;S.gift=null;save();
-  if(res.pay==='wa')window.open(waLink(T_().waMsg+` #${res.no}\n`+S.lastOrder.items.map(i=>`• ${itemName(i)} × ${i.q}`).join('\n')+`\n${T_().tot}: ${money(res.tot)}`),'_blank','noopener');
+  if(res.pay==='wa')window.open(waLink(T_().waMsg+` #${res.no}\n`+S.lastOrder.items.map(i=>`• ${itemName(i)} × ${i.q}`).join('\n')+`\n${T_().tot}: ${money(res.tot)}\n${location.origin}/#/izle/${res.no}`),'_blank','noopener');
   location.hash='#/ok/'+res.no;return true}
  catch(e){toast(errText(e));if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.t}return false}}
 function viewDone(no){const T=T_(),o=S.lastOrder&&S.lastOrder.no==no?S.lastOrder:{no,pts:0};
@@ -70,7 +72,7 @@ function viewDone(no){const T=T_(),o=S.lastOrder&&S.lastOrder.no==no?S.lastOrder
 ${o.gift?`<p class="note" style="display:inline-block">${T.okGift}</p>`:''}
 ${o.pay==='someone'?`<div class="card" style="margin:18px auto;max-width:480px;text-align:left"><b style="color:var(--brn)">${T.payLink}</b><p class="mut" style="font-size:14px;margin:6px 0 10px">${PAYSHARE[L()]}</p><a class="btn full" style="background:#1F7A4D;border-color:#1F7A4D" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(payMsg)}">${ic('wa',18,'#fff')} WhatsApp</a></div>`:''}
 <div class="card" style="text-align:left;margin-top:22px"><h2 style="font-size:20px;margin-bottom:12px">${T.okNext}</h2>${T.okSteps.map((s,i)=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0"><span class="bub" style="width:40px;height:40px;background:var(--blush);color:var(--red);font-weight:900">${i+1}</span><span>${s}</span></div>`).join('')}</div>
-${o.pts?`<p style="margin:18px 0 0;font-weight:800;color:#2E7D4F">${T.okPts(o.pts)}</p>`:''}<p style="margin:26px 0 0"><a class="btn" href="#/">${T.home}</a></p></section>`}
+${o.pts?`<p style="margin:18px 0 0;font-weight:800;color:#2E7D4F">${T.okPts(o.pts)}</p>`:''}<p style="margin:26px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/izle/${esc(o.no)}">${K_().track}</a><a class="btn line" href="#/">${T.home}</a></p></section>`}
 const PAYSHARE={az:'Ödəyəcək şəxsə sifariş nömrəsini və məbləği göndərin. O, WhatsApp-da bizə yazıb ödənişi edəcək.',ru:'Отправьте номер заказа и сумму тому, кто будет платить. Он напишет нам в WhatsApp и оплатит.',en:'Send the order number and amount to the person paying. They message us on WhatsApp to pay.'};
 /* club over RPC */
-async function joinClub(tel){try{D.me=await rpc('member_join',{p_tel:tel});save();toast(R_().earned(rw('join')?rw('join').pts:0))}catch(e){toast(errText(e))}}
+async function joinClub(tel){try{const r=await rpc('member_join',{p_tel:tel});if(r&&r.exists){D.me={tel:tel.replace(/\D/g,'')};save();return}D.me=r;save();toast(R_().earned(rw('join')?rw('join').pts:0))}catch(e){toast(errText(e))}}
