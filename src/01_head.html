@@ -363,6 +363,29 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tscene.live .t3p{display:grid}.tscene.live>svg{visibility:hidden}
 .tscene .t3p svg{width:14px;height:14px;fill:currentColor}
 .t3p .i-pl{display:none}.t3p[aria-pressed=true] .i-pl{display:inline}.t3p[aria-pressed=true] .i-pa{display:none}
+
+/* photo slider (full-bleed, text over image) */
+.hero .band.slider.ph{padding:0;min-height:0;background:#F6E8DC;align-items:stretch}
+.slide.ph{display:block;position:relative;min-height:600px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform:scale(1.04);transition:transform 6s ease}
+.slide.ph[aria-hidden=false] .hero-bg{transform:scale(1)}
+.slide.ph::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,247,240,.94) 0%,rgba(255,247,240,.82) 30%,rgba(255,247,240,.35) 50%,rgba(255,247,240,0) 64%)}
+.slide.ph .htxt{position:relative;z-index:2;max-width:560px;padding:110px 0 110px 72px}
+.hero .band.slider.ph .dots{z-index:3}
+/* category tiles: photo bleeds to the card edges */
+.tile{position:relative;overflow:hidden;min-height:440px}
+.tile-ph{margin:22px -28px 0;flex:1;min-height:250px;position:relative}
+.tile-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover .tile-ph img{transform:scale(1.04)}
+@media (max-width:760px){
+ .slide.ph{min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+ .slide.ph>.htxt{margin:0;align-self:stretch}
+ .hero-bg{position:relative;inset:auto;height:auto;aspect-ratio:1/1;object-position:72% 40%;transform:none!important}
+ .slide.ph::before{display:none}
+ .slide.ph .htxt{padding:22px 20px 58px;max-width:none}
+ .hero .band.slider.ph{padding:0}
+ .tile{min-height:380px}
+}
 </style>
 </head>
 <body>

@@ -363,6 +363,29 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tscene.live .t3p{display:grid}.tscene.live>svg{visibility:hidden}
 .tscene .t3p svg{width:14px;height:14px;fill:currentColor}
 .t3p .i-pl{display:none}.t3p[aria-pressed=true] .i-pl{display:inline}.t3p[aria-pressed=true] .i-pa{display:none}
+
+/* photo slider (full-bleed, text over image) */
+.hero .band.slider.ph{padding:0;min-height:0;background:#F6E8DC;align-items:stretch}
+.slide.ph{display:block;position:relative;min-height:600px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform:scale(1.04);transition:transform 6s ease}
+.slide.ph[aria-hidden=false] .hero-bg{transform:scale(1)}
+.slide.ph::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,247,240,.94) 0%,rgba(255,247,240,.82) 30%,rgba(255,247,240,.35) 50%,rgba(255,247,240,0) 64%)}
+.slide.ph .htxt{position:relative;z-index:2;max-width:560px;padding:110px 0 110px 72px}
+.hero .band.slider.ph .dots{z-index:3}
+/* category tiles: photo bleeds to the card edges */
+.tile{position:relative;overflow:hidden;min-height:440px}
+.tile-ph{margin:22px -28px 0;flex:1;min-height:250px;position:relative}
+.tile-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover .tile-ph img{transform:scale(1.04)}
+@media (max-width:760px){
+ .slide.ph{min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+ .slide.ph>.htxt{margin:0;align-self:stretch}
+ .hero-bg{position:relative;inset:auto;height:auto;aspect-ratio:1/1;object-position:72% 40%;transform:none!important}
+ .slide.ph::before{display:none}
+ .slide.ph .htxt{padding:22px 20px 58px;max-width:none}
+ .hero .band.slider.ph{padding:0}
+ .tile{min-height:380px}
+}
 </style>
 </head>
 <body>
@@ -770,16 +793,16 @@ function boxcard(b){const T=T_(),bd=lv(b.badge);
 <p class="mut" style="margin:0 0 4px;font-size:14px;line-height:1.5">${esc((b[L()]||b.az).inside.join(', '))}</p><span class="tl" style="margin-top:auto">${T.seeBox} →</span></div></a>`}
 const activeSlides=()=>D.slides.filter(s=>s.on);
 function hero(){const sl=activeSlides();if(!sl.length)return '';if(S.slide>=sl.length)S.slide=0;
- return `<section class="hero"><div class="band slider" aria-roledescription="carousel">${sl.map((s,i)=>{const x=s[L()]||s.az;return `<div class="slide" aria-hidden="${i!==S.slide}" ${i!==S.slide?'inert':''}>
-<div><h1>${nl2br(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
+ const ph=sl.every(s=>s.img);return `<section class="hero"><div class="band slider${ph?' ph':''}" aria-roledescription="carousel">${sl.map((s,i)=>{const x=s[L()]||s.az;return `<div class="slide${s.img?' ph':''}" aria-hidden="${i!==S.slide}" ${i!==S.slide?'inert':''}>${s.img?`<img class="hero-bg" src="${esc(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`:''}
+<div class="htxt"><h1>${nl2br(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn ${s.kind==='gift'?'red':''}" href="${esc(s.l1)}" style="padding:17px 32px;font-size:16px">${esc(x.c1)}</a><a class="btn line" href="${esc(s.l2)}" style="padding:17px 32px;font-size:16px">${esc(x.c2)}</a></div></div>
-<div>${s.img?`<img class="hero-img" src="${esc(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`:heroScene(s.kind)}</div></div>`}).join('')}
+${s.img?'':`<div>${heroScene(s.kind)}</div>`}</div>`}).join('')}
 ${sl.length>1?`<div class="dots">${sl.map((s,i)=>`<button data-slide="${i}" aria-label="${i+1}" aria-current="${i===S.slide}"></button>`).join('')}</div>`:''}</div></section>`}
 const specTable=T=>`<dl class="spec">${T.spec.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
-function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--crm)','/img/lion.webp'],['#/hediyye','boxes','var(--blush)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
+function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--blush)','/img/angel.webp'],['#/hediyye','boxes','var(--crm)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
  return hero()+`
 <section class="w"><ul class="trust">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span><div style="margin-top:auto">${im?`<img class="tile-img" src="${im}" alt="" loading="lazy">`:tileArt(k)}</div></a>`).join('')}</div></section>
+<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span>${im?`<div class="tile-ph"><img src="${im}" alt="" loading="lazy" style="object-position:${['50% 35%','50% 55%','45% 40%'][i]}"></div>`:`<div style="margin-top:auto">${tileArt(k)}</div>`}</a>`).join('')}</div></section>
 <section class="w sec" id="kolleksiya"><div class="sec-h"><div><h2>${T.best}</h2><p class="mut" style="margin:8px 0 0;font-size:16px">${T.bestS}</p></div><a class="tl" href="#/kolleksiya">${T.coll} →</a></div>
 <div class="grid4">${live().filter(p=>p.art!=='cover').slice(0,4).map(pcard).join('')}</div></section>
 <section class="sec" style="padding-left:24px;padding-right:24px"><div class="band giftband"><div class="sec-h"><div><h2>${T.giftH}</h2><p class="mut" style="margin:10px 0 0;font-size:16px;max-width:600px;line-height:1.6">${T.giftS}</p></div><a class="btn red" href="#/hediyye">${T.allBoxes}</a></div>

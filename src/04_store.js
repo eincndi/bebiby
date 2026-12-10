@@ -43,16 +43,16 @@ function boxcard(b){const T=T_(),bd=lv(b.badge);
 <p class="mut" style="margin:0 0 4px;font-size:14px;line-height:1.5">${esc((b[L()]||b.az).inside.join(', '))}</p><span class="tl" style="margin-top:auto">${T.seeBox} →</span></div></a>`}
 const activeSlides=()=>D.slides.filter(s=>s.on);
 function hero(){const sl=activeSlides();if(!sl.length)return '';if(S.slide>=sl.length)S.slide=0;
- return `<section class="hero"><div class="band slider" aria-roledescription="carousel">${sl.map((s,i)=>{const x=s[L()]||s.az;return `<div class="slide" aria-hidden="${i!==S.slide}" ${i!==S.slide?'inert':''}>
-<div><h1>${nl2br(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
+ const ph=sl.every(s=>s.img);return `<section class="hero"><div class="band slider${ph?' ph':''}" aria-roledescription="carousel">${sl.map((s,i)=>{const x=s[L()]||s.az;return `<div class="slide${s.img?' ph':''}" aria-hidden="${i!==S.slide}" ${i!==S.slide?'inert':''}>${s.img?`<img class="hero-bg" src="${esc(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`:''}
+<div class="htxt"><h1>${nl2br(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn ${s.kind==='gift'?'red':''}" href="${esc(s.l1)}" style="padding:17px 32px;font-size:16px">${esc(x.c1)}</a><a class="btn line" href="${esc(s.l2)}" style="padding:17px 32px;font-size:16px">${esc(x.c2)}</a></div></div>
-<div>${s.img?`<img class="hero-img" src="${esc(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`:heroScene(s.kind)}</div></div>`}).join('')}
+${s.img?'':`<div>${heroScene(s.kind)}</div>`}</div>`}).join('')}
 ${sl.length>1?`<div class="dots">${sl.map((s,i)=>`<button data-slide="${i}" aria-label="${i+1}" aria-current="${i===S.slide}"></button>`).join('')}</div>`:''}</div></section>`}
 const specTable=T=>`<dl class="spec">${T.spec.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
-function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--crm)','/img/lion.webp'],['#/hediyye','boxes','var(--blush)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
+function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--blush)','/img/angel.webp'],['#/hediyye','boxes','var(--crm)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
  return hero()+`
 <section class="w"><ul class="trust">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span><div style="margin-top:auto">${im?`<img class="tile-img" src="${im}" alt="" loading="lazy">`:tileArt(k)}</div></a>`).join('')}</div></section>
+<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span>${im?`<div class="tile-ph"><img src="${im}" alt="" loading="lazy" style="object-position:${['50% 35%','50% 55%','45% 40%'][i]}"></div>`:`<div style="margin-top:auto">${tileArt(k)}</div>`}</a>`).join('')}</div></section>
 <section class="w sec" id="kolleksiya"><div class="sec-h"><div><h2>${T.best}</h2><p class="mut" style="margin:8px 0 0;font-size:16px">${T.bestS}</p></div><a class="tl" href="#/kolleksiya">${T.coll} →</a></div>
 <div class="grid4">${live().filter(p=>p.art!=='cover').slice(0,4).map(pcard).join('')}</div></section>
 <section class="sec" style="padding-left:24px;padding-right:24px"><div class="band giftband"><div class="sec-h"><div><h2>${T.giftH}</h2><p class="mut" style="margin:10px 0 0;font-size:16px;max-width:600px;line-height:1.6">${T.giftS}</p></div><a class="btn red" href="#/hediyye">${T.allBoxes}</a></div>
