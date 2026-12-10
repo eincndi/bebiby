@@ -6,14 +6,14 @@ function a3wrap(spec,svgHtml,cls){const k=JSON.stringify(spec);const hit=A3.cach
  return `<span class="a3 ${cls||''}" data-a3="${a3attr(spec)}">${svgHtml}</span>`}
 const _productArt=productArt,_boxArt=boxArt,_heroScene=heroScene,_tileArt=tileArt,_miniArt=miniArt,_layersArt=layersArt,_trackScene=trackScene;
 productArt=function(p,ci=0,big=false){const c=(p.colors&&p.colors[ci])||'#F2E2CC';return a3wrap({k:'p',art:p.art,bg:p.bg,c},_productArt(p,ci,big))};
-boxArt=function(x){const tag=typeof x.tag==='object'?lv(x.tag):(x.tag||'');return a3wrap({k:'b',box:x.box,bg:x.bg,ex:x.ex,tag},_boxArt(x))};
+boxArt=function(x){if(x.img)return `<img src="${x.img}" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">`;const tag=typeof x.tag==='object'?lv(x.tag):(x.tag||'');return a3wrap({k:'b',box:x.box,bg:x.bg,ex:x.ex,exk:x.exk,tag},_boxArt(x))};
 heroScene=function(kind){const T=T_();return a3wrap({k:'h',kind,tag:T.gTag,ca:T.cardA,cb:T.cardB},_heroScene(kind))};
 tileArt=function(k){return a3wrap({k:'t',kind:k},_tileArt(k))};
 layersArt=function(){return a3wrap({k:'t',kind:'layers',bgc:['#FFF8F1','#F6E6D8']},_layersArt())};
 miniArt=function(k){return a3wrap({k:'m',kind:k},_miniArt(k))};
 function a3render(sp){const B=A3.lib;
  if(sp.k==='p')return B.stillProduct({art:sp.art,bg:sp.bg,colors:[sp.c]},0,720,720);
- if(sp.k==='b')return B.stillBox({box:sp.box,bg:sp.bg,ex:sp.ex,tagText:sp.tag},768,576);
+ if(sp.k==='b')return B.stillBox({box:sp.box,bg:sp.bg,ex:sp.ex,exk:sp.exk,tagText:sp.tag},768,576);
  if(sp.k==='h')return B.stillHero(sp.kind,{tag:sp.tag,cardA:sp.ca,cardB:sp.cb},1020,840);
  if(sp.k==='t')return sp.kind==='layers'?B.stillTile('layers',840,630,sp.bgc):B.stillTile(sp.kind,630,390);
  if(sp.k==='m')return B.stillMini(sp.kind,240,220)}
@@ -44,6 +44,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a="t3p"]')
  b.setAttribute('aria-pressed',String(a.paused));b.setAttribute('aria-label',T3L[L()][a.paused?1:0])},true);
 function load3d(){if(A3.ok!==null)return;
  const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl'))){A3.ok=false;return}
- A3.ok=true;const s=document.createElement('script');s.src='/3d.js?v='+(window.B3V||3);s.async=true;
+ A3.ok=true;const s=document.createElement('script');s.src='/3d.js?v='+(window.B3V||4);s.async=true;
  s.onload=()=>{window.B3D.init(LOGO_SVG).then(()=>{A3.lib=window.B3D;a3scan(document)})};s.onerror=()=>{A3.ok=false};document.head.appendChild(s);
  new MutationObserver(ms=>{if(!A3.lib)return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){a3scan(n.parentNode||n);break}}).observe(document.body,{childList:true,subtree:true})}

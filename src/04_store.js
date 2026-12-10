@@ -12,7 +12,7 @@ const itemName=i=>i.t==='box'?loc(bx(i.id),'n'):(pr(i.id)||{}).n;
 const itemPrice=i=>(itemOf(i)||{}).p||0;
 function totals(){const sub=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);const fee=D.settings.fees[S.city]??3;const ship=!D.cart.length?0:(sub>=D.settings.free?0:fee);const disc=!S.promo?0:S.promo.amt?Math.min(S.promo.amt,sub):Math.round(sub*S.promo.pct)/100;return{sub,ship,disc,tot:Math.max(0,sub-disc+ship)}}
 function header(){const n=cartN(),T=T_(),r=location.hash;
- const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/p/uz',T.nav[2]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
+ const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
  return `<div class="topbar">${esc(lv(D.bar))}</div>
 <header class="hd"><div class="w">
 <button class="ico menu-b" data-a="menu" aria-label="${T.menu}" aria-expanded="${S.menu}">${ic('menu',24)}</button>
@@ -24,7 +24,7 @@ function header(){const n=cartN(),T=T_(),r=location.hash;
 <button class="cartbtn" id="cartBtn" data-a="cart" aria-label="${T.cart}, ${n}">${ic('bag',20,'#fff')}<span id="cartN">${n}</span></button></div></div>
 ${S.menu?`<nav class="w" style="padding-bottom:16px;display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:17px">${links.map(([h,x])=>`<a href="${h}" style="padding:12px 4px;border-bottom:1px solid var(--line)">${x}</a>`).join('')}<button class="btn line" data-a="search" style="margin-top:10px">${ic('search',18)} ${T.search}</button></nav>`:''}
 </header>`}
-function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/p/uz','#/club'],['#/suallar','#/suallar','#/izle','#/suallar'],[waLink(T.waAsk),'#','#']];
+function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/club'],['#/suallar','#/suallar','#/izle','#/suallar'],[waLink(T.waAsk),'#','#']];
  return `<footer class="ft"><div class="w"><div class="cols"><div><a href="#/" aria-label="bebiby" style="display:inline-block">${LOGO}</a><p class="mut" style="margin:16px 0 20px;font-size:15px;line-height:1.6;max-width:320px">${T.ftAbout}</p>
 <form class="nl" data-f="nl"><label class="sr" for="nl">${T.nlPh}</label><input id="nl" placeholder="${T.nlPh}" required><button class="btn sm" type="submit">${T.nlB}</button></form></div>
 ${T.ftCols.map(([h,l],i)=>`<div><p class="h">${h}</p>${l.map((x,j)=>`<a href="${hs[i][j]}" ${i===2&&j===0?'target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`).join('')}</div>
@@ -46,19 +46,19 @@ function hero(){const sl=activeSlides();if(!sl.length)return '';if(S.slide>=sl.l
  return `<section class="hero"><div class="band slider" aria-roledescription="carousel">${sl.map((s,i)=>{const x=s[L()]||s.az;return `<div class="slide" aria-hidden="${i!==S.slide}" ${i!==S.slide?'inert':''}>
 <div><h1>${nl2br(x.h)}</h1><p class="lead">${esc(x.lead)}</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn ${s.kind==='gift'?'red':''}" href="${esc(s.l1)}" style="padding:17px 32px;font-size:16px">${esc(x.c1)}</a><a class="btn line" href="${esc(s.l2)}" style="padding:17px 32px;font-size:16px">${esc(x.c2)}</a></div></div>
-<div>${heroScene(s.kind)}</div></div>`}).join('')}
+<div>${s.img?`<img class="hero-img" src="${esc(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`:heroScene(s.kind)}</div></div>`}).join('')}
 ${sl.length>1?`<div class="dots">${sl.map((s,i)=>`<button data-slide="${i}" aria-label="${i+1}" aria-current="${i===S.slide}"></button>`).join('')}</div>`:''}</div></section>`}
 const specTable=T=>`<dl class="spec">${T.spec.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
-function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--crm)'],['#/hediyye','boxes','var(--blush)'],['#/p/uz','covers','var(--sage)']];
+function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--crm)','/img/lion.webp'],['#/hediyye','boxes','var(--blush)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
  return hero()+`
 <section class="w"><ul class="trust">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span><div style="margin-top:auto">${tileArt(k)}</div></a>`).join('')}</div></section>
+<section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile reveal" href="${h}" style="background:${bg}"><b>${T.tiles[i][0]}</b><p class="mut" style="margin:8px 0 0;font-size:15px;line-height:1.5;max-width:300px">${T.tiles[i][1]}</p><span class="tl" style="margin-top:12px">${T.see} →</span><div style="margin-top:auto">${im?`<img class="tile-img" src="${im}" alt="" loading="lazy">`:tileArt(k)}</div></a>`).join('')}</div></section>
 <section class="w sec" id="kolleksiya"><div class="sec-h"><div><h2>${T.best}</h2><p class="mut" style="margin:8px 0 0;font-size:16px">${T.bestS}</p></div><a class="tl" href="#/kolleksiya">${T.coll} →</a></div>
 <div class="grid4">${live().filter(p=>p.art!=='cover').slice(0,4).map(pcard).join('')}</div></section>
 <section class="sec" style="padding-left:24px;padding-right:24px"><div class="band giftband"><div class="sec-h"><div><h2>${T.giftH}</h2><p class="mut" style="margin:10px 0 0;font-size:16px;max-width:600px;line-height:1.6">${T.giftS}</p></div><a class="btn red" href="#/hediyye">${T.allBoxes}</a></div>
 <div class="grid4 scroll-m">${D.boxes.filter(b=>b.on).map(boxcard).join('')}</div></div></section>
-<section class="w sec grid2" style="gap:72px;align-items:center"><div class="reveal" style="border-radius:28px;overflow:hidden">${layersArt()}</div>
-<div><h2 style="font-size:40px;margin-bottom:14px">${T.made}</h2><p class="mut" style="margin:0 0 24px;font-size:16px;line-height:1.65">${T.madeS}</p>${specTable(T)}<a class="tl" href="#/p/bulud" style="display:inline-block;margin-top:20px">${T.fabricLink} →</a></div></section>
+<section class="w sec grid2" style="gap:72px;align-items:center"><div class="reveal" style="border-radius:28px;overflow:hidden"><img src="/img/life1.webp" alt="" loading="lazy" style="width:100%;aspect-ratio:5/4;object-fit:cover"></div>
+<div><h2 style="font-size:40px;margin-bottom:14px">${T.made}</h2><p class="mut" style="margin:0 0 24px;font-size:16px;line-height:1.65">${T.madeS}</p>${specTable(T)}<a class="tl" href="#/kolleksiya" style="display:inline-block;margin-top:20px">${T.fabricLink} →</a></div></section>
 ${reviewsBlock()}
 <section class="sec" style="padding:96px 24px 0"><div class="band club"><div><h2>${T.clubH}</h2><p style="margin:0;font-size:17px;opacity:.9;line-height:1.6;max-width:560px">${T.clubS}</p></div><div style="justify-self:end"><a class="btn white" href="#/club">${T.clubB}</a></div></div></section>`}
 function reviewsBlock(){const T=T_(),r=D.reviews.filter(x=>x.on);if(!r.length)return '';
@@ -69,7 +69,7 @@ function viewProduct(id){const p=pr(id);if(!p||!p.on)return viewColl();const T=T
  const others=live().filter(x=>x.id!==p.id).slice(0,4);
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/kolleksiya">${T.coll}</a> / ${esc(p.n)}</div>
 <div class="pp"><div><div class="gal-main" id="gal">${p.img?`<img src="${p.img}" alt="${esc(p.n)}" style="width:100%;aspect-ratio:1;object-fit:cover">`:productArt(p,c,true)}</div>
-<div class="thumbs">${(p.colors||[]).slice(0,4).map((x,i)=>`<button data-ci="${i}" aria-label="${T.color} ${i+1}" aria-current="${i===c}">${productArt(p,i)}</button>`).join('')}</div></div>
+<div class="thumbs">${(p.imgs&&p.imgs.length>1)?p.imgs.slice(0,4).map((x,i)=>`<button data-thumb="${i}" aria-label="${i+1}" aria-current="${i===0}"><img src="${esc(x)}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover" loading="lazy"></button>`).join(''):(p.colors||[]).length>1?(p.colors||[]).slice(0,4).map((x,i)=>`<button data-ci="${i}" aria-label="${T.color} ${i+1}" aria-current="${i===c}">${productArt(p,i)}</button>`).join(''):''}</div></div>
 <div>${lv(p.badge)?`<span class="badge" style="background:var(--crm)">${esc(lv(p.badge))}</span>`:''}<h1>${esc(p.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(loc(p,'sub'))}</p>
 <div class="mut" style="display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:16px">${stars(5,16)}<b style="color:var(--txt)">[4,9]</b> · [N] ${T.rev}</div>
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(p.p)}</b>${p.old?`<span class="old" style="font-size:18px">${money(p.old)}</span>`:''}<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(p.p/3))} × 3 ${T.mo}</span></div>
@@ -96,7 +96,7 @@ ${list.length?`<div class="grid2">${list.map(b=>{const bd=lv(b.badge);return `<d
 <section class="w" style="padding-top:56px"><div class="band grid2" style="background:var(--sage);padding:clamp(28px,4vw,40px) clamp(22px,5vw,56px);align-items:center;gap:32px"><div><h2 style="font-size:34px;line-height:1.1;margin-bottom:12px">${T.own}</h2><p class="mut" style="margin:0 0 22px;font-size:16px;line-height:1.6">${T.ownS}</p><a class="btn" href="#/kolleksiya">${T.ownB}</a></div><div>${tileArt('boxes')}</div></div></section>`}
 function viewBox(id){const b=bx(id);if(!b)return viewGifts();const T=T_(),x=b[L()]||b.az;const kinds=['pillow','cover','card','box'];const bgs=['crm','sage','blush','sand'];
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/hediyye">${T.nav[1]}</a> / ${esc(x.n)}</div>
-<div class="pp"><div><div class="gal-main" style="background:${BGS[b.bg]}">${boxArt(b)}</div><div class="thumbs">${[boxArt(b),svg(480,360,bggrad(480,360,'#FFFBF6','#F7EDE3')+pillow(240,190,150,'#F2E2CC','dots')),svg(480,360,bggrad(480,360,'#FFF8F3','#F8E6DE')+cardSvg(140,90,200,150,T.cardA,T.cardB,-6)),boxArt(Object.assign({},b,{tag:'',ex:'swaddle',bg:'blush'}))].map((s,i)=>`<button data-thumb="${i}" aria-current="${i===0}" aria-label="${i+1}">${s}</button>`).join('')}</div></div>
+<div class="pp"><div><div class="gal-main" style="background:${BGS[b.bg]}">${boxArt(b)}</div><div class="thumbs">${[boxArt(b),`<img src="/img/${({angel:'angel',astro:'astronaut',bee:'bee',butterfly:'butterfly',owl:'owl',elephant:'elephant',lion:'lion',panda:'panda'})[b.exk]||'angel'}.webp" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">`,svg(480,360,bggrad(480,360,'#FFF8F3','#F8E6DE')+cardSvg(140,90,200,150,T.cardA,T.cardB,-6)),boxArt(Object.assign({},b,{tag:'',ex:'swaddle',bg:'blush'}))].map((s,i)=>`<button data-thumb="${i}" aria-current="${i===0}" aria-label="${i+1}">${s}</button>`).join('')}</div></div>
 <div>${lv(b.badge)?`<span class="badge red" style="background:var(--blush)">${esc(lv(b.badge))}</span>`:''}<h1>${esc(x.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(x.occ)}</p>
 <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(b.p)}</b><span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(b.p/3))} × 3 ${T.mo}</span></div>
 <p class="mut" style="margin:0 0 22px;font-size:16px;line-height:1.7">${esc(x.story)}</p>
