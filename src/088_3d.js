@@ -44,6 +44,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a="t3p"]')
  b.setAttribute('aria-pressed',String(a.paused));b.setAttribute('aria-label',T3L[L()][a.paused?1:0])},true);
 function load3d(){if(A3.ok!==null)return;
  const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl'))){A3.ok=false;return}
- A3.ok=true;const s=document.createElement('script');s.src='/3d.js?v='+(window.B3V||4);s.async=true;
+ A3.ok=true;const s=document.createElement('script');s.src='/3d.js?v='+(window.B3V||3);s.async=true;
  s.onload=()=>{window.B3D.init(LOGO_SVG).then(()=>{A3.lib=window.B3D;a3scan(document)})};s.onerror=()=>{A3.ok=false};document.head.appendChild(s);
  new MutationObserver(ms=>{if(!A3.lib)return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){a3scan(n.parentNode||n);break}}).observe(document.body,{childList:true,subtree:true})}

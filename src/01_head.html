@@ -367,11 +367,21 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 
 /* photo slider (full-bleed, text over image) */
 .hero .band.slider.ph{padding:0;min-height:0;background:#F6E8DC;align-items:stretch}
-.slide.ph{display:block;position:relative;min-height:600px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform:scale(1.04);transition:transform 6s ease}
+.slide.ph{display:block;position:relative;min-height:clamp(600px,48vw,720px);overflow:hidden;align-self:stretch;height:100%}
+.hero .band.slider.ph{grid-template-rows:1fr}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 22%;transform:scale(1.04);transition:transform 6s ease}
 .slide.ph[aria-hidden=false] .hero-bg{transform:scale(1)}
 .slide.ph::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,247,240,.94) 0%,rgba(255,247,240,.82) 30%,rgba(255,247,240,.35) 50%,rgba(255,247,240,0) 64%)}
 .slide.ph .htxt{position:relative;z-index:2;max-width:560px;padding:110px 0 110px 72px}
+@media (min-width:761px) and (max-width:1240px){
+ .slide.ph{min-height:540px}
+ .slide.ph .htxt{max-width:430px;padding:84px 0 96px 48px}
+ .slide.ph .htxt h1{font-size:46px}
+ .slide.ph .htxt .lead{font-size:16px}
+ .hero-bg{object-position:78% 22%}
+ .slide.ph::before{background:linear-gradient(90deg,rgba(255,247,240,.96) 0%,rgba(255,247,240,.88) 34%,rgba(255,247,240,.45) 52%,rgba(255,247,240,0) 66%)}
+ .hero .band.slider.ph .dots{left:48px}
+}
 .hero .band.slider.ph .dots{z-index:3}
 /* category tiles: photo bleeds to the card edges */
 .tile{position:relative;overflow:hidden;min-height:440px}
@@ -397,6 +407,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tile2 .tl{border-color:transparent}
 .tile2:hover .tl{background:var(--brn);color:#fff}
 @media (max-width:760px){.scroll-m>.tile2{flex-basis:78vw}.tile2{aspect-ratio:4/5}.tile2 b{font-size:24px}}
+@media (max-width:760px){.cl-launch{display:none!important}}
+.gcard .gimg>img{width:100%;height:100%;min-height:100%;object-fit:cover}
 </style>
 </head>
 <body>

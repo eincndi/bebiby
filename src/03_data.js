@@ -38,15 +38,15 @@ function seed(){
    ru:{sub:'Кремово-чёрная',desc:'Кремовая панда: чёрные ушки, чёрные лапки и вышитый листик бамбука.'},
    en:{sub:'Cream and black',desc:'A cream panda with black ears, black arm patches and a stitched bamboo leaf.'}}];
  const B=[
-  {id:'xos',p:59,box:'#F6EEE3',bg:'blush',tag:{az:'Xoş gəldin',ru:'Привет, малыш',en:'Welcome'},ex:'prot',exk:'angel',occ:'dogum',badge:{az:'Çox seçilən',ru:'Чаще выбирают',en:'Most chosen'},on:true,
+  {id:'xos',img:'/img/box_xos.webp',p:59,box:'#F6EEE3',bg:'blush',tag:{az:'Xoş gəldin',ru:'Привет, малыш',en:'Welcome'},ex:'prot',exk:'angel',occ:'dogum',badge:{az:'Çox seçilən',ru:'Чаще выбирают',en:'Most chosen'},on:true,
    az:{n:'Xoş gəldin',occ:'Doğum evinə, ilk günlərə',inside:['Mələk qoruyucu','Muslin bələk','Əl ilə yazılmış kart','Qırmızı lentli qutu'],story:'Körpə doğulan gün gedən qutu. Qoruyucu bir az sonra, oturmağa başlayanda lazım olacaq, bələk isə ilk gündən.'},
    ru:{n:'Привет, малыш',occ:'В роддом, на первые дни',inside:['Защита «Ангел»','Муслиновая пелёнка','Открытка от руки','Коробка с красной лентой'],story:'Коробка на день рождения малыша. Защита пригодится, когда он начнёт садиться, а пелёнка — с первого дня.'},
    en:{n:'Welcome',occ:'For the hospital and first days',inside:['Angel protector','Muslin swaddle','Handwritten card','Box with a red ribbon'],story:'For the day the baby arrives. The protector comes into its own once baby starts sitting up; the swaddle is for day one.'}},
-  {id:'qirx',p:55,box:'#F3E3D3',bg:'sand',tag:{az:'40 gün',ru:'40 дней',en:'40 days'},ex:'prot',exk:'elephant',occ:'qirx',badge:{az:'Ənənəvi',ru:'Традиция',en:'Tradition'},on:true,
+  {id:'qirx',img:'/img/box_qirx.webp',p:55,box:'#F3E3D3',bg:'sand',tag:{az:'40 gün',ru:'40 дней',en:'40 days'},ex:'prot',exk:'elephant',occ:'qirx',badge:{az:'Ənənəvi',ru:'Традиция',en:'Tradition'},on:true,
    az:{n:'40 gün',occ:'Gözaydınlığı ziyarəti üçün',inside:['Fil qoruyucu','Qızılı möhürlü kart','Qırmızı lentli qutu'],story:'Körpənin qırxı çıxandan sonra ziyarətə gedirlər. Bu qutu o ziyarət üçündür.'},
    ru:{n:'40 дней',occ:'На визит после 40 дней',inside:['Защита «Слонёнок»','Открытка с золотой печатью','Коробка с красной лентой'],story:'Малыша навещают, когда пройдут первые сорок дней. Эта коробка для такого визита.'},
    en:{n:'40 days',occ:'For the 40-day visit',inside:['Elephant protector','Card with a gold seal','Box with a red ribbon'],story:'In Azerbaijan, family and friends visit once the baby’s first forty days are over. This box is for that visit.'}},
-  {id:'dis',p:49,box:'#E7EFE4',bg:'sage',tag:{az:'İlk diş',ru:'Первый зуб',en:'First tooth'},ex:'prot',exk:'bee',occ:'dis',badge:{az:'',ru:'',en:''},on:true,
+  {id:'dis',img:'/img/box_dis.webp',p:49,box:'#E7EFE4',bg:'sage',tag:{az:'İlk diş',ru:'Первый зуб',en:'First tooth'},ex:'prot',exk:'bee',occ:'dis',badge:{az:'',ru:'',en:''},on:true,
    az:{n:'Diş hədiyi',occ:'İlk diş mərasiminə',inside:['Arı qoruyucu','Kart','Kiçik kisə'],story:'İlk diş çıxanda hədik bişirib qonaq çağırırlar. Bu vaxt körpə adətən oturur və ilk addımlara hazırlaşır.'},
    ru:{n:'Первый зуб',occ:'На праздник первого зуба',inside:['Защита «Пчёлка»','Открытка','Мешочек'],story:'Когда прорезается первый зуб, варят хедик и зовут гостей. В это время малыш уже сидит и готовится к первым шагам.'},
    en:{n:'First tooth',occ:'For the first-tooth party',inside:['Bee protector','Card','Small pouch'],story:'When the first tooth comes through, families cook hedik and invite guests. By then baby is sitting up and getting ready to walk.'}},
@@ -259,3 +259,9 @@ Object.assign(TX.en,{
  itemNote:['Protector','Muslin swaddle','Handwritten','No price on the slip'],
  faqs:[['How does pay on delivery work?','The courier arrives, you check the item, then pay in cash or by card.'],['How does the instalment plan work?','With a BirKart, TamKart or Birbank card you can split the amount over 3 months, interest-free.'],['What age is it for?','From when baby starts sitting up until walking is steady, usually [6 months – 3 years].'],['Can baby sleep in it?','No. Only while awake and with an adult nearby.'],['How do I wash it?','30°C on a gentle cycle in a laundry bag. No tumble dryer.'],['Do you ship to Russia?','[Time, price, payment method]']],
  goShop:'See the designs',searchPh:'Angel, bee, box'});
+Object.assign(TX.az,{tileB:['Modellərə bax','Qutulara bax','Ətraflı'],allP:'Hamısına bax'});
+Object.assign(TX.ru,{tileB:['Смотреть модели','Смотреть коробки','Подробнее'],allP:'Смотреть все'});
+Object.assign(TX.en,{tileB:['Shop protectors','Shop gift boxes','Learn more'],allP:'Shop all'});
+Object.assign(TX.az,{spec:[['Qayışlar','Tənzimlənir, çiyni sıxmır'],['Yuyulma','Maşında, 30°C, torbada'],['Modellər','8 personaj, eyni ölçü'],['Üz parçası','[Kristal məxmər / pambıq]'],['Dolğu','[PP pambıq]'],['Çəki','[~200 q]'],['Yaş','[6 ay – 3 yaş]']]});
+Object.assign(TX.ru,{spec:[['Ремешки','Регулируются, не давят на плечи'],['Стирка','В машинке, 30°C, в мешке'],['Модели','8 персонажей, один размер'],['Ткань','[Кристалл-велюр / хлопок]'],['Наполнитель','[Синтепух PP]'],['Вес','[~200 г]'],['Возраст','[6 мес – 3 года]']]});
+Object.assign(TX.en,{spec:[['Straps','Adjustable, easy on the shoulders'],['Washing','Machine, 30°C, in a laundry bag'],['Designs','8 characters, one size'],['Fabric','[Crystal velour / cotton]'],['Filling','[PP fibre]'],['Weight','[~200 g]'],['Age','[6 months – 3 years]']]});
