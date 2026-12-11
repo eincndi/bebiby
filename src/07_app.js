@@ -4,7 +4,7 @@ function render(keepScroll){const h=location.hash||'#/',seg=h.slice(2).split('/'
  const isPanel=seg[0]==='panel';document.body.classList.toggle('has-mbar',!isPanel&&['p','qutu'].includes(seg[0]));
  let main;
  if(isPanel)main=viewPanel(seg[1]);
- else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;default:main=viewHome()}
+ else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;case'siyahi':main=viewRegistry();break;case's':main=viewRegistryPublic(seg[1]);break;case'g':main=seg[1]==='new'?viewGroupNew(seg[2],seg[3]):viewGroup(seg[1]);break;case'test':main=viewQuiz();break;default:main=viewHome()}
   main=header()+`<main id="main">${main}</main>`+footer()+`<a class="wa" href="${waLink(T_().waAsk)}" target="_blank" rel="noopener" aria-label="WhatsApp — ${T_().waAsk}">${ic('wa',20,'#fff')}<span>${T_().waAsk}</span></a>`+clubLauncher()+mbar(seg)+(S.cartOpen?cartDrawer():'')+(S.clubOpen?clubDrawer():'')+(S.search?searchModal():'')+(S.pop?popupModal():'')}
  app.innerHTML=main;if(!keepScroll)window.scrollTo(0,0);
  document.title=isPanel?'bebiby — Panel':T_().title;
