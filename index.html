@@ -350,7 +350,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
  .two,.three,.split{grid-template-columns:minmax(0,1fr)}
  .ft .bot{flex-direction:column}
 }
-@media (prefers-reduced-motion:reduce){*:not(.tscene *):not(.mq-t){animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*:not(.tscene *):not(.mq-t):not(.tb-rot i){animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .hero-img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:26px}
 .tile-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;margin-top:16px}
 .a3{display:block;position:relative;line-height:0}
@@ -478,6 +478,57 @@ body:has(.mmenu){overflow:hidden}
 .ben-g span{font-size:15px;color:rgba(255,255,255,.85)}
 footer.ft,.ft{margin-top:0!important}
 @media (max-width:760px){.mq-sec{padding-top:64px}.mq-sec p{margin-bottom:24px;font-size:15px}.mq-t img{height:300px}.ben{padding:40px 0;margin-top:64px}.ben-g{grid-template-columns:1fr 1fr;gap:28px 14px}.ben-g b{font-size:17px}.ben-g span{font-size:13px}.ben-g svg{width:38px;height:38px}}
+.qz-wrap{max-width:1000px;margin:0 auto}.qz-wrap .lead{max-width:720px}
+.qz-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.qz-box{max-width:480px}
+@media (max-width:760px){.qz-res{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.gf-act{display:flex;gap:10px;margin-top:24px}.gf-act .btn[type=submit]{flex:1;min-width:0;white-space:normal;line-height:1.25}.gf-act .btn.line{flex:0 0 auto}
+@media (max-width:420px){.gf-act{flex-direction:column-reverse}.gf-act .btn{width:100%}}
+/* QA pass */
+.gr-page{padding-top:40px;padding-bottom:24px}
+.gr-narrow{max-width:680px}
+.gr-page .badge,.qz-wrap .badge{background:var(--blush);color:var(--brn)}
+.lead{line-height:1.6}
+.qz-wrap{max-width:820px}
+.qz-res{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.qz-res>.pc:only-child{max-width:320px}
+.qz-box .boxc{border:1px solid var(--line);border-radius:22px}
+.qz-steps+.qz-q{margin-top:22px}.qz-opts+.btn{margin-top:24px!important}
+.gr-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gr-share input{text-overflow:ellipsis}.gr-share .btn{flex:0 0 auto}
+.gr-card{gap:16px}.gr-card .chips{margin-bottom:4px}
+.pp .grid2>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:981px){.pp>div:first-child{position:sticky;top:96px}}
+.thumbs button{outline:2.5px solid transparent;outline-offset:-2.5px;transition:outline-color .2s}
+.thumbs button[aria-current=true]{outline:2.5px solid var(--brn);outline-offset:-2.5px}
+.cardprev{transform:rotate(-1deg);margin:6px}
+.trust{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+.ben-g span{text-wrap:balance;max-width:30ch}
+.ben-g b{text-wrap:balance}
+.pc{display:flex;flex-direction:column}
+.pc .info>span.mut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;line-height:1.45}
+.tb-rot{display:none}
+.slide.ph[aria-hidden=true] .htxt{opacity:0;transition:opacity .15s}
+.slide.ph[aria-hidden=false] .htxt{opacity:1;transition:opacity .5s .15s}
+@media (max-width:760px){
+ .trust{grid-template-columns:1fr}
+ .mbar{align-items:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -14px rgba(60,30,15,.3)}
+ .mbar .btn{padding:14px 18px}
+ .steps{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px}
+ .steps span{flex:0 0 auto;padding:8px 12px;font-size:13px}
+ .gr-share .btn,.gr-inl .btn{flex:1 1 100%}
+ .gr-inl{flex-wrap:wrap}.gr-inl input{flex:1 1 100%}
+ .gr-share{flex-direction:column}.gr-share input{flex:none;width:100%}
+ .slide.ph .htxt .btn{width:100%;justify-content:center}
+ .gr-ri{flex-direction:row;align-items:stretch}.gr-ri img{width:110px;aspect-ratio:auto;height:auto;object-fit:cover;flex:0 0 110px}.gr-ri .gr-rb{flex:1;padding:12px 14px}
+ .gr-grid{grid-template-columns:1fr}
+ .qz-res{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qz-res>.pc:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 6px);justify-self:center}
+ .topbar{white-space:nowrap;overflow:hidden;position:relative;height:34px;padding:0!important}
+ .tb-full{display:none}.tb-rot{display:block;position:relative;height:100%}
+ .tb-rot i{font-style:normal;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:tbr calc(var(--n)*3.5s) infinite}
+}
+@keyframes tbr{0%{opacity:0;transform:translateY(6px)}3%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -861,7 +912,7 @@ const itemPrice=i=>(itemOf(i)||{}).p||0;
 function totals(){const sub=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);const fee=D.settings.fees[S.city]??3;const ship=!D.cart.length?0:(sub>=D.settings.free?0:fee);const disc=!S.promo?0:S.promo.amt?Math.min(S.promo.amt,sub):Math.round(sub*S.promo.pct)/100;return{sub,ship,disc,tot:Math.max(0,sub-disc+ship)}}
 function header(){const n=cartN(),T=T_(),r=location.hash;
  const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
- return `<div class="topbar">${esc(lv(D.bar))}</div>
+ return `<div class="topbar"><span class="tb-full">${esc(lv(D.bar))}</span><span class="tb-rot">${String(lv(D.bar)).split(/\s*·\s*/).map((x,i)=>`<i style="animation-delay:${i*3.5}s;--n:${String(lv(D.bar)).split(/\s*·\s*/).length}">${esc(x)}</i>`).join('')}</span></div>
 <header class="hd"><div class="w">
 <button class="ico menu-b" data-a="menu" aria-label="${T.menu}" aria-expanded="${S.menu}">${ic('menu',24)}</button>
 <a href="#/" aria-label="bebiby">${LOGO}</a>
@@ -1007,7 +1058,7 @@ ${o.pay==='someone'?`<div class="card" style="margin:18px auto;max-width:480px;t
 /* gift flow: #/hediyye/gonder/:id/:step */
 function viewGiftFlow(id,step){const b=bx(id);if(!b)return viewGifts();const T=T_();step=+step||1;
  if(!S.gift||S.gift.id!==id)S.gift={id,text:T.tpls[0],from:'',to:'',toTel:'',where:'home',hosp:'',addr:'',surprise:true,date:'tom',time:0,name:'',tel:'+994 ',pay:D.settings.card?'card':D.settings.taksit?'taksit':'someone'};
- const g=S.gift;const stepper=`<div class="steps">${T.gSteps.map((s,i)=>`<span ${i+1===step?'aria-current="step"':''} class="${i+1<step?'ok':''}">${i+1<step?ic('check',14,'currentColor',2.6):i+1}. ${s}</span>`).join('')}</div>`;
+ const g=S.gift;const stepper=`<div class="steps">${T.gSteps.map((s,i)=>`<span ${i+1===step?'aria-current="step"':''} class="${i+1<step?'ok':''}">${i+1<step?ic('check',14,'currentColor',2.6):(i+1)+'.'} ${s}</span>`).join('')}</div>`;
  let body='';
  if(step===1)body=`<h1 style="font-size:34px;margin-bottom:6px">${T.cardT}</h1><p class="mut" style="margin:0 0 18px">${T.cardLim}</p>
 <div class="tpl">${T.tpls.map(x=>`<button type="button" class="chip" data-tpl="${esc(x)}" aria-pressed="${g.text===x}">${esc(x)}</button>`).join('')}</div>
@@ -1024,7 +1075,7 @@ ${g.date==='pick'?`<div class="fld" style="margin-top:12px"><label for="gd">${T.
 <h2 style="font-size:20px;margin:10px 0 12px">${T.payT}</h2><div style="display:flex;flex-direction:column;gap:10px">${[['card',...T.payM.card],['taksit',...T.payM.taksit],['wa',...T.payM.wa],['someone',T.someone,T.someoneS]].filter(x=>x[0]==='someone'||D.settings[x[0]==='wa'?'waOrder':x[0]]).map(([k,a,s])=>`<label class="radio"><input type="radio" name="gpay" value="${k}" ${g.pay===k?'checked':''}><span><b>${a}</b><small>${s}</small></span></label>`).join('')}
 <label class="radio off" aria-disabled="true"><input type="radio" disabled><span><b>${T.payM.cod[0]}</b><small>${T.noCod}</small></span></label></div>`;
  return `<section class="w"><div class="crumb"><a href="#/hediyye">${T.nav[1]}</a> / ${esc(loc(b,'n'))}</div><div class="co"><form class="card" data-f="gift" data-step="${step}" novalidate>${stepper}${body}
-<div style="display:flex;gap:10px;margin-top:24px">${step>1?`<a class="btn line" href="#/hediyye/gonder/${id}/${step-1}">${T.back}</a>`:''}<button class="btn ${step===3?'red':''}" type="submit" style="flex:1">${step===3?T.place+' · '+money(b.p+(D.settings.fees[S.city]??3)*(b.p>=D.settings.free?0:1)):T.next}</button></div></form>
+<div class="gf-act">${step>1?`<a class="btn line" href="#/hediyye/gonder/${id}/${step-1}">${T.back}</a>`:''}<button class="btn ${step===3?'red':''}" type="submit">${step===3?T.place+' · '+money(b.p+(D.settings.fees[S.city]??3)*(b.p>=D.settings.free?0:1)):T.next}</button></div></form>
 <aside class="sum"><div style="border-radius:22px;overflow:hidden;margin-bottom:16px">${boxArt(b)}</div><b style="font-size:22px;color:var(--brn)">${esc(loc(b,'n'))}</b><p class="mut" style="margin:4px 0 16px;font-size:14px">${esc((b[L()]||b.az).inside.join(' · '))}</p>
 <div class="cardprev" id="cprev">${esc(g.text)}${g.from?`\n\n— ${esc(g.from)}`:''}</div>
 <div class="row" style="margin-top:22px"><span>${T.sub}</span><span>${money(b.p)}</span></div><div class="row"><span>${T.ship}</span><span>${b.p>=D.settings.free?T.free:money(D.settings.fees.baku)}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(b.p+(b.p>=D.settings.free?0:D.settings.fees.baku))}</span></div>
@@ -1597,37 +1648,37 @@ const got=key=>(S.gl||{})[key];
 
 /* ---------- registry ---------- */
 function viewRegistry(){const G=G_(),T=T_();const me=D.me;
- if(!me||!me.key)return `<section class="w sec gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p><div class="pcard gr-card"><p style="margin:0 0 14px">${G.regJoin}</p><button class="btn" data-a="openClub">${G.regJoinB}</button></div></section>`;
+ if(!me||!me.key)return `<section class="w gr-page gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p><div class="pcard gr-card"><p style="margin:0 0 14px">${G.regJoin}</p><button class="btn" data-a="openClub">${G.regJoinB}</button></div></section>`;
  const r=got('regmine');if(r===undefined){load('regmine',()=>rpc('registry_mine',{p_tel:me.tel,p_key:me.key}));}
  const cur=r&&!r.err&&!r.none&&!r.loading?r:{baby:'',due:'',note:'',items:[]};
  const want={};(cur.items||[]).forEach(i=>want[i.t+':'+i.id]=i);
  const pick=[...live().map(p=>['p',p.id]),...D.boxes.filter(b=>b.on).map(b=>['box',b.id])];
  const link=cur.slug?SITE+'#/s/'+cur.slug:'';
- return `<section class="w sec gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p>
+ return `<section class="w gr-page gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p>
  ${link?`<div class="pcard gr-card"><b class="gr-l">${G.regShare}</b>${shareRow(link,G.regWaMsg)}</div>`:''}
  <form class="pcard gr-card" data-f="regSave"><div class="gr-2"><label>${G.regBaby}<input id="rg_baby" maxlength="60" value="${esc(cur.baby||'')}"></label><label>${G.regDue}<input id="rg_due" type="date" value="${esc(cur.due||'')}"></label></div>
  <label>${G.regNote}<textarea id="rg_note" maxlength="280" rows="2">${esc(cur.note||'')}</textarea></label>
  <b class="gr-l" style="margin-top:8px">${G.regPick}</b><div class="gr-pick">${pick.map(([t,id])=>{const w=want[t+':'+id];const n=w?w.want:0;return `<div class="gr-pi"><img src="${gImg(t,id)}" alt="" loading="lazy"><div><b>${esc(gName(t,id))}</b><small class="mut">${money(gItem(t,id).p)}${w&&w.got?` · ${w.got}/${w.want} ${G.regGot}`:''}</small></div><div class="qty sm"><button type="button" data-rq="${t}:${id}" data-d="-1" aria-label="-">−</button><output id="rq_${t}_${id}">${n}</output><button type="button" data-rq="${t}:${id}" data-d="1" aria-label="+">+</button></div></div>`}).join('')}</div>
  <button class="btn full" type="submit" style="margin-top:16px">${G.regSave}</button></form></section>`}
 function viewRegistryPublic(slug){const G=G_(),T=T_();const r=got('reg:'+slug);if(r===undefined)load('reg:'+slug,()=>rpc('registry_get',{p_slug:slug}));
- if(!r||r.loading)return `<section class="w sec gr-narrow"><p class="mut">…</p></section>`;
- if(r.err||r.none)return `<section class="w sec gr-narrow"><p class="mut">${G.regNone}</p></section>`;
- return `<section class="w sec gr-narrow"><span class="badge">${G.regH}</span><h1 style="margin-top:12px">${esc(r.baby||'bebiby')}${L()==='az'?' '+G.regFor:G.regFor}</h1>${r.due?`<p class="mut">${G.regDueL}: ${dOnly(r.due)}</p>`:''}${r.note?`<p class="lead">${esc(r.note)}</p>`:''}
+ if(!r||r.loading)return `<section class="w gr-page gr-narrow"><p class="mut">…</p></section>`;
+ if(r.err||r.none)return `<section class="w gr-page gr-narrow"><p class="mut">${G.regNone}</p></section>`;
+ return `<section class="w gr-page qz-wrap"><span class="badge">${G.regH}</span><h1 style="margin-top:12px">${esc(r.baby||'bebiby')}${L()==='az'?' '+G.regFor:G.regFor}</h1>${r.due?`<p class="mut">${G.regDueL}: ${dOnly(r.due)}</p>`:''}${r.note?`<p class="lead">${esc(r.note)}</p>`:''}
  ${(r.items||[]).length?`<div class="gr-grid">${r.items.map(i=>{const o=gItem(i.t,i.id);if(!o)return '';const full=i.got>=i.want;return `<div class="gr-ri${full?' done':''}"><img src="${gImg(i.t,i.id)}" alt="" loading="lazy"><div class="gr-rb"><b>${esc(gName(i.t,i.id))}</b><span class="price">${money(o.p)}</span><div class="gr-bar"><i style="width:${Math.round(100*Math.min(1,i.got/i.want))}%"></i></div><small class="mut">${i.got}/${i.want} ${G.regGot}</small>
  ${full?`<span class="btn line full" aria-disabled="true">${G.regFull} ✓</span>`:`<button class="btn full" data-regadd="${i.t}:${i.id}" data-slug="${esc(r.slug)}">${G.regAdd}</button>`}</div></div>`}).join('')}</div>`:`<p class="mut">${G.regEmpty}</p>`}</section>`}
 
 /* ---------- group gift ---------- */
 function viewGroupNew(t,id){const G=G_(),T=T_();const o=gItem(t,id);if(!o)return viewHome();const sh=S.grpShares||3;
- return `<section class="w sec gr-narrow"><h1>${G.grpH}</h1><p class="lead">${G.grpS}</p>
+ return `<section class="w gr-page gr-narrow"><h1>${G.grpH}</h1><p class="lead">${G.grpS}</p>
  <div class="pcard gr-card gr-item"><img src="${gImg(t,id)}" alt=""><div><b>${esc(gName(t,id))}</b><span class="price">${money(o.p)}</span><small class="mut">${money(o.p/sh)} ${G.grpEach}</small></div></div>
  <form class="pcard gr-card" data-f="grpNew" data-t="${t}" data-id="${id}"><label>${G.grpShares}</label><div class="chips">${[2,3,4,5,6].map(n=>`<button type="button" class="chip" data-gsh="${n}" aria-pressed="${sh===n}">${n}</button>`).join('')}</div>
  <div class="gr-2"><label>${G.grpName}<input id="gn_name" required maxlength="40" autocomplete="name"></label><label>${G.grpTel}<input id="gn_tel" required inputmode="tel" placeholder="+994" autocomplete="tel"></label></div>
  <label>${G.grpMsg}<input id="gn_msg" maxlength="200"></label><p class="mut" style="font-size:14px;margin:4px 0 14px">${G.grpHow}</p><button class="btn full" type="submit">${G.grpCreate}</button></form></section>`}
 function viewGroup(gid){const G=G_(),T=T_();const g=got('grp:'+gid);if(g===undefined)load('grp:'+gid,()=>rpc('group_get',{p_id:gid}));
- if(!g||g.loading)return `<section class="w sec gr-narrow"><p class="mut">…</p></section>`;
- if(g.err||g.none)return `<section class="w sec gr-narrow"><p class="mut">${G.grpNone}</p></section>`;
+ if(!g||g.loading)return `<section class="w gr-page gr-narrow"><p class="mut">…</p></section>`;
+ if(g.err||g.none)return `<section class="w gr-page gr-narrow"><p class="mut">${G.grpNone}</p></section>`;
  const n=g.parts.length,full=n>=g.shares,mine=(ls('bb-grp')||[]).includes(g.id),org=(ls('bb-grp-org')||[]).includes(g.id);const link=SITE+'#/g/'+g.id;
- return `<section class="w sec gr-narrow"><span class="badge">${G.grpH}</span><h1 style="margin-top:12px">${esc(gName(g.t,g.item))}</h1>${g.msg?`<p class="lead">“${esc(g.msg)}”</p>`:''}
+ return `<section class="w gr-page gr-narrow"><span class="badge">${G.grpH}</span><h1 style="margin-top:12px">${esc(gName(g.t,g.item))}</h1>${g.msg?`<p class="lead">“${esc(g.msg)}”</p>`:''}
  <div class="pcard gr-card gr-item"><img src="${gImg(g.t,g.item)}" alt=""><div><span class="price">${money(g.target)}</span><small class="mut">${money(g.target/g.shares)} ${G.grpEach}</small><div class="gr-bar" style="margin-top:10px"><i style="width:${Math.round(100*n/g.shares)}%"></i></div><small class="mut">${n}/${g.shares} ${G.grpOf} · ${full?G.grpFull:G.grpOpen}</small></div></div>
  <div class="pcard gr-card"><ul class="gr-parts">${g.parts.map((p,i)=>`<li><span class="gr-av">${esc((p.name||'?')[0].toUpperCase())}</span>${esc(p.name)}${i===0?` <small class="mut">· ${G.grpOrg}</small>`:''}<b>${money(p.amt)}</b></li>`).join('')}${Array.from({length:Math.max(0,g.shares-n)}).map(()=>`<li class="mut"><span class="gr-av gr-e">?</span>…</li>`).join('')}</ul>
  <p class="mut" style="font-size:14px;margin:10px 0 0">${G.grpHow}</p></div>
@@ -1638,15 +1689,15 @@ function viewGroup(gid){const G=G_(),T=T_();const g=got('grp:'+gid);if(g===undef
 
 /* ---------- quiz ---------- */
 function viewQuiz(){const G=G_(),T=T_();const a=S.qz||[];const st=a.length;
- if(st<3){const [q,opts]=G.qzQ[st];return `<section class="w sec gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzH}</h1><p class="mut">${G.qzS}</p>
+ if(st<3){const [q,opts]=G.qzQ[st];return `<section class="w gr-page gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzH}</h1><p class="mut">${G.qzS}</p>
  <div class="qz-steps">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><h2 class="qz-q">${q}</h2><div class="qz-opts">${opts.map((o,i)=>`<button class="qz-o" data-qz="${i}">${o}</button>`).join('')}</div>
  ${st?`<button class="btn ghost" data-qzback="1" style="margin-top:12px">←</button>`:''}</section>`}
  const [age,who,style]=a;const map=[['melek','kepenek'],['astronavt','fil'],['ari','aslan'],['panda','bayqus','fil']];
  const picks=map[style].map(pr).filter(p=>p&&p.on).slice(0,3);const box=who===1||age===0?bx(age===0?'xos':age===3?'ad':age===2?'ad':'dis'):null;
- return `<section class="w sec"><div class="gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzRes}</h1>${age===0?`<p class="lead">${G.qzYoung}</p>`:''}</div>
- <div class="grid4" style="margin-top:24px">${picks.map(p=>pcard(p)).join('')}</div>
- ${box?`<div class="gr-narrow" style="margin-top:36px"><h2 style="font-size:28px;margin-bottom:16px">${G.qzBox}</h2>${boxcard(box)}</div>`:''}
- <div class="gr-narrow" style="margin-top:24px"><button class="btn line" data-qzreset="1">${G.qzAgain}</button></div></section>`}
+ return `<section class="w gr-page"><div class="qz-wrap"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzRes}</h1>${age===0?`<p class="lead">${G.qzYoung}</p>`:''}
+ <div class="qz-res">${picks.map(p=>pcard(p)).join('')}</div>
+ ${box?`<h2 style="font-size:28px;margin:44px 0 16px">${G.qzBox}</h2><div class="qz-box">${boxcard(box)}</div>`:''}
+ <button class="btn line" data-qzreset="1" style="margin-top:28px">${G.qzAgain}</button></div></section>`}
 
 /* ---------- product + box page extras ---------- */
 function ugcBlock(pid){const G=G_();const list=got('ugc:'+pid);if(list===undefined)load('ugc:'+pid,()=>rpc('ugc_list',{p_pid:pid}));
@@ -1752,7 +1803,7 @@ const MX={az:{h:'Hər addımda bir az daha arxayın',s:'Emekləmək, ilk addıml
 const MOMENTS=['/img/m1.webp','/img/m2.webp','/img/life2.webp','/img/m3.webp','/img/m4.webp','/img/m5.webp','/img/life1.webp','/img/m6.webp'];
 function momentsStrip(){const M=MX[L()]||MX.az;const u=got('ugc:all');if(u===undefined)load('ugc:all',()=>rpc('ugc_list',{p_pid:null}));
  const base=SB_URL+'/storage/v1/object/public/ugc/';const list=[...(Array.isArray(u)?u.slice(0,8).map(x=>base+x.path):[]),...MOMENTS];
- const one=list.map(s=>`<img src="${esc(s)}" alt="" loading="lazy" draggable="false">`).join('');
+ const one=list.map(s=>`<img src="${esc(s)}" alt="" decoding="async" draggable="false">`).join('');
  return `<section class="mq-sec"><div class="w" style="text-align:center"><h2>${M.h}</h2><p class="mut">${M.s}</p></div><div class="mq" aria-hidden="true"><div class="mq-t">${one}${one}</div></div></section>`}
 const BI=['<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
  '<circle cx="12" cy="9" r="4.5"/><circle cx="12" cy="9" r="1.6"/><path d="M8.5 12.5L6 21l6-3 6 3-2.5-8.5"/>',
@@ -1772,7 +1823,7 @@ function render(keepScroll){const h=location.hash||'#/',seg=h.slice(2).split('/'
  if(isPanel)main=viewPanel(seg[1]);
  else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;case'siyahi':main=viewRegistry();break;case's':main=viewRegistryPublic(seg[1]);break;case'g':main=seg[1]==='new'?viewGroupNew(seg[2],seg[3]):viewGroup(seg[1]);break;case'test':main=viewQuiz();break;default:main=viewHome()}
   main=header()+`<main id="main">${main}</main>`+footer()+`<a class="wa" href="${waLink(T_().waAsk)}" target="_blank" rel="noopener" aria-label="WhatsApp — ${T_().waAsk}">${ic('wa',20,'#fff')}<span>${T_().waAsk}</span></a>`+clubLauncher()+mbar(seg)+(S.cartOpen?cartDrawer():'')+(S.clubOpen?clubDrawer():'')+(S.search?searchModal():'')+(S.pop?popupModal():'')}
- app.innerHTML=main;if(!keepScroll)window.scrollTo(0,0);
+ main=main.replace(/₼-(?=[a-zəüöığşç])/g,'₼\u2011').replace(/Club-(?=[a-zəüöığşç])/g,'Club\u2011');app.innerHTML=main;if(!keepScroll)window.scrollTo(0,0);
  document.title=isPanel?'bebiby — Panel':T_().title;
  reveal();if(S.search){const q=document.getElementById('sq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
 function mbar(seg){const T=T_();if(seg[0]==='p'){const p=pr(seg[1]);if(!p)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(p.p)}</b><br><small class="mut">${T.taksit}</small></div><button class="btn full" data-add="${p.id}" ${p.stock<=0?'disabled':''}>${T.add}</button></div>`}

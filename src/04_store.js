@@ -13,7 +13,7 @@ const itemPrice=i=>(itemOf(i)||{}).p||0;
 function totals(){const sub=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);const fee=D.settings.fees[S.city]??3;const ship=!D.cart.length?0:(sub>=D.settings.free?0:fee);const disc=!S.promo?0:S.promo.amt?Math.min(S.promo.amt,sub):Math.round(sub*S.promo.pct)/100;return{sub,ship,disc,tot:Math.max(0,sub-disc+ship)}}
 function header(){const n=cartN(),T=T_(),r=location.hash;
  const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
- return `<div class="topbar">${esc(lv(D.bar))}</div>
+ return `<div class="topbar"><span class="tb-full">${esc(lv(D.bar))}</span><span class="tb-rot">${String(lv(D.bar)).split(/\s*·\s*/).map((x,i)=>`<i style="animation-delay:${i*3.5}s;--n:${String(lv(D.bar)).split(/\s*·\s*/).length}">${esc(x)}</i>`).join('')}</span></div>
 <header class="hd"><div class="w">
 <button class="ico menu-b" data-a="menu" aria-label="${T.menu}" aria-expanded="${S.menu}">${ic('menu',24)}</button>
 <a href="#/" aria-label="bebiby">${LOGO}</a>

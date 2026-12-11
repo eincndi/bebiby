@@ -48,7 +48,7 @@ ${o.pay==='someone'?`<div class="card" style="margin:18px auto;max-width:480px;t
 /* gift flow: #/hediyye/gonder/:id/:step */
 function viewGiftFlow(id,step){const b=bx(id);if(!b)return viewGifts();const T=T_();step=+step||1;
  if(!S.gift||S.gift.id!==id)S.gift={id,text:T.tpls[0],from:'',to:'',toTel:'',where:'home',hosp:'',addr:'',surprise:true,date:'tom',time:0,name:'',tel:'+994 ',pay:D.settings.card?'card':D.settings.taksit?'taksit':'someone'};
- const g=S.gift;const stepper=`<div class="steps">${T.gSteps.map((s,i)=>`<span ${i+1===step?'aria-current="step"':''} class="${i+1<step?'ok':''}">${i+1<step?ic('check',14,'currentColor',2.6):i+1}. ${s}</span>`).join('')}</div>`;
+ const g=S.gift;const stepper=`<div class="steps">${T.gSteps.map((s,i)=>`<span ${i+1===step?'aria-current="step"':''} class="${i+1<step?'ok':''}">${i+1<step?ic('check',14,'currentColor',2.6):(i+1)+'.'} ${s}</span>`).join('')}</div>`;
  let body='';
  if(step===1)body=`<h1 style="font-size:34px;margin-bottom:6px">${T.cardT}</h1><p class="mut" style="margin:0 0 18px">${T.cardLim}</p>
 <div class="tpl">${T.tpls.map(x=>`<button type="button" class="chip" data-tpl="${esc(x)}" aria-pressed="${g.text===x}">${esc(x)}</button>`).join('')}</div>
@@ -65,7 +65,7 @@ ${g.date==='pick'?`<div class="fld" style="margin-top:12px"><label for="gd">${T.
 <h2 style="font-size:20px;margin:10px 0 12px">${T.payT}</h2><div style="display:flex;flex-direction:column;gap:10px">${[['card',...T.payM.card],['taksit',...T.payM.taksit],['wa',...T.payM.wa],['someone',T.someone,T.someoneS]].filter(x=>x[0]==='someone'||D.settings[x[0]==='wa'?'waOrder':x[0]]).map(([k,a,s])=>`<label class="radio"><input type="radio" name="gpay" value="${k}" ${g.pay===k?'checked':''}><span><b>${a}</b><small>${s}</small></span></label>`).join('')}
 <label class="radio off" aria-disabled="true"><input type="radio" disabled><span><b>${T.payM.cod[0]}</b><small>${T.noCod}</small></span></label></div>`;
  return `<section class="w"><div class="crumb"><a href="#/hediyye">${T.nav[1]}</a> / ${esc(loc(b,'n'))}</div><div class="co"><form class="card" data-f="gift" data-step="${step}" novalidate>${stepper}${body}
-<div style="display:flex;gap:10px;margin-top:24px">${step>1?`<a class="btn line" href="#/hediyye/gonder/${id}/${step-1}">${T.back}</a>`:''}<button class="btn ${step===3?'red':''}" type="submit" style="flex:1">${step===3?T.place+' · '+money(b.p+(D.settings.fees[S.city]??3)*(b.p>=D.settings.free?0:1)):T.next}</button></div></form>
+<div class="gf-act">${step>1?`<a class="btn line" href="#/hediyye/gonder/${id}/${step-1}">${T.back}</a>`:''}<button class="btn ${step===3?'red':''}" type="submit">${step===3?T.place+' · '+money(b.p+(D.settings.fees[S.city]??3)*(b.p>=D.settings.free?0:1)):T.next}</button></div></form>
 <aside class="sum"><div style="border-radius:22px;overflow:hidden;margin-bottom:16px">${boxArt(b)}</div><b style="font-size:22px;color:var(--brn)">${esc(loc(b,'n'))}</b><p class="mut" style="margin:4px 0 16px;font-size:14px">${esc((b[L()]||b.az).inside.join(' · '))}</p>
 <div class="cardprev" id="cprev">${esc(g.text)}${g.from?`\n\n— ${esc(g.from)}`:''}</div>
 <div class="row" style="margin-top:22px"><span>${T.sub}</span><span>${money(b.p)}</span></div><div class="row"><span>${T.ship}</span><span>${b.p>=D.settings.free?T.free:money(D.settings.fees.baku)}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(b.p+(b.p>=D.settings.free?0:D.settings.fees.baku))}</span></div>

@@ -53,37 +53,37 @@ const got=key=>(S.gl||{})[key];
 
 /* ---------- registry ---------- */
 function viewRegistry(){const G=G_(),T=T_();const me=D.me;
- if(!me||!me.key)return `<section class="w sec gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p><div class="pcard gr-card"><p style="margin:0 0 14px">${G.regJoin}</p><button class="btn" data-a="openClub">${G.regJoinB}</button></div></section>`;
+ if(!me||!me.key)return `<section class="w gr-page gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p><div class="pcard gr-card"><p style="margin:0 0 14px">${G.regJoin}</p><button class="btn" data-a="openClub">${G.regJoinB}</button></div></section>`;
  const r=got('regmine');if(r===undefined){load('regmine',()=>rpc('registry_mine',{p_tel:me.tel,p_key:me.key}));}
  const cur=r&&!r.err&&!r.none&&!r.loading?r:{baby:'',due:'',note:'',items:[]};
  const want={};(cur.items||[]).forEach(i=>want[i.t+':'+i.id]=i);
  const pick=[...live().map(p=>['p',p.id]),...D.boxes.filter(b=>b.on).map(b=>['box',b.id])];
  const link=cur.slug?SITE+'#/s/'+cur.slug:'';
- return `<section class="w sec gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p>
+ return `<section class="w gr-page gr-narrow"><h1>${G.regH}</h1><p class="lead">${G.regS}</p>
  ${link?`<div class="pcard gr-card"><b class="gr-l">${G.regShare}</b>${shareRow(link,G.regWaMsg)}</div>`:''}
  <form class="pcard gr-card" data-f="regSave"><div class="gr-2"><label>${G.regBaby}<input id="rg_baby" maxlength="60" value="${esc(cur.baby||'')}"></label><label>${G.regDue}<input id="rg_due" type="date" value="${esc(cur.due||'')}"></label></div>
  <label>${G.regNote}<textarea id="rg_note" maxlength="280" rows="2">${esc(cur.note||'')}</textarea></label>
  <b class="gr-l" style="margin-top:8px">${G.regPick}</b><div class="gr-pick">${pick.map(([t,id])=>{const w=want[t+':'+id];const n=w?w.want:0;return `<div class="gr-pi"><img src="${gImg(t,id)}" alt="" loading="lazy"><div><b>${esc(gName(t,id))}</b><small class="mut">${money(gItem(t,id).p)}${w&&w.got?` · ${w.got}/${w.want} ${G.regGot}`:''}</small></div><div class="qty sm"><button type="button" data-rq="${t}:${id}" data-d="-1" aria-label="-">−</button><output id="rq_${t}_${id}">${n}</output><button type="button" data-rq="${t}:${id}" data-d="1" aria-label="+">+</button></div></div>`}).join('')}</div>
  <button class="btn full" type="submit" style="margin-top:16px">${G.regSave}</button></form></section>`}
 function viewRegistryPublic(slug){const G=G_(),T=T_();const r=got('reg:'+slug);if(r===undefined)load('reg:'+slug,()=>rpc('registry_get',{p_slug:slug}));
- if(!r||r.loading)return `<section class="w sec gr-narrow"><p class="mut">…</p></section>`;
- if(r.err||r.none)return `<section class="w sec gr-narrow"><p class="mut">${G.regNone}</p></section>`;
- return `<section class="w sec gr-narrow"><span class="badge">${G.regH}</span><h1 style="margin-top:12px">${esc(r.baby||'bebiby')}${L()==='az'?' '+G.regFor:G.regFor}</h1>${r.due?`<p class="mut">${G.regDueL}: ${dOnly(r.due)}</p>`:''}${r.note?`<p class="lead">${esc(r.note)}</p>`:''}
+ if(!r||r.loading)return `<section class="w gr-page gr-narrow"><p class="mut">…</p></section>`;
+ if(r.err||r.none)return `<section class="w gr-page gr-narrow"><p class="mut">${G.regNone}</p></section>`;
+ return `<section class="w gr-page qz-wrap"><span class="badge">${G.regH}</span><h1 style="margin-top:12px">${esc(r.baby||'bebiby')}${L()==='az'?' '+G.regFor:G.regFor}</h1>${r.due?`<p class="mut">${G.regDueL}: ${dOnly(r.due)}</p>`:''}${r.note?`<p class="lead">${esc(r.note)}</p>`:''}
  ${(r.items||[]).length?`<div class="gr-grid">${r.items.map(i=>{const o=gItem(i.t,i.id);if(!o)return '';const full=i.got>=i.want;return `<div class="gr-ri${full?' done':''}"><img src="${gImg(i.t,i.id)}" alt="" loading="lazy"><div class="gr-rb"><b>${esc(gName(i.t,i.id))}</b><span class="price">${money(o.p)}</span><div class="gr-bar"><i style="width:${Math.round(100*Math.min(1,i.got/i.want))}%"></i></div><small class="mut">${i.got}/${i.want} ${G.regGot}</small>
  ${full?`<span class="btn line full" aria-disabled="true">${G.regFull} ✓</span>`:`<button class="btn full" data-regadd="${i.t}:${i.id}" data-slug="${esc(r.slug)}">${G.regAdd}</button>`}</div></div>`}).join('')}</div>`:`<p class="mut">${G.regEmpty}</p>`}</section>`}
 
 /* ---------- group gift ---------- */
 function viewGroupNew(t,id){const G=G_(),T=T_();const o=gItem(t,id);if(!o)return viewHome();const sh=S.grpShares||3;
- return `<section class="w sec gr-narrow"><h1>${G.grpH}</h1><p class="lead">${G.grpS}</p>
+ return `<section class="w gr-page gr-narrow"><h1>${G.grpH}</h1><p class="lead">${G.grpS}</p>
  <div class="pcard gr-card gr-item"><img src="${gImg(t,id)}" alt=""><div><b>${esc(gName(t,id))}</b><span class="price">${money(o.p)}</span><small class="mut">${money(o.p/sh)} ${G.grpEach}</small></div></div>
  <form class="pcard gr-card" data-f="grpNew" data-t="${t}" data-id="${id}"><label>${G.grpShares}</label><div class="chips">${[2,3,4,5,6].map(n=>`<button type="button" class="chip" data-gsh="${n}" aria-pressed="${sh===n}">${n}</button>`).join('')}</div>
  <div class="gr-2"><label>${G.grpName}<input id="gn_name" required maxlength="40" autocomplete="name"></label><label>${G.grpTel}<input id="gn_tel" required inputmode="tel" placeholder="+994" autocomplete="tel"></label></div>
  <label>${G.grpMsg}<input id="gn_msg" maxlength="200"></label><p class="mut" style="font-size:14px;margin:4px 0 14px">${G.grpHow}</p><button class="btn full" type="submit">${G.grpCreate}</button></form></section>`}
 function viewGroup(gid){const G=G_(),T=T_();const g=got('grp:'+gid);if(g===undefined)load('grp:'+gid,()=>rpc('group_get',{p_id:gid}));
- if(!g||g.loading)return `<section class="w sec gr-narrow"><p class="mut">…</p></section>`;
- if(g.err||g.none)return `<section class="w sec gr-narrow"><p class="mut">${G.grpNone}</p></section>`;
+ if(!g||g.loading)return `<section class="w gr-page gr-narrow"><p class="mut">…</p></section>`;
+ if(g.err||g.none)return `<section class="w gr-page gr-narrow"><p class="mut">${G.grpNone}</p></section>`;
  const n=g.parts.length,full=n>=g.shares,mine=(ls('bb-grp')||[]).includes(g.id),org=(ls('bb-grp-org')||[]).includes(g.id);const link=SITE+'#/g/'+g.id;
- return `<section class="w sec gr-narrow"><span class="badge">${G.grpH}</span><h1 style="margin-top:12px">${esc(gName(g.t,g.item))}</h1>${g.msg?`<p class="lead">“${esc(g.msg)}”</p>`:''}
+ return `<section class="w gr-page gr-narrow"><span class="badge">${G.grpH}</span><h1 style="margin-top:12px">${esc(gName(g.t,g.item))}</h1>${g.msg?`<p class="lead">“${esc(g.msg)}”</p>`:''}
  <div class="pcard gr-card gr-item"><img src="${gImg(g.t,g.item)}" alt=""><div><span class="price">${money(g.target)}</span><small class="mut">${money(g.target/g.shares)} ${G.grpEach}</small><div class="gr-bar" style="margin-top:10px"><i style="width:${Math.round(100*n/g.shares)}%"></i></div><small class="mut">${n}/${g.shares} ${G.grpOf} · ${full?G.grpFull:G.grpOpen}</small></div></div>
  <div class="pcard gr-card"><ul class="gr-parts">${g.parts.map((p,i)=>`<li><span class="gr-av">${esc((p.name||'?')[0].toUpperCase())}</span>${esc(p.name)}${i===0?` <small class="mut">· ${G.grpOrg}</small>`:''}<b>${money(p.amt)}</b></li>`).join('')}${Array.from({length:Math.max(0,g.shares-n)}).map(()=>`<li class="mut"><span class="gr-av gr-e">?</span>…</li>`).join('')}</ul>
  <p class="mut" style="font-size:14px;margin:10px 0 0">${G.grpHow}</p></div>
@@ -94,15 +94,15 @@ function viewGroup(gid){const G=G_(),T=T_();const g=got('grp:'+gid);if(g===undef
 
 /* ---------- quiz ---------- */
 function viewQuiz(){const G=G_(),T=T_();const a=S.qz||[];const st=a.length;
- if(st<3){const [q,opts]=G.qzQ[st];return `<section class="w sec gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzH}</h1><p class="mut">${G.qzS}</p>
+ if(st<3){const [q,opts]=G.qzQ[st];return `<section class="w gr-page gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzH}</h1><p class="mut">${G.qzS}</p>
  <div class="qz-steps">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><h2 class="qz-q">${q}</h2><div class="qz-opts">${opts.map((o,i)=>`<button class="qz-o" data-qz="${i}">${o}</button>`).join('')}</div>
  ${st?`<button class="btn ghost" data-qzback="1" style="margin-top:12px">←</button>`:''}</section>`}
  const [age,who,style]=a;const map=[['melek','kepenek'],['astronavt','fil'],['ari','aslan'],['panda','bayqus','fil']];
  const picks=map[style].map(pr).filter(p=>p&&p.on).slice(0,3);const box=who===1||age===0?bx(age===0?'xos':age===3?'ad':age===2?'ad':'dis'):null;
- return `<section class="w sec"><div class="gr-narrow"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzRes}</h1>${age===0?`<p class="lead">${G.qzYoung}</p>`:''}</div>
- <div class="grid4" style="margin-top:24px">${picks.map(p=>pcard(p)).join('')}</div>
- ${box?`<div class="gr-narrow" style="margin-top:36px"><h2 style="font-size:28px;margin-bottom:16px">${G.qzBox}</h2>${boxcard(box)}</div>`:''}
- <div class="gr-narrow" style="margin-top:24px"><button class="btn line" data-qzreset="1">${G.qzAgain}</button></div></section>`}
+ return `<section class="w gr-page"><div class="qz-wrap"><span class="badge">${G.qzNav}</span><h1 style="margin-top:12px">${G.qzRes}</h1>${age===0?`<p class="lead">${G.qzYoung}</p>`:''}
+ <div class="qz-res">${picks.map(p=>pcard(p)).join('')}</div>
+ ${box?`<h2 style="font-size:28px;margin:44px 0 16px">${G.qzBox}</h2><div class="qz-box">${boxcard(box)}</div>`:''}
+ <button class="btn line" data-qzreset="1" style="margin-top:28px">${G.qzAgain}</button></div></section>`}
 
 /* ---------- product + box page extras ---------- */
 function ugcBlock(pid){const G=G_();const list=got('ugc:'+pid);if(list===undefined)load('ugc:'+pid,()=>rpc('ugc_list',{p_pid:pid}));
@@ -208,7 +208,7 @@ const MX={az:{h:'Hər addımda bir az daha arxayın',s:'Emekləmək, ilk addıml
 const MOMENTS=['/img/m1.webp','/img/m2.webp','/img/life2.webp','/img/m3.webp','/img/m4.webp','/img/m5.webp','/img/life1.webp','/img/m6.webp'];
 function momentsStrip(){const M=MX[L()]||MX.az;const u=got('ugc:all');if(u===undefined)load('ugc:all',()=>rpc('ugc_list',{p_pid:null}));
  const base=SB_URL+'/storage/v1/object/public/ugc/';const list=[...(Array.isArray(u)?u.slice(0,8).map(x=>base+x.path):[]),...MOMENTS];
- const one=list.map(s=>`<img src="${esc(s)}" alt="" loading="lazy" draggable="false">`).join('');
+ const one=list.map(s=>`<img src="${esc(s)}" alt="" decoding="async" draggable="false">`).join('');
  return `<section class="mq-sec"><div class="w" style="text-align:center"><h2>${M.h}</h2><p class="mut">${M.s}</p></div><div class="mq" aria-hidden="true"><div class="mq-t">${one}${one}</div></div></section>`}
 const BI=['<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
  '<circle cx="12" cy="9" r="4.5"/><circle cx="12" cy="9" r="1.6"/><path d="M8.5 12.5L6 21l6-3 6 3-2.5-8.5"/>',
