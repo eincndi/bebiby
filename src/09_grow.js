@@ -197,3 +197,25 @@ document.addEventListener('click',async e=>{let el;
  if(el=e.target.closest('[data-sadone]')){await sb.from('stock_alerts').update({done:true}).eq('id',+el.dataset.sadone);delete S.gl['adm:sa'];rerender();return}
  if(el=e.target.closest('[data-ugok],[data-ugno]')){const ok=!!el.dataset.ugok;try{await rpc('ugc_approve',{p_id:+(el.dataset.ugok||el.dataset.ugno),p_ok:ok})}catch(err){toast(String(err.message||err))}delete S.gl['adm:ug'];rerender();return}
 },true);
+
+/* ---------- moments photo strip (Thyseed-style marquee) + benefits band above footer ---------- */
+const MX={az:{h:'Hər addımda bir az daha arxayın',s:'Emekləmək, ilk addımlar, nənə ilə oyun: bebiby gündəlik anlarda',
+  ben:[['Yumşaq və təhlükəsiz','Körpə dərisinə uyğun parça, maşında yuyulur'],['8 personaj','Hər körpəyə öz qəhrəmanı'],['14 gün qaytarma','Asan və sualsız'],['Pulsuz çatdırılma','Bakıda {free} ₼-dan yuxarı']]},
+ ru:{h:'С каждым шагом спокойнее',s:'Ползаем, учимся ходить, играем с бабушкой: bebiby в обычные дни',
+  ben:[['Мягко и безопасно','Ткань для детской кожи, стирка в машинке'],['8 персонажей','У каждого малыша свой герой'],['Возврат 14 дней','Легко и без вопросов'],['Бесплатная доставка','По Баку от {free} ₼']]},
+ en:{h:'A little calmer with every step',s:'Crawling, first steps, playing with grandma: bebiby in everyday moments',
+  ben:[['Soft and safe','Baby-friendly fabric, machine washable'],['8 characters','A hero for every baby'],['14-day returns','Easy, no questions asked'],['Free delivery','In Baku on orders over {free} ₼']]}};
+const MOMENTS=['/img/m1.webp','/img/m2.webp','/img/life2.webp','/img/m3.webp','/img/m4.webp','/img/m5.webp','/img/life1.webp','/img/m6.webp'];
+function momentsStrip(){const M=MX[L()]||MX.az;const u=got('ugc:all');if(u===undefined)load('ugc:all',()=>rpc('ugc_list',{p_pid:null}));
+ const base=SB_URL+'/storage/v1/object/public/ugc/';const list=[...(Array.isArray(u)?u.slice(0,8).map(x=>base+x.path):[]),...MOMENTS];
+ const one=list.map(s=>`<img src="${esc(s)}" alt="" loading="lazy" draggable="false">`).join('');
+ return `<section class="mq-sec"><div class="w" style="text-align:center"><h2>${M.h}</h2><p class="mut">${M.s}</p></div><div class="mq" aria-hidden="true"><div class="mq-t">${one}${one}</div></div></section>`}
+const BI=['<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+ '<circle cx="12" cy="9" r="4.5"/><circle cx="12" cy="9" r="1.6"/><path d="M8.5 12.5L6 21l6-3 6 3-2.5-8.5"/>',
+ '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
+ '<path d="M2 6h11v10H2z"/><path d="M13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'];
+function benefitsBand(){const M=MX[L()]||MX.az;return `<section class="ben" aria-label="bebiby"><div class="w ben-g">${M.ben.map(([t,s],i)=>`<div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[i]}</svg><b>${t}</b><span>${s.replace('{free}',D.settings.free)}</span></div>`).join('')}</div></section>`}
+const _footer=footer;
+footer=function(){return benefitsBand()+_footer()};
+const _viewHome2=viewHome;
+viewHome=function(){const h=_viewHome2();const i=h.indexOf('<section class="w sec"><div class="sec-h"><h2>'+(G_().featH));return i>0?h.slice(0,i)+momentsStrip()+h.slice(i):h+momentsStrip()};
