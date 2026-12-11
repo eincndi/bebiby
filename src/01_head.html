@@ -409,6 +409,26 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 @media (max-width:760px){.scroll-m>.tile2{flex-basis:78vw}.tile2{aspect-ratio:4/5}.tile2 b{font-size:24px}}
 @media (max-width:760px){.cl-launch{display:none!important}}
 .gcard .gimg>img{width:100%;height:100%;min-height:100%;object-fit:cover}
+/* mobile menu sheet */
+.mmenu{position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 20px 22px;border-top:1px solid var(--line);box-shadow:0 18px 40px rgba(60,30,15,.16);max-height:calc(100dvh - 140px);overflow-y:auto;animation:mmIn .22s ease;z-index:2}
+.mmenu nav{display:flex;flex-direction:column}
+.mmenu nav a{display:block;text-align:left;padding:16px 4px;font-size:19px;font-weight:800;color:var(--brn);border-bottom:1px solid var(--line)}
+.mmenu nav a[aria-current=page]{color:var(--red)}
+.mm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.mm-row .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;font-size:15px}
+.mmenu .btn.mm-wa{display:flex;justify-content:center;background:#1F7A4D;color:#fff;border-color:#1F7A4D}
+.mm-bg{position:fixed;inset:0;background:rgba(40,20,10,.28);z-index:39}
+body:has(.mmenu){overflow:hidden}
+@keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* hide scrollbars everywhere, keep scrolling */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+/* horizontal rows: keep the side gutter when snapping */
+.scroll-m{scroll-padding-inline:20px}
+@media (max-width:760px){
+ .chips{flex-wrap:nowrap!important;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scroll-padding-inline:20px}
+ .chips>*{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
