@@ -17,7 +17,7 @@ function summary(gift){const T=T_(),tt=totals();
  return `<aside class="sum"><h2 style="font-size:22px;margin-bottom:8px">${T.coT}</h2>${D.cart.map((i,k)=>lineItem(i,k,true)).join('')}
 <form data-f="promo" style="display:flex;gap:8px;margin:16px 0"><label class="sr" for="pc">${T.promo}</label><input class="inp" id="pc" placeholder="${T.promo}" value="${S.promo?esc(S.promo.c):''}" style="padding:11px 14px"><button class="btn line sm" type="submit">${T.apply}</button></form>
 <div class="row"><span>${T.sub}</span><span>${money(tt.sub)}</span></div>${tt.disc?`<div class="row" style="color:#2E7D4F"><span>${T.disc} (${S.promo.c})</span><span>−${money(tt.disc)}</span></div>`:''}
-<div class="row"><span>${T.ship} · ${T.cities[S.city]}</span><span>${tt.ship?money(tt.ship):T.free}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(tt.tot)}</span></div>
+<div class="row"><span>${T.ship} · ${T.cities[S.city]}</span><span>${tt.ship?money(tt.ship):T.free}</span></div><div class="row"><span>${W_().dDate}</span><span>${eta(S.city)}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(tt.tot)}</span></div>
 ${gift?`<p class="note" style="margin:14px 0 0">${T.okGift}</p>`:''}</aside>`}
 const PAYS=()=>['cod','card','taksit','wa'].filter(k=>D.settings[k==='wa'?'waOrder':k]);
 function viewCheckout(){const T=T_();if(!D.cart.length)return `<section class="w empty"><h1 style="font-size:34px">${T.empty}</h1><p class="mut">${T.emptyS}</p><a class="btn" href="#/kolleksiya">${T.goShop}</a></section>`;

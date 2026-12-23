@@ -66,7 +66,7 @@ function seed(){
  const visits={};const base={instagram:62,tiktok:34,google:22,direct:18,whatsapp:9,birmarket:12};
  for(let d=27;d>=0;d--){const k=dayAgo(d);visits[k]={};for(const s in base)visits[k][s]=Math.round(base[s]*(0.75+((d*7+s.length*3)%10)/20)*(d<4?1.25:1)*(d>13?.88:1))}
  return {v:3,lang:'az',
-  settings:{wa:'994000000000',fees:{baku:3,sum:4,gan:5,reg:6},free:60,cod:true,card:true,taksit:true,waOrder:true,store:'bebiby'},
+  settings:{wa:'994000000000',fees:{baku:3,sum:4,gan:5,reg:6},free:60,cut:18,off:[],cod:true,card:false,taksit:false,waOrder:true,store:'bebiby'},
   bar:{az:'Bakıda ertəsi gün çatdırılma · Qapıda ödəniş · 3 ay faizsiz taksit',ru:'По Баку доставка на следующий день · Оплата при получении · Рассрочка 3 месяца без %',en:'Next-day delivery in Baku · Pay on delivery · 3 months interest-free'},
   slides:[
    {id:'s1',kind:'home',img:'/img/life1.webp',on:true,l1:'#/kolleksiya',l2:'#/hediyye',

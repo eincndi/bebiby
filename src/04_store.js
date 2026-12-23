@@ -13,16 +13,17 @@ const itemPrice=i=>(itemOf(i)||{}).p||0;
 function totals(){const sub=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);const fee=D.settings.fees[S.city]??3;const ship=!D.cart.length?0:(sub>=D.settings.free?0:fee);const disc=!S.promo?0:S.promo.amt?Math.min(S.promo.amt,sub):Math.round(sub*S.promo.pct)/100;return{sub,ship,disc,tot:Math.max(0,sub-disc+ship)}}
 function header(){const n=cartN(),T=T_(),r=location.hash;
  const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
- return `<div class="topbar"><span class="tb-full">${esc(lv(D.bar))}</span><span class="tb-rot">${String(lv(D.bar)).split(/\s*·\s*/).map((x,i)=>`<i style="animation-delay:${i*3.5}s;--n:${String(lv(D.bar)).split(/\s*·\s*/).length}">${esc(x)}</i>`).join('')}</span></div>
+ return `<div class="topbar"><span class="tb-full">${esc(barTxt())}</span><span class="tb-rot">${barTxt().split(/\s*·\s*/).map((x,i,A)=>`<i style="${A.length<2?'animation:none;opacity:1':`animation-delay:${i*3.5}s;--n:${A.length}${A.length===2?';animation-name:tbr2':''}`}">${esc(x)}</i>`).join('')}</span></div>
 <header class="hd"><div class="w">
 <button class="ico menu-b" data-a="menu" aria-label="${T.menu}" aria-expanded="${S.menu}">${ic('menu',24)}</button>
 <a href="#/" aria-label="bebiby">${LOGO}</a>
 <nav class="nav" aria-label="${T.menu}">${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}</nav>
 <div class="hdr-r"><div class="lang" role="group" aria-label="${T.lang}">${LANGS.map(l=>`<button data-lang="${l}" aria-pressed="${L()===l}" lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
 <button class="ico hide-m" data-a="search" aria-label="${T.search}">${ic('search',22)}</button>
+<a class="ico hide-m favl" href="#/sevimli" aria-label="${W_().fav}">${ic('heart',22)}<span id="favN" ${favN()?'':'hidden'}>${favN()}</span></a>
 <a class="ico hide-m" href="#/club" aria-label="${T.acc}">${ic('user',22)}</a>
 <button class="cartbtn" id="cartBtn" data-a="cart" aria-label="${T.cart}, ${n}">${ic('bag',20,'#fff')}<span id="cartN">${n}</span></button></div></div>
-${S.menu?`<div class="mmenu" role="dialog" aria-label="${T.menu}"><nav>${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}<a href="#/izle">${T.ftCols[1][1][2]}</a></nav>
+${S.menu?`<div class="mmenu" role="dialog" aria-label="${T.menu}"><nav>${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}<a href="#/sevimli">${W_().fav}${favN()?` (${favN()})`:''}</a><a href="#/izle">${T.ftCols[1][1][2]}</a></nav>
 <div class="mm-row"><button class="btn line" data-a="search">${ic('search',18)} ${T.search}</button><a class="btn line" href="#/club">${ic('user',18)} ${T.nav[3]}</a></div>
 <a class="btn mm-wa full" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}
 </header>${S.menu?'<div class="mm-bg" data-a="menu"></div>':''}`}
@@ -30,14 +31,14 @@ function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/club'],['#/sua
  return `<footer class="ft"><div class="w"><div class="cols"><div><a href="#/" aria-label="bebiby" style="display:inline-block">${LOGO}</a><p class="mut" style="margin:16px 0 20px;font-size:15px;line-height:1.6;max-width:320px">${T.ftAbout}</p>
 <form class="nl" data-f="nl"><label class="sr" for="nl">${T.nlPh}</label><input id="nl" placeholder="${T.nlPh}" required><button class="btn sm" type="submit">${T.nlB}</button></form></div>
 ${T.ftCols.map(([h,l],i)=>`<div><p class="h">${h}</p>${l.map((x,j)=>`<a href="${hs[i][j]}" ${i===2&&j===0?'target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`).join('')}</div>
-<div class="bot"><span>© 2026 bebiby · Bakı</span><span>Visa · Mastercard · BirKart · TamKart · Birbank</span></div></div></footer>`}
+<div class="bot"><span>© 2026 bebiby · Bakı</span><span>Visa · Mastercard${D.settings.taksit?' · BirKart · TamKart · Birbank':''}</span></div></div></footer>`}
 const waLink=msg=>`https://wa.me/${D.settings.wa}?text=${encodeURIComponent(msg)}`;
 const live=()=>D.products.filter(p=>p.on);
 function pcard(p){const T=T_(),c=S.ci[p.id]||0,b=lv(p.badge),fav=D.favs.includes(p.id);
  return `<article class="pc reveal"><a class="img" href="#/p/${p.id}" aria-label="${esc(p.n)}">${p.img?`<img src="${p.img}" alt="">`:productArt(p,c)}${p.stock<=0?`<span class="bd"><span class="badge red">${T.sold}</span></span>`:b?`<span class="bd"><span class="badge">${esc(b)}</span></span>`:''}</a>
 <button class="fav" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${T.fav}">${ic('heart',18)}</button>
 <div class="info"><a class="nm" href="#/p/${p.id}">${esc(p.n)}</a><span class="mut" style="font-size:14px">${esc(loc(p,'sub'))}</span>
-<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:8px"><span class="price">${money(p.p)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</span><span class="sw">${(p.colors||[]).map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
+${rateMini(p.id)}<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:8px"><span class="price">${money(p.p)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</span><span class="sw">${(p.colors||[]).map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
 <button class="btn line full sm" data-add="${p.id}" ${p.stock<=0?'disabled':''} style="margin-top:auto;padding:12px">${p.stock<=0?T.sold:T.add}</button></div></article>`}
 function boxcard(b){const T=T_(),bd=lv(b.badge);
  return `<a class="boxc reveal" href="#/qutu/${b.id}"><div style="position:relative">${boxArt(b)}${bd?`<span style="position:absolute;top:12px;left:12px"><span class="badge red">${esc(bd)}</span></span>`:''}</div>
@@ -53,7 +54,7 @@ ${sl.length>1?`<div class="dots">${sl.map((s,i)=>`<button data-slide="${i}" aria
 const specTable=T=>`<dl class="spec">${T.spec.filter(([a,b])=>!String(b).includes('[')).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--blush)','/img/angel.webp'],['#/hediyye','boxes','var(--crm)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
  return hero()+`
-<section class="w"><ul class="trust">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+<section class="w"><ul class="trust">${trustL().map(x=>`<li>${x}</li>`).join('')}</ul></section>
 <section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile2 reveal" href="${h}" style="background:${bg}">${im?`<img src="${im}" alt="" loading="lazy" style="object-position:${['50% 30%','55% 50%','40% 40%'][i]}">`:tileArt(k)}<div class="tcap"><b>${T.tiles[i][0]}</b><p>${T.tiles[i][1]}</p><span class="tl">${(T.tileB||[])[i]||T.see}</span></div></a>`).join('')}</div></section>
 <section class="w sec" id="kolleksiya"><div class="sec-h"><div><h2>${T.best}</h2><p class="mut" style="margin:8px 0 0;font-size:16px">${T.bestS}</p></div><a class="tl" href="#/kolleksiya">${T.allP||T.coll}</a></div>
 <div class="grid4">${live().filter(p=>p.art!=='cover').slice(0,4).map(pcard).join('')}</div></section>
@@ -63,25 +64,22 @@ function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--b
 <div><h2 style="font-size:40px;margin-bottom:14px">${T.made}</h2><p class="mut" style="margin:0 0 24px;font-size:16px;line-height:1.65">${T.madeS}</p>${specTable(T)}<a class="tl" href="#/kolleksiya" style="display:inline-block;margin-top:20px">${T.fabricLink}</a></div></section>
 ${reviewsBlock()}
 <section class="sec" style="padding:96px 24px 0"><div class="band club"><div><h2>${T.clubH}</h2><p style="margin:0;font-size:17px;opacity:.9;line-height:1.6;max-width:560px">${T.clubS}</p></div><div style="justify-self:end"><a class="btn white" href="#/club">${T.clubB}</a></div></div></section>`}
-function reviewsBlock(){const T=T_(),r=D.reviews.filter(x=>x.on&&x.text);if(!r.length)return '';
- return `<section class="w sec"><div class="sec-h"><div><h2>${T.revH}</h2><div class="mut" style="display:flex;align-items:center;gap:10px;margin-top:10px">${stars(5,18)}<b style="font-size:20px;color:var(--txt)">${r.length}</b> ${T.revS}</div></div></div>
-<div class="grid3">${r.map(x=>`<figure class="rev reveal"><blockquote style="margin:0;font-size:17px;line-height:1.55">${x.text?esc(x.text):T.revPh}</blockquote><figcaption class="mut" style="font-size:14px;margin-top:auto"><b style="color:var(--txt)">${esc(x.name)}</b>, ${esc(x.city)} · ${T.verified}: ${esc(x.item)}</figcaption></figure>`).join('')}</div></section>`}
 function viewColl(){const T=T_();return `<section class="w" style="padding-top:40px"><div class="crumb"><a href="#/">${T.home}</a> / ${T.coll}</div><h1 style="font-size:48px;margin:14px 0 8px">${T.coll}</h1><p class="mut" style="margin:0 0 36px;font-size:17px">${T.collS}</p><div class="grid4">${live().map(pcard).join('')}</div></section>`}
 function viewProduct(id){const p=pr(id);if(!p||!p.on)return viewColl();const T=T_(),c=S.ci[p.id]||0;
  const others=live().filter(x=>x.id!==p.id).slice(0,4);
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/kolleksiya">${T.coll}</a> / ${esc(p.n)}</div>
 <div class="pp"><div><div class="gal-main" id="gal">${p.img?`<img src="${p.img}" alt="${esc(p.n)}" style="width:100%;aspect-ratio:1;object-fit:cover">`:productArt(p,c,true)}</div>
 <div class="thumbs">${(p.imgs&&p.imgs.length>1)?p.imgs.slice(0,4).map((x,i)=>`<button data-thumb="${i}" aria-label="${i+1}" aria-current="${i===0}"><img src="${esc(x)}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover" loading="lazy"></button>`).join(''):(p.colors||[]).length>1?(p.colors||[]).slice(0,4).map((x,i)=>`<button data-ci="${i}" aria-label="${T.color} ${i+1}" aria-current="${i===c}">${productArt(p,i)}</button>`).join(''):''}</div></div>
-<div>${lv(p.badge)?`<span class="badge" style="background:var(--crm)">${esc(lv(p.badge))}</span>`:''}<h1>${esc(p.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(loc(p,'sub'))}</p>
+<div>${lv(p.badge)?`<span class="badge" style="background:var(--crm)">${esc(lv(p.badge))}</span>`:''}<h1>${esc(p.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(loc(p,'sub'))}</p>${rateTop(p.id)}
 
-<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(p.p)}</b>${p.old?`<span class="old" style="font-size:18px">${money(p.old)}</span>`:''}<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(p.p/3))} × 3 ${T.mo}</span></div>
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(p.p)}</b>${p.old?`<span class="old" style="font-size:18px">${money(p.old)}</span>`:''}${D.settings.taksit?`<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(p.p/3))} × 3 ${T.mo}</span>`:''}</div>${dlvBox(p.p*S.qty)}
 <p class="mut" style="font-size:16px;line-height:1.7;margin:18px 0 0">${esc(loc(p,'desc'))}</p>
 ${(p.colors||[]).length>1?`<span class="opt-l">${T.color}</span><div class="swb">${p.colors.map((x,i)=>`<button data-ci="${i}" aria-pressed="${i===c}" aria-label="${T.color} ${i+1}" style="background:${x}"></button>`).join('')}</div>`:''}
 <span class="opt-l">${T.qty}</span><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button data-q="-1" aria-label="-">−</button><span id="qv">${S.qty}</span><button data-q="1" aria-label="+">+</button></div>
 <span style="font-size:14px;font-weight:800;color:${p.stock<=5?'var(--red)':'#2E7D4F'}">${p.stock<=0?T.sold:p.stock<=5?T.left(p.stock):T.inStock}</span></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin:24px 0 18px"><button class="btn full" data-add="${p.id}" data-qty="1" ${p.stock<=0?'disabled':''} style="padding:18px;font-size:17px">${T.add} · ${money(p.p*S.qty)}</button>
 <div class="grid2" style="gap:10px"><button class="btn line" data-buy="${p.id}" ${p.stock<=0?'disabled':''}>${T.buyNow}</button><a class="btn line" href="#/hediyye">${T.giftThis}</a></div></div>
-<ul class="facts">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul>
+<ul class="facts">${trustL().map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="acc">${[T.acc1,T.acc2,T.acc3].map((a,i)=>`<details ${i===0?'open':''}><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('')}</div></div></div></section>
 <section class="w sec"><h2 style="font-size:32px;margin-bottom:28px">${T.also}</h2><div class="grid4">${others.map(pcard).join('')}</div></section>`}
 function viewGifts(){const T=T_();const occs=['all','dogum','qirx','dis','ad'];
@@ -99,12 +97,12 @@ ${list.length?`<div class="grid2">${list.map(b=>{const bd=lv(b.badge);return `<d
 function viewBox(id){const b=bx(id);if(!b)return viewGifts();const T=T_(),x=b[L()]||b.az;const kinds=['pillow','cover','card','box'];const bgs=['crm','sage','blush','sand'];
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/hediyye">${T.nav[1]}</a> / ${esc(x.n)}</div>
 <div class="pp"><div><div class="gal-main" style="background:${BGS[b.bg]}">${boxArt(b)}</div><div class="thumbs">${[boxArt(b),`<img src="/img/${({angel:'angel',astro:'astronaut',bee:'bee',butterfly:'butterfly',owl:'owl',elephant:'elephant',lion:'lion',panda:'panda'})[b.exk]||'angel'}.webp" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">`].map((s,i)=>`<button data-thumb="${i}" aria-current="${i===0}" aria-label="${i+1}">${s}</button>`).join('')}</div></div>
-<div>${lv(b.badge)?`<span class="badge red" style="background:var(--blush)">${esc(lv(b.badge))}</span>`:''}<h1>${esc(x.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(x.occ)}</p>
-<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(b.p)}</b><span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(b.p/3))} × 3 ${T.mo}</span></div>
+<div>${lv(b.badge)?`<span class="badge red" style="background:var(--blush)">${esc(lv(b.badge))}</span>`:''}<h1>${esc(x.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(x.occ)}</p>${rateTop(b.id)}
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(b.p)}</b>${D.settings.taksit?`<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(b.p/3))} × 3 ${T.mo}</span>`:''}</div>${dlvBox(b.p,true)}
 <p class="mut" style="margin:0 0 22px;font-size:16px;line-height:1.7">${esc(x.story)}</p>
 <b style="font-size:15px;font-weight:800;color:var(--brn)">${T.inside}</b><div style="margin:4px 0 22px">${x.inside.map((it,i)=>`<div style="display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:0 0 76px;height:70px;border-radius:16px;background:${BGS[bgs[i%4]]};overflow:hidden">${i===0?`<img src="/img/${({angel:'angel',astro:'astronaut',bee:'bee',butterfly:'butterfly',owl:'owl',elephant:'elephant',lion:'lion',panda:'panda'})[b.exk]||'angel'}.webp" alt="" style="display:block;width:100%;height:100%;object-fit:cover">`:miniArt(kinds[i%4])}</span><span><b style="display:block;font-size:16px;font-weight:800;color:var(--brn)">${esc(it)}</b><span class="mut" style="font-size:14px">${T.itemNote[i%4]}</span></span></div>`).join('')}</div>
 <p class="mut" style="font-size:14px;margin:0 0 16px">${T.cardHint}</p>
 <a class="btn red full" href="#/hediyye/gonder/${b.id}" style="padding:18px;font-size:17px">${T.sendBox} · ${money(b.p)}</a>
 <ul class="facts" style="margin-top:16px"><li>${T.noCod}</li><li>${T.photoWa}</li></ul></div></div></section>
 <section class="w sec"><div class="grid3">${T.perks.map(p=>[p[0],String(p[1]).replace(/\s*\[[^\]]*\]/g,'')]).map(p=>`<div class="perk"><h3>${p[0]}</h3><p class="mut">${p[1]}</p></div>`).join('')}</div></section>`}
-function viewFaq(){const T=T_();return `<section class="w" style="padding-top:48px;max-width:860px"><h1 style="font-size:48px;margin-bottom:24px">${T.faq}</h1><div class="acc">${T.faqs.filter(f=>!String(f[1]).includes('[')).map(f=>`<details><summary style="font-size:18px">${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div><a class="btn" style="margin-top:28px;background:#1F7A4D;border-color:#1F7A4D" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">${ic('wa',18,'#fff')} ${T.waAsk}</a></section>`}
+function viewFaq(){const T=T_();return `<section class="w" style="padding-top:48px;max-width:860px"><h1 style="font-size:48px;margin-bottom:24px">${T.faq}</h1><div class="acc">${T.faqs.filter(f=>!String(f[1]).includes('[')&&(D.settings.taksit||!TAKS.test(f[0]+f[1]))).map(f=>`<details><summary style="font-size:18px">${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div><a class="btn" style="margin-top:28px;background:#1F7A4D;border-color:#1F7A4D" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">${ic('wa',18,'#fff')} ${T.waAsk}</a></section>`}

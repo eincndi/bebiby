@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bebiby — körpə yastıqları və hədiyyə qutuları</title>
+<title>bebiby — körpələr üçün baş qoruyucu yastıqlar</title>
+<meta name="description" content="Körpələr üçün baş qoruyucu yastıqlar və hədiyyə qutuları. Bakıya ertəsi gün çatdırılma, qapıda ödəniş.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="bebiby"><meta property="og:locale" content="az_AZ">
+<meta property="og:title" content="bebiby — körpələr üçün baş qoruyucu yastıqlar">
+<meta property="og:description" content="8 sevimli model və hədiyyə qutuları. Bakıya ertəsi gün çatdırılma, qapıda ödəniş.">
+<meta property="og:url" content="https://bebiby.vercel.app/"><meta property="og:image" content="https://bebiby.vercel.app/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="/supabase.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Nunito:wght@400;500;600;700;800;900&display=swap">
@@ -528,7 +533,34 @@ footer.ft,.ft{margin-top:0!important}
  .tb-full{display:none}.tb-rot{display:block;position:relative;height:100%}
  .tb-rot i{font-style:normal;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:tbr calc(var(--n)*3.5s) infinite}
 }
+@keyframes tbr2{0%{opacity:0;transform:translateY(6px)}4%,46%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes tbr{0%{opacity:0;transform:translateY(6px)}3%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-6px)}}
+
+/* favourites, delivery, reviews, questions */
+.favl{position:relative}.favl span{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.favl span[hidden]{display:none}
+.fav-e{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 24px}.fav-e span{color:var(--red)}.fav-e b{font-size:20px;color:var(--brn)}.fav-e p{margin:0 0 12px}
+.dlv{display:flex;align-items:center;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0 0}
+.dlv+*{margin-top:18px}.dlv-i{color:var(--brn);flex:0 0 auto;display:flex}.dlv>div{flex:1;min-width:0}.dlv b{display:block;color:var(--brn);font-weight:800;font-size:16px}.dlv small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.dlv select{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;color:var(--brn);background:#fff;border:1.5px solid #EAD9CB;border-radius:999px;padding:9px 12px;max-width:130px}.dlv-c{font-size:14px;font-weight:700}
+.srow{position:relative;display:inline-block;line-height:0;white-space:nowrap}.srow i{display:block;color:#EADFD3;white-space:nowrap}.srow i+i{position:absolute;inset:0 auto 0 0;width:var(--v);overflow:hidden;color:var(--gold)}.srow svg{display:inline-block;vertical-align:top}
+.rmini{min-height:18px;display:flex;align-items:center;gap:6px;font-size:13px}.rmini b{color:var(--txt)}
+.rtop{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:15px;color:var(--mut);margin:0 0 12px}.rtop b{color:var(--txt)}button.rtop{cursor:pointer}button.rtop span:last-child{text-decoration:underline;text-underline-offset:3px}
+.shr{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0;font:inherit;font-size:15px;font-weight:800;color:var(--brn);cursor:pointer}
+.talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.talk .pcard{padding:28px}
+.talk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.talk-h h2{font-size:24px;margin:0}.talk p{line-height:1.6;margin:0}
+.rsum{display:flex;gap:28px;align-items:center;padding:8px 0 18px;border-bottom:1px solid var(--line)}.rsum>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.rsum>div>b{font-size:44px;line-height:1;color:var(--brn)}
+.rsum ul{flex:1;list-style:none;margin:0;padding:0;font-size:13px;color:var(--mut)}.rsum li{display:grid;grid-template-columns:12px 1fr 20px;gap:10px;align-items:center;padding:2px 0}.rsum li i{height:7px;border-radius:9px;background:var(--crm);overflow:hidden;display:block}.rsum li u{display:block;height:100%;background:var(--gold);border-radius:9px}.rsum li span:last-child{text-align:right}
+.rv{margin:0;padding:16px 0}.talk .rv{border-bottom:1px solid var(--line)}.talk .rv+.btn,.talk .qa+.btn{margin-top:16px}.rv figcaption{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}.rv figcaption b{color:var(--brn)}.rv figcaption small{flex-basis:100%;font-size:13px}.rv blockquote{margin:10px 0 0;line-height:1.55;overflow-wrap:anywhere}.rv img{display:block;width:110px;height:110px;object-fit:cover;border-radius:14px;margin-top:12px}
+.rev .rv{padding:0}
+.askf{display:flex;flex-direction:column;gap:8px;padding-bottom:18px}.askf label{font-weight:800;font-size:14px;color:var(--brn);display:block;margin-bottom:4px}.askf textarea{min-height:84px}.askf .btn{align-self:flex-start;margin-top:4px}
+.qa{padding:16px 0;border-top:1px solid var(--line)}.qa p{overflow-wrap:anywhere}.qa-a{margin-top:8px!important;background:var(--cream);border-radius:14px;padding:12px 14px}.qa-a span{display:block;font-size:12px;font-weight:800;color:var(--red)}
+.rvf{display:flex;flex-direction:column;gap:14px}.pick{border:0;margin:0;padding:0}.pick legend{font-weight:800;font-size:14px;color:var(--brn);padding:0;margin-bottom:6px}.pick>div{display:inline-flex;flex-direction:row-reverse}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.gr-card .pick label{display:block;color:#E4D6C8;cursor:pointer;padding:4px;line-height:0}.gr-card .pick input:checked~label,.gr-card .pick label:hover,.gr-card .pick label:hover~label{color:var(--gold)}.pick input:focus-visible+label{outline:2.5px solid var(--brn);border-radius:8px}
+.gr-card .rv-ph{flex-direction:row;align-self:flex-start;align-items:center;gap:8px;cursor:pointer}.rv-it{display:flex;align-items:center;gap:14px}.rv-it img{width:72px!important;height:72px!important}.rv-it b{font-size:18px;color:var(--brn)}
+.q-adm{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid var(--line)}.q-adm textarea{min-height:64px}
+@media (max-width:900px){.talk{grid-template-columns:minmax(0,1fr)}.talk .pcard{padding:20px}}
+@media (max-width:560px){.dlv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}.dlv>div{display:contents}.dlv b{grid-row:1;grid-column:2}.dlv small{grid-row:2;grid-column:1/-1;margin:0}.dlv select,.dlv-c{grid-row:1;grid-column:3}}
+@media (max-width:420px){.rsum{gap:18px}}
 </style>
 </head>
 <body>
@@ -604,7 +636,7 @@ function seed(){
  const visits={};const base={instagram:62,tiktok:34,google:22,direct:18,whatsapp:9,birmarket:12};
  for(let d=27;d>=0;d--){const k=dayAgo(d);visits[k]={};for(const s in base)visits[k][s]=Math.round(base[s]*(0.75+((d*7+s.length*3)%10)/20)*(d<4?1.25:1)*(d>13?.88:1))}
  return {v:3,lang:'az',
-  settings:{wa:'994000000000',fees:{baku:3,sum:4,gan:5,reg:6},free:60,cod:true,card:true,taksit:true,waOrder:true,store:'bebiby'},
+  settings:{wa:'994000000000',fees:{baku:3,sum:4,gan:5,reg:6},free:60,cut:18,off:[],cod:true,card:false,taksit:false,waOrder:true,store:'bebiby'},
   bar:{az:'Bakıda ertəsi gün çatdırılma · Qapıda ödəniş · 3 ay faizsiz taksit',ru:'По Баку доставка на следующий день · Оплата при получении · Рассрочка 3 месяца без %',en:'Next-day delivery in Baku · Pay on delivery · 3 months interest-free'},
   slides:[
    {id:'s1',kind:'home',img:'/img/life1.webp',on:true,l1:'#/kolleksiya',l2:'#/hediyye',
@@ -912,16 +944,17 @@ const itemPrice=i=>(itemOf(i)||{}).p||0;
 function totals(){const sub=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);const fee=D.settings.fees[S.city]??3;const ship=!D.cart.length?0:(sub>=D.settings.free?0:fee);const disc=!S.promo?0:S.promo.amt?Math.min(S.promo.amt,sub):Math.round(sub*S.promo.pct)/100;return{sub,ship,disc,tot:Math.max(0,sub-disc+ship)}}
 function header(){const n=cartN(),T=T_(),r=location.hash;
  const links=[['#/kolleksiya',T.nav[0]],['#/hediyye',T.nav[1]],['#/club',T.nav[3]],['#/suallar',T.nav[4]]];
- return `<div class="topbar"><span class="tb-full">${esc(lv(D.bar))}</span><span class="tb-rot">${String(lv(D.bar)).split(/\s*·\s*/).map((x,i)=>`<i style="animation-delay:${i*3.5}s;--n:${String(lv(D.bar)).split(/\s*·\s*/).length}">${esc(x)}</i>`).join('')}</span></div>
+ return `<div class="topbar"><span class="tb-full">${esc(barTxt())}</span><span class="tb-rot">${barTxt().split(/\s*·\s*/).map((x,i,A)=>`<i style="${A.length<2?'animation:none;opacity:1':`animation-delay:${i*3.5}s;--n:${A.length}${A.length===2?';animation-name:tbr2':''}`}">${esc(x)}</i>`).join('')}</span></div>
 <header class="hd"><div class="w">
 <button class="ico menu-b" data-a="menu" aria-label="${T.menu}" aria-expanded="${S.menu}">${ic('menu',24)}</button>
 <a href="#/" aria-label="bebiby">${LOGO}</a>
 <nav class="nav" aria-label="${T.menu}">${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}</nav>
 <div class="hdr-r"><div class="lang" role="group" aria-label="${T.lang}">${LANGS.map(l=>`<button data-lang="${l}" aria-pressed="${L()===l}" lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
 <button class="ico hide-m" data-a="search" aria-label="${T.search}">${ic('search',22)}</button>
+<a class="ico hide-m favl" href="#/sevimli" aria-label="${W_().fav}">${ic('heart',22)}<span id="favN" ${favN()?'':'hidden'}>${favN()}</span></a>
 <a class="ico hide-m" href="#/club" aria-label="${T.acc}">${ic('user',22)}</a>
 <button class="cartbtn" id="cartBtn" data-a="cart" aria-label="${T.cart}, ${n}">${ic('bag',20,'#fff')}<span id="cartN">${n}</span></button></div></div>
-${S.menu?`<div class="mmenu" role="dialog" aria-label="${T.menu}"><nav>${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}<a href="#/izle">${T.ftCols[1][1][2]}</a></nav>
+${S.menu?`<div class="mmenu" role="dialog" aria-label="${T.menu}"><nav>${links.map(([h,x])=>`<a href="${h}" ${r.startsWith(h)?'aria-current="page"':''}>${x}</a>`).join('')}<a href="#/sevimli">${W_().fav}${favN()?` (${favN()})`:''}</a><a href="#/izle">${T.ftCols[1][1][2]}</a></nav>
 <div class="mm-row"><button class="btn line" data-a="search">${ic('search',18)} ${T.search}</button><a class="btn line" href="#/club">${ic('user',18)} ${T.nav[3]}</a></div>
 <a class="btn mm-wa full" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}
 </header>${S.menu?'<div class="mm-bg" data-a="menu"></div>':''}`}
@@ -929,14 +962,14 @@ function footer(){const T=T_(),hs=[['#/kolleksiya','#/hediyye','#/club'],['#/sua
  return `<footer class="ft"><div class="w"><div class="cols"><div><a href="#/" aria-label="bebiby" style="display:inline-block">${LOGO}</a><p class="mut" style="margin:16px 0 20px;font-size:15px;line-height:1.6;max-width:320px">${T.ftAbout}</p>
 <form class="nl" data-f="nl"><label class="sr" for="nl">${T.nlPh}</label><input id="nl" placeholder="${T.nlPh}" required><button class="btn sm" type="submit">${T.nlB}</button></form></div>
 ${T.ftCols.map(([h,l],i)=>`<div><p class="h">${h}</p>${l.map((x,j)=>`<a href="${hs[i][j]}" ${i===2&&j===0?'target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`).join('')}</div>
-<div class="bot"><span>© 2026 bebiby · Bakı</span><span>Visa · Mastercard · BirKart · TamKart · Birbank</span></div></div></footer>`}
+<div class="bot"><span>© 2026 bebiby · Bakı</span><span>Visa · Mastercard${D.settings.taksit?' · BirKart · TamKart · Birbank':''}</span></div></div></footer>`}
 const waLink=msg=>`https://wa.me/${D.settings.wa}?text=${encodeURIComponent(msg)}`;
 const live=()=>D.products.filter(p=>p.on);
 function pcard(p){const T=T_(),c=S.ci[p.id]||0,b=lv(p.badge),fav=D.favs.includes(p.id);
  return `<article class="pc reveal"><a class="img" href="#/p/${p.id}" aria-label="${esc(p.n)}">${p.img?`<img src="${p.img}" alt="">`:productArt(p,c)}${p.stock<=0?`<span class="bd"><span class="badge red">${T.sold}</span></span>`:b?`<span class="bd"><span class="badge">${esc(b)}</span></span>`:''}</a>
 <button class="fav" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${T.fav}">${ic('heart',18)}</button>
 <div class="info"><a class="nm" href="#/p/${p.id}">${esc(p.n)}</a><span class="mut" style="font-size:14px">${esc(loc(p,'sub'))}</span>
-<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:8px"><span class="price">${money(p.p)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</span><span class="sw">${(p.colors||[]).map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
+${rateMini(p.id)}<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:8px"><span class="price">${money(p.p)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</span><span class="sw">${(p.colors||[]).map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
 <button class="btn line full sm" data-add="${p.id}" ${p.stock<=0?'disabled':''} style="margin-top:auto;padding:12px">${p.stock<=0?T.sold:T.add}</button></div></article>`}
 function boxcard(b){const T=T_(),bd=lv(b.badge);
  return `<a class="boxc reveal" href="#/qutu/${b.id}"><div style="position:relative">${boxArt(b)}${bd?`<span style="position:absolute;top:12px;left:12px"><span class="badge red">${esc(bd)}</span></span>`:''}</div>
@@ -952,7 +985,7 @@ ${sl.length>1?`<div class="dots">${sl.map((s,i)=>`<button data-slide="${i}" aria
 const specTable=T=>`<dl class="spec">${T.spec.filter(([a,b])=>!String(b).includes('[')).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--blush)','/img/angel.webp'],['#/hediyye','boxes','var(--crm)','/img/life3.webp'],['#/suallar','covers','var(--sage)','/img/life2.webp']];
  return hero()+`
-<section class="w"><ul class="trust">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+<section class="w"><ul class="trust">${trustL().map(x=>`<li>${x}</li>`).join('')}</ul></section>
 <section class="w" style="padding-top:40px"><div class="grid3 scroll-m">${tiles.map(([h,k,bg,im],i)=>`<a class="tile2 reveal" href="${h}" style="background:${bg}">${im?`<img src="${im}" alt="" loading="lazy" style="object-position:${['50% 30%','55% 50%','40% 40%'][i]}">`:tileArt(k)}<div class="tcap"><b>${T.tiles[i][0]}</b><p>${T.tiles[i][1]}</p><span class="tl">${(T.tileB||[])[i]||T.see}</span></div></a>`).join('')}</div></section>
 <section class="w sec" id="kolleksiya"><div class="sec-h"><div><h2>${T.best}</h2><p class="mut" style="margin:8px 0 0;font-size:16px">${T.bestS}</p></div><a class="tl" href="#/kolleksiya">${T.allP||T.coll}</a></div>
 <div class="grid4">${live().filter(p=>p.art!=='cover').slice(0,4).map(pcard).join('')}</div></section>
@@ -962,25 +995,22 @@ function viewHome(){const T=T_();const tiles=[['#/kolleksiya','pillows','var(--b
 <div><h2 style="font-size:40px;margin-bottom:14px">${T.made}</h2><p class="mut" style="margin:0 0 24px;font-size:16px;line-height:1.65">${T.madeS}</p>${specTable(T)}<a class="tl" href="#/kolleksiya" style="display:inline-block;margin-top:20px">${T.fabricLink}</a></div></section>
 ${reviewsBlock()}
 <section class="sec" style="padding:96px 24px 0"><div class="band club"><div><h2>${T.clubH}</h2><p style="margin:0;font-size:17px;opacity:.9;line-height:1.6;max-width:560px">${T.clubS}</p></div><div style="justify-self:end"><a class="btn white" href="#/club">${T.clubB}</a></div></div></section>`}
-function reviewsBlock(){const T=T_(),r=D.reviews.filter(x=>x.on&&x.text);if(!r.length)return '';
- return `<section class="w sec"><div class="sec-h"><div><h2>${T.revH}</h2><div class="mut" style="display:flex;align-items:center;gap:10px;margin-top:10px">${stars(5,18)}<b style="font-size:20px;color:var(--txt)">${r.length}</b> ${T.revS}</div></div></div>
-<div class="grid3">${r.map(x=>`<figure class="rev reveal"><blockquote style="margin:0;font-size:17px;line-height:1.55">${x.text?esc(x.text):T.revPh}</blockquote><figcaption class="mut" style="font-size:14px;margin-top:auto"><b style="color:var(--txt)">${esc(x.name)}</b>, ${esc(x.city)} · ${T.verified}: ${esc(x.item)}</figcaption></figure>`).join('')}</div></section>`}
 function viewColl(){const T=T_();return `<section class="w" style="padding-top:40px"><div class="crumb"><a href="#/">${T.home}</a> / ${T.coll}</div><h1 style="font-size:48px;margin:14px 0 8px">${T.coll}</h1><p class="mut" style="margin:0 0 36px;font-size:17px">${T.collS}</p><div class="grid4">${live().map(pcard).join('')}</div></section>`}
 function viewProduct(id){const p=pr(id);if(!p||!p.on)return viewColl();const T=T_(),c=S.ci[p.id]||0;
  const others=live().filter(x=>x.id!==p.id).slice(0,4);
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/kolleksiya">${T.coll}</a> / ${esc(p.n)}</div>
 <div class="pp"><div><div class="gal-main" id="gal">${p.img?`<img src="${p.img}" alt="${esc(p.n)}" style="width:100%;aspect-ratio:1;object-fit:cover">`:productArt(p,c,true)}</div>
 <div class="thumbs">${(p.imgs&&p.imgs.length>1)?p.imgs.slice(0,4).map((x,i)=>`<button data-thumb="${i}" aria-label="${i+1}" aria-current="${i===0}"><img src="${esc(x)}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover" loading="lazy"></button>`).join(''):(p.colors||[]).length>1?(p.colors||[]).slice(0,4).map((x,i)=>`<button data-ci="${i}" aria-label="${T.color} ${i+1}" aria-current="${i===c}">${productArt(p,i)}</button>`).join(''):''}</div></div>
-<div>${lv(p.badge)?`<span class="badge" style="background:var(--crm)">${esc(lv(p.badge))}</span>`:''}<h1>${esc(p.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(loc(p,'sub'))}</p>
+<div>${lv(p.badge)?`<span class="badge" style="background:var(--crm)">${esc(lv(p.badge))}</span>`:''}<h1>${esc(p.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(loc(p,'sub'))}</p>${rateTop(p.id)}
 
-<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(p.p)}</b>${p.old?`<span class="old" style="font-size:18px">${money(p.old)}</span>`:''}<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(p.p/3))} × 3 ${T.mo}</span></div>
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(p.p)}</b>${p.old?`<span class="old" style="font-size:18px">${money(p.old)}</span>`:''}${D.settings.taksit?`<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(p.p/3))} × 3 ${T.mo}</span>`:''}</div>${dlvBox(p.p*S.qty)}
 <p class="mut" style="font-size:16px;line-height:1.7;margin:18px 0 0">${esc(loc(p,'desc'))}</p>
 ${(p.colors||[]).length>1?`<span class="opt-l">${T.color}</span><div class="swb">${p.colors.map((x,i)=>`<button data-ci="${i}" aria-pressed="${i===c}" aria-label="${T.color} ${i+1}" style="background:${x}"></button>`).join('')}</div>`:''}
 <span class="opt-l">${T.qty}</span><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button data-q="-1" aria-label="-">−</button><span id="qv">${S.qty}</span><button data-q="1" aria-label="+">+</button></div>
 <span style="font-size:14px;font-weight:800;color:${p.stock<=5?'var(--red)':'#2E7D4F'}">${p.stock<=0?T.sold:p.stock<=5?T.left(p.stock):T.inStock}</span></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin:24px 0 18px"><button class="btn full" data-add="${p.id}" data-qty="1" ${p.stock<=0?'disabled':''} style="padding:18px;font-size:17px">${T.add} · ${money(p.p*S.qty)}</button>
 <div class="grid2" style="gap:10px"><button class="btn line" data-buy="${p.id}" ${p.stock<=0?'disabled':''}>${T.buyNow}</button><a class="btn line" href="#/hediyye">${T.giftThis}</a></div></div>
-<ul class="facts">${T.trust.map(x=>`<li>${x}</li>`).join('')}</ul>
+<ul class="facts">${trustL().map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="acc">${[T.acc1,T.acc2,T.acc3].map((a,i)=>`<details ${i===0?'open':''}><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('')}</div></div></div></section>
 <section class="w sec"><h2 style="font-size:32px;margin-bottom:28px">${T.also}</h2><div class="grid4">${others.map(pcard).join('')}</div></section>`}
 function viewGifts(){const T=T_();const occs=['all','dogum','qirx','dis','ad'];
@@ -998,15 +1028,15 @@ ${list.length?`<div class="grid2">${list.map(b=>{const bd=lv(b.badge);return `<d
 function viewBox(id){const b=bx(id);if(!b)return viewGifts();const T=T_(),x=b[L()]||b.az;const kinds=['pillow','cover','card','box'];const bgs=['crm','sage','blush','sand'];
  return `<section class="w"><div class="crumb"><a href="#/">${T.home}</a> / <a href="#/hediyye">${T.nav[1]}</a> / ${esc(x.n)}</div>
 <div class="pp"><div><div class="gal-main" style="background:${BGS[b.bg]}">${boxArt(b)}</div><div class="thumbs">${[boxArt(b),`<img src="/img/${({angel:'angel',astro:'astronaut',bee:'bee',butterfly:'butterfly',owl:'owl',elephant:'elephant',lion:'lion',panda:'panda'})[b.exk]||'angel'}.webp" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">`].map((s,i)=>`<button data-thumb="${i}" aria-current="${i===0}" aria-label="${i+1}">${s}</button>`).join('')}</div></div>
-<div>${lv(b.badge)?`<span class="badge red" style="background:var(--blush)">${esc(lv(b.badge))}</span>`:''}<h1>${esc(x.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(x.occ)}</p>
-<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(b.p)}</b><span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(b.p/3))} × 3 ${T.mo}</span></div>
+<div>${lv(b.badge)?`<span class="badge red" style="background:var(--blush)">${esc(lv(b.badge))}</span>`:''}<h1>${esc(x.n)}</h1><p class="mut" style="margin:0 0 12px;font-size:17px">${esc(x.occ)}</p>${rateTop(b.id)}
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap"><b style="font-size:32px;font-weight:800">${money(b.p)}</b>${D.settings.taksit?`<span class="mut" style="font-size:14px">${T.or} ${money(Math.ceil(b.p/3))} × 3 ${T.mo}</span>`:''}</div>${dlvBox(b.p,true)}
 <p class="mut" style="margin:0 0 22px;font-size:16px;line-height:1.7">${esc(x.story)}</p>
 <b style="font-size:15px;font-weight:800;color:var(--brn)">${T.inside}</b><div style="margin:4px 0 22px">${x.inside.map((it,i)=>`<div style="display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:0 0 76px;height:70px;border-radius:16px;background:${BGS[bgs[i%4]]};overflow:hidden">${i===0?`<img src="/img/${({angel:'angel',astro:'astronaut',bee:'bee',butterfly:'butterfly',owl:'owl',elephant:'elephant',lion:'lion',panda:'panda'})[b.exk]||'angel'}.webp" alt="" style="display:block;width:100%;height:100%;object-fit:cover">`:miniArt(kinds[i%4])}</span><span><b style="display:block;font-size:16px;font-weight:800;color:var(--brn)">${esc(it)}</b><span class="mut" style="font-size:14px">${T.itemNote[i%4]}</span></span></div>`).join('')}</div>
 <p class="mut" style="font-size:14px;margin:0 0 16px">${T.cardHint}</p>
 <a class="btn red full" href="#/hediyye/gonder/${b.id}" style="padding:18px;font-size:17px">${T.sendBox} · ${money(b.p)}</a>
 <ul class="facts" style="margin-top:16px"><li>${T.noCod}</li><li>${T.photoWa}</li></ul></div></div></section>
 <section class="w sec"><div class="grid3">${T.perks.map(p=>[p[0],String(p[1]).replace(/\s*\[[^\]]*\]/g,'')]).map(p=>`<div class="perk"><h3>${p[0]}</h3><p class="mut">${p[1]}</p></div>`).join('')}</div></section>`}
-function viewFaq(){const T=T_();return `<section class="w" style="padding-top:48px;max-width:860px"><h1 style="font-size:48px;margin-bottom:24px">${T.faq}</h1><div class="acc">${T.faqs.filter(f=>!String(f[1]).includes('[')).map(f=>`<details><summary style="font-size:18px">${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div><a class="btn" style="margin-top:28px;background:#1F7A4D;border-color:#1F7A4D" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">${ic('wa',18,'#fff')} ${T.waAsk}</a></section>`}
+function viewFaq(){const T=T_();return `<section class="w" style="padding-top:48px;max-width:860px"><h1 style="font-size:48px;margin-bottom:24px">${T.faq}</h1><div class="acc">${T.faqs.filter(f=>!String(f[1]).includes('[')&&(D.settings.taksit||!TAKS.test(f[0]+f[1]))).map(f=>`<details><summary style="font-size:18px">${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div><a class="btn" style="margin-top:28px;background:#1F7A4D;border-color:#1F7A4D" href="${waLink(T.waAsk)}" target="_blank" rel="noopener">${ic('wa',18,'#fff')} ${T.waAsk}</a></section>`}
 
 /* ================= cart / checkout / gift flow ================= */
 function cartDrawer(){const T=T_(),tt=totals(),left=D.settings.free-tt.sub;
@@ -1027,7 +1057,7 @@ function summary(gift){const T=T_(),tt=totals();
  return `<aside class="sum"><h2 style="font-size:22px;margin-bottom:8px">${T.coT}</h2>${D.cart.map((i,k)=>lineItem(i,k,true)).join('')}
 <form data-f="promo" style="display:flex;gap:8px;margin:16px 0"><label class="sr" for="pc">${T.promo}</label><input class="inp" id="pc" placeholder="${T.promo}" value="${S.promo?esc(S.promo.c):''}" style="padding:11px 14px"><button class="btn line sm" type="submit">${T.apply}</button></form>
 <div class="row"><span>${T.sub}</span><span>${money(tt.sub)}</span></div>${tt.disc?`<div class="row" style="color:#2E7D4F"><span>${T.disc} (${S.promo.c})</span><span>−${money(tt.disc)}</span></div>`:''}
-<div class="row"><span>${T.ship} · ${T.cities[S.city]}</span><span>${tt.ship?money(tt.ship):T.free}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(tt.tot)}</span></div>
+<div class="row"><span>${T.ship} · ${T.cities[S.city]}</span><span>${tt.ship?money(tt.ship):T.free}</span></div><div class="row"><span>${W_().dDate}</span><span>${eta(S.city)}</span></div><div class="row tot"><span>${T.tot}</span><span>${money(tt.tot)}</span></div>
 ${gift?`<p class="note" style="margin:14px 0 0">${T.okGift}</p>`:''}</aside>`}
 const PAYS=()=>['cod','card','taksit','wa'].filter(k=>D.settings[k==='wa'?'waOrder':k]);
 function viewCheckout(){const T=T_();if(!D.cart.length)return `<section class="w empty"><h1 style="font-size:34px">${T.empty}</h1><p class="mut">${T.emptyS}</p><a class="btn" href="#/kolleksiya">${T.goShop}</a></section>`;
@@ -1165,7 +1195,7 @@ const PT=[['dash','chart','İcmal'],['orders','bag','Sifarişlər'],['products',
 const ST={new:['Yeni','#FCE9E4','#B0322A'],ok:['Təsdiqləndi','#FFF2DA','#8A5A00'],ship:['Yolda','#E6EDF2','#2B5A7A'],done:['Çatdırıldı','#E8EEE2','#2E6B3F'],cancel:['Ləğv','#EEE','#666']};
 const PAYN={cod:'Qapıda',card:'Kart',taksit:'Taksit',wa:'WhatsApp',someone:'Ödəniş linki'};
 const stb=s=>`<span class="st" style="background:${ST[s][1]};color:${ST[s][2]}">${ST[s][0]}</span>`;
-function shell(body){return `<div class="pn"><aside aria-label="Panel menyusu"><a href="#/" style="padding:6px 10px 16px;background:none">${LOGO}</a>${PT.map(([k,i,n])=>`<a href="#/panel/${k}" ${S.panelTab===k?'aria-current="page"':''}>${ic(i,20)}${n}${k==='orders'?`<span style="margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">${D.orders.filter(o=>o.st==='new').length}</span>`:''}</a>`).join('')}
+function shell(body){return `<div class="pn"><aside aria-label="Panel menyusu"><a href="#/" style="padding:6px 10px 16px;background:none">${LOGO}</a>${PT.map(([k,i,n])=>`<a href="#/panel/${k}" ${S.panelTab===k?'aria-current="page"':''}>${ic(i,20)}${n}${k==='orders'?`<span style="margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">${D.orders.filter(o=>o.st==='new').length}</span>`:k==='xeber'&&S.qn?`<span style="margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">${S.qn}</span>`:''}</a>`).join('')}
 <div style="margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px"><a href="#/" style="border:1.5px solid var(--line)">${ic('ext',18)} Mağazaya bax</a><small class="mut" style="padding:0 6px;overflow:hidden;text-overflow:ellipsis">${esc(S.adminEmail||'')}</small><button class="btn line sm" data-a="logout">Çıxış</button></div></aside><main>${body}</main></div>`}
 function rangeDays(n){return Array.from({length:n},(_,i)=>dayAgo(n-1-i))}
 function pDash(){const days=rangeDays(14),prev=Array.from({length:14},(_,i)=>dayAgo(27-i));
@@ -1250,8 +1280,8 @@ function pGrowth(){const base=location.href.split('#')[0].split('?')[0];
 <div class="fld"><label for="u_p">Səhifə</label><select class="inp" id="u_p" data-utm><option value="">Ana səhifə</option><option value="#/hediyye">Hədiyyə qutuları</option>${D.products.map(p=>`<option value="#/p/${p.id}">${esc(p.n)}</option>`).join('')}</select></div>
 <div style="display:flex;gap:8px"><input class="inp" id="u_out" readonly aria-label="Hazır link" value="${base}?utm_source=instagram&utm_campaign=qirx-gun"><button class="btn sm" data-a="copyUtm">${ic('copy',16,'#fff')} Kopyala</button></div></div>
 <div class="pcard"><h2>Növbəti addım ideyaları</h2>${[['40 gün xatırlatması','Doğum evinə qutu alanlara 35-ci gün “40 gün qutusu” təklifi göndərin.'],['Ad günü bonusu','Club üzvlərinə körpənin 1 yaşından 1 həftə əvvəl endirim.'],['Birmarket vitrin','Ən çox satılan 2 yastığı Birmarket-də də yerləşdirin.']].map(([a,b])=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b style="color:var(--brn)">${a}</b><p class="mut" style="margin:4px 0 0;font-size:14px">${b}</p></div>`).join('')}</div></div>`}
-function pReviews(){return `<div class="ph"><h1>Rəylər və Club</h1></div><div class="grid2" style="gap:16px"><div class="pcard"><h2>Rəylər</h2><p class="mut" style="font-size:13px;margin:-6px 0 12px">Saytda yalnız real alıcıların rəyləri görünsün. [ ] işarəlilər nümunədir.</p>
-${D.reviews.map((r,i)=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(r.name)}${r.city?' · '+esc(r.city):''}</b> <small class="mut">${esc(r.item)}</small>${r.pending&&!r.on?' <span class="st" style="background:#FFF2DA;color:#8A5A00">Yoxlanmalı</span>':''}<div class="fld" style="margin:8px 0 0"><label class="sr" for="rv${i}">Rəy mətni</label><textarea class="inp" id="rv${i}" data-rv="${i}" placeholder="Real rəyi bura yazın" style="min-height:60px">${esc(r.text||'')}</textarea></div></div><label class="tog"><input type="checkbox" data-ron="${i}" ${r.on?'checked':''} aria-label="Göstər"><span></span></label></div>`).join('')}
+function pReviews(){return `<div class="ph"><h1>Rəylər və Club</h1></div><div class="grid2" style="gap:16px"><div class="pcard"><h2>Rəylər</h2><p class="mut" style="font-size:13px;margin:-6px 0 12px">Rəyi yalnız sifarişi çatdırılmış alıcı yaza bilir. Açar yandırılanda rəy məhsul səhifəsində görünür.</p>
+${D.reviews.map((r,i)=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(r.name)}${r.city?' · '+esc(r.city):''}</b> <small class="mut">${r.pid?esc(gName(pr(r.pid)?'p':'box',r.pid)):''}${r.stars?' · '+'★'.repeat(r.stars)+'☆'.repeat(5-r.stars):''}${r.order?' · #'+r.order:''}</small>${r.photo?`<br><a href="${UGC+esc(r.photo)}" target="_blank" rel="noopener"><img src="${UGC+esc(r.photo)}" alt="Müştəri şəkli" style="width:84px;height:84px;object-fit:cover;border-radius:12px;margin-top:8px"></a>`:''}${r.pending&&!r.on?' <span class="st" style="background:#FFF2DA;color:#8A5A00">Yoxlanmalı</span>':''}<div class="fld" style="margin:8px 0 0"><label class="sr" for="rv${i}">Rəy mətni</label><textarea class="inp" id="rv${i}" data-rv="${i}" placeholder="Real rəyi bura yazın" style="min-height:60px">${esc(r.text||'')}</textarea></div></div><label class="tog"><input type="checkbox" data-ron="${i}" ${r.on?'checked':''} aria-label="Göstər"><span></span></label></div>`).join('')}
 <button class="btn sm" data-a="saveRev" style="margin-top:12px">Yadda saxla</button></div>
 <div class="pcard" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Club qaydaları</h2><button class="btn sm" data-a="saveClub">Yadda saxla</button></div><p class="mut" style="font-size:13px;margin:-6px 0 14px">100 bal = 1 ₼. Alış sətrindəki rəqəm hər 1 ₼ üçün neçə bal yazıldığını göstərir.</p>
 <div class="split"><div style="overflow:auto"><table class="t"><thead><tr><th>Bal qazanmaq</th><th>Bal</th><th>Aktiv</th></tr></thead><tbody>${D.rewards.map(r=>`<tr><td><span style="display:inline-flex;gap:10px;align-items:center">${ic(r.ic,18)}<b>${RX.az.rw[r.k][0]}</b></span></td><td><label class="sr" for="rw_${r.k}">Bal</label><input class="inp" id="rw_${r.k}" type="number" min="0" value="${r.pts}" style="width:100px;padding:8px 10px"></td><td><label class="tog"><input type="checkbox" id="rwo_${r.k}" ${r.on?'checked':''} aria-label="Aktiv"><span></span></label></td></tr>`).join('')}</tbody></table></div>
@@ -1260,9 +1290,10 @@ ${D.reviews.map((r,i)=>`<div style="display:flex;gap:12px;align-items:flex-start
 <div class="pcard"><h2>bebiby Club: ${D.club.length} üzv</h2><table class="t"><thead><tr><th>Telefon</th><th>Bal</th><th>Qoşulub</th></tr></thead><tbody>${D.club.map(c=>`<tr><td>${esc(c.tel)}</td><td><b>${c.pts}</b></td><td class="mut">${c.d.slice(5)}</td></tr>`).join('')}</tbody></table></div></div>`}
 function pSettings(){const s=D.settings;return `<div class="ph"><h1>Ayarlar</h1><button class="btn sm" data-a="saveSet">Yadda saxla</button></div><div class="grid2" style="gap:16px">
 <div class="pcard"><h2>Əlaqə</h2><div class="fld"><label for="s_wa">WhatsApp nömrəsi (994…)</label><input class="inp" id="s_wa" value="${esc(s.wa)}" inputmode="numeric"></div><p class="mut" style="font-size:13px">Saytdakı bütün WhatsApp düymələri bu nömrəyə yazır.</p></div>
-<div class="pcard"><h2>Çatdırılma</h2><div class="two">${Object.keys(s.fees).map(k=>`<div class="fld"><label for="f_${k}">${TX.az.cities[k]} (₼)</label><input class="inp" id="f_${k}" type="number" min="0" value="${s.fees[k]}"></div>`).join('')}</div><div class="fld"><label for="s_free">Pulsuz çatdırılma həddi (₼)</label><input class="inp" id="s_free" type="number" min="0" value="${s.free}"></div></div>
-<div class="pcard"><h2>Ödəniş üsulları</h2>${[['cod','Qapıda ödəniş'],['card','Kartla onlayn (Epoint / bank)'],['taksit','3 ay taksit'],['waOrder','WhatsApp ilə sifariş']].map(([k,n])=>`<div class="sw-row"><b style="color:var(--brn)">${n}</b><label class="tog"><input type="checkbox" id="pm_${k}" ${s[k]?'checked':''} aria-label="${n}"><span></span></label></div>`).join('')}<p class="mut" style="font-size:12px;margin:12px 0 0">Hədiyyə sifarişlərində qapıda ödəniş həmişə bağlıdır.</p></div>
-<div class="pcard"><h2>Qeyd</h2><p class="mut" style="font-size:14px;line-height:1.6;margin:0">Bu prototipdə məlumatlar brauzerdə saxlanılır. Canlı saytda panel serverə, onlayn ödəniş isə Epoint və ya bank şlüzünə qoşulacaq.</p></div></div>`}
+<div class="pcard"><h2>Çatdırılma</h2><div class="two">${Object.keys(s.fees).map(k=>`<div class="fld"><label for="f_${k}">${TX.az.cities[k]} (₼)</label><input class="inp" id="f_${k}" type="number" min="0" value="${s.fees[k]}"></div>`).join('')}</div><div class="fld"><label for="s_free">Pulsuz çatdırılma həddi (₼)</label><input class="inp" id="s_free" type="number" min="0" value="${s.free}"></div>
+<div class="fld"><label for="s_cut">Ertəsi günə çatdırılma üçün son saat</label><input class="inp" id="s_cut" type="number" min="0" max="24" value="${s.cut??18}"></div><div class="fld"><label for="s_off">Çatdırılma olmayan günlər (məs. 2026-12-31, 2027-01-01)</label><input class="inp" id="s_off" value="${esc((s.off||[]).join(', '))}"></div><p class="mut" style="font-size:13px;margin:0">Saytdakı “Sabah, 24 dekabr” tarixi bu iki sətirdən hesablanır.</p></div>
+<div class="pcard"><h2>Ödəniş üsulları</h2>${[['cod','Qapıda ödəniş'],['card','Kartla onlayn (Epoint / bank)'],['taksit','3 ay taksit'],['waOrder','WhatsApp ilə sifariş']].map(([k,n])=>`<div class="sw-row"><b style="color:var(--brn)">${n}</b><label class="tog"><input type="checkbox" id="pm_${k}" ${s[k]?'checked':''} ${!GATEWAY&&(k==='card'||k==='taksit')?'disabled':''} aria-label="${n}"><span></span></label></div>`).join('')}<p class="mut" style="font-size:12px;margin:12px 0 0">Hədiyyə sifarişlərində qapıda ödəniş həmişə bağlıdır. <b>Kart və taksit ödəniş sistemi qoşulana qədər bağlıdır:</b> sayt hələ kartdan pul çəkə bilmir.</p></div>
+<div class="pcard"><h2>Qeyd</h2><p class="mut" style="font-size:14px;line-height:1.6;margin:0">Dəyişikliklər “Yadda saxla” basılan kimi saytda görünür. Onlayn kart ödənişi üçün Epoint və ya bank müqaviləsi lazımdır.</p></div></div>`}
 function viewPanel(tab){if(!S.admin)return viewLogin();S.panelTab=tab||'dash';const f={dash:pDash,orders:pOrders,products:pProducts,boxes:pBoxes,vitrin:pVitrin,popup:pPopup,growth:pGrowth,reviews:pReviews,settings:pSettings}[S.panelTab]||pDash;return shell(f())}
 
 /* ================= live data (Supabase) ================= */
@@ -1279,9 +1310,10 @@ async function rpc(fn,args){if(!sb)throw new Error('net');const {data,error}=awa
 /* content */
 async function loadContent(){if(!sb)return;try{
  const {data,error}=await sb.from('content').select('key,value');if(error)throw error;
- data.forEach(r=>{D[r.key]=r.value});
- const rv=await sb.from('reviews').select('id,name,city,item,body').eq('shown',true).order('created_at',{ascending:false}).limit(12);
- D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body,on:true}));
+ data.forEach(r=>{D[r.key]=r.value});payGate();
+ const rv=await sb.from('reviews').select('id,name,city,body,pid,stars,photo').eq('shown',true).order('created_at',{ascending:false}).limit(12);
+ D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',pid:x.pid,stars:x.stars,photo:x.photo,text:x.body,on:true}));
+ try{D.stats=await rpc('rating_stats',{})||{}}catch(e){D.stats={}}
  localStorage.setItem(KEY+'-c',JSON.stringify(Object.fromEntries(CK.map(k=>[k,D[k]]))));
  if(D.me&&D.me.tel&&D.me.key){const m=await rpc('member_get',{p_tel:D.me.tel,p_key:D.me.key});if(m)D.me=Object.assign(m,{key:D.me.key});else{D.me=null;save()}}
  snapshot();rerender()}catch(e){console.warn('content',e)}}
@@ -1312,7 +1344,8 @@ async function adminLoad(sess){S.adminEmail=sess.user.email;const chk=await sb.f
  D.visits={};(v.data||[]).forEach(x=>{(D.visits[x.day]=D.visits[x.day]||{})[x.src]=x.n});
  D.codes=(c.data||[]).map(x=>({c:x.code,pct:x.pct,on:x.active,used:x.used}));
  D.club=(m.data||[]).map(x=>({tel:'+'+x.tel.replace(/(\d{3})(\d{2})\d{3}(\d{2})(\d{2})$/,'$1 $2 *** $3 $4'),pts:x.pts,d:x.created_at.slice(0,10)}));
- D.reviews=(r.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body||'',on:x.shown,pending:!x.shown}));
+ D.reviews=(r.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',pid:x.pid,stars:x.stars,photo:x.photo,order:x.order_no,text:x.body||'',on:x.shown,pending:!x.shown}));
+ try{const q=await sb.from('questions').select('id',{count:'exact',head:true}).is('a',null).eq('hidden',false);S.qn=q.count||0}catch(e){}
  snapshot();rerender()}
 function viewLogin(){return `<div class="pn" style="grid-template-columns:1fr;place-items:center;padding:40px 20px"><form class="pcard" data-f="login" style="width:min(420px,100%)"><div style="margin-bottom:18px">${LOGO}</div><h1 style="font-size:26px;margin-bottom:6px">${S.signup?'Panel hesabı yarat':'Panelə giriş'}</h1>
 <p class="mut" style="font-size:14px;margin:0 0 18px">${S.noAccess?`<b style="color:var(--red)">${esc(S.adminEmail||'')} hesabının panelə icazəsi yoxdur.</b>`:S.signup?'Yalnız icazə verilmiş e-poçt ünvanları üçün.':'bebiby idarə paneli'}</p>
@@ -1368,7 +1401,7 @@ function trackCard(o){const K=K_(),T=T_();const flow=['new','ok','ship','done'];
 ${o.status==='cancel'?`<p class="st" style="background:#FCE9E4;color:var(--red);margin:16px 0 0">${K.st.cancel}</p>`:trackScene(o.status,o.no)+trackLine(flow,cur,K,at)}
 <h3 style="font-size:16px;margin:22px 0 6px">${K.items}</h3>${(o.items||[]).map(i=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px"><span>${esc(itemName(i)||i.id)} × ${i.q}</span><b>${money(i.p*i.q)}</b></div>`).join('')}
 <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:15px" class="mut"><span>${T.ship}</span><span>${+o.ship?money(+o.ship):T.free}</span></div>${+o.disc?`<div style="display:flex;justify-content:space-between;font-size:15px;color:#2E7D4F"><span>${T.disc}</span><span>−${money(+o.disc)}</span></div>`:''}
-<div style="display:flex;justify-content:space-between;padding-top:8px;font-size:18px;font-weight:800"><span>${T.tot}</span><span>${money(+o.tot)}</span></div><p class="mut" style="font-size:14px;margin:10px 0 0">${(T.payM[o.pay]||[o.pay==='someone'?T.someone:o.pay])[0]}</p></div>`}
+<div style="display:flex;justify-content:space-between;padding-top:8px;font-size:18px;font-weight:800"><span>${T.tot}</span><span>${money(+o.tot)}</span></div><p class="mut" style="font-size:14px;margin:10px 0 0">${(T.payM[o.pay]||[o.pay==='someone'?T.someone:o.pay])[0]}</p>${o.status==='done'?`<a class="btn full" style="margin-top:16px" href="#/rey/${o.no}">${W_().write}${rvPts()?` · +${rvPts()} ${R_().bal}`:''}</a>`:''}</div>`}
 const TICON={new:'bag',ok:'check',ship:'truck',done:'home'};
 function trackLine(flow,cur,K,at){const p=Math.max(0,cur)/(flow.length-1)*100;
  return `<div class="trk2" style="--p:${p}%" role="img" aria-label="${K.st[flow[cur]]||''}"><div class="trk-line"><i></i></div>
@@ -1815,18 +1848,140 @@ footer=function(){return benefitsBand()+_footer()};
 const _viewHome2=viewHome;
 viewHome=function(){const h=_viewHome2();const i=h.indexOf('<section class="w sec"><div class="sec-h"><h2>'+(G_().featH));return i>0?h.slice(0,i)+momentsStrip()+h.slice(i):h+momentsStrip()};
 
+/* ================= favourites, delivery dates, product reviews, questions ================= */
+const WX={
+az:{fav:'Sevimlilər',favE:'Hələ heç nə seçməmisiniz.',favS:'Modelin üzərindəki ürəyə basın, burada saxlayaq.',favAdd:'Sevimlilərə əlavə olundu',favDel:'Sevimlilərdən silindi',share:'Paylaş',shared:'Link kopyalandı',
+ tom:'Sabah',dDate:'Çatdırılma tarixi',to:'Çatdırılma',dFee:(f,n)=>`Çatdırılma ${f}, ${n}-dan yuxarı sifarişə pulsuz`,dFree:'Bu sifarişə çatdırılma pulsuzdur',dCart:'Səbətinizlə birlikdə çatdırılma pulsuz olur',
+ rev:'Alanların rəyi',revN:n=>`${n} rəy`,revE:'Bu model üçün hələ rəy yoxdur. Rəyi yalnız sifarişi çatdırılmış alıcılar yaza bilir.',write:'Rəy yaz',all:'Hamısını göstər',bought:'Alıb',
+ qa:'Sual-cavab',qaE:'Sualınız var? Yazın, cavabı həm WhatsApp-a göndərək, həm də burada paylaşaq.',ask:'Sual ver',qPh:'Məsələn: qayışlar neçə yaşa qədər uzanır?',name:'Adınız',tel:'WhatsApp nömrəniz',telN:'Nömrəniz saytda görünmür.',send:'Göndər',qOk:'Sualınız gəldi. Cavabı WhatsApp-a yazacağıq.',ans:'bebiby',
+ rH:'Rəyinizi yazın',rS:'Sifariş nömrəsini və sifarişdəki telefonu daxil edin.',rFind:'Davam et',rNot:'Sifariş çatdırılandan sonra rəy yaza bilərsiniz.',rStars:'Neçə ulduz verirsiniz?',rTxt:'Nə xoşunuza gəldi? Nə yaxşı ola bilərdi?',rPhoto:'Şəkil əlavə et (istəyə görə)',rOk:'Təşəkkürlər! Rəyiniz yoxlanandan sonra saytda görünəcək.',rPts:n=>`İlk rəyinizə ${n} bal yazılır.`,
+ err:{order:'Bu nömrə və telefonla sifariş tapılmadı.',notyet:'Sifariş hələ çatdırılmayıb.',dup:'Bu məhsula artıq rəy yazmısınız.',limit:'Çox cəhd oldu. Bir saat sonra yenidən yoxlayın.',stars:'Ulduz seçin.'}},
+ru:{fav:'Избранное',favE:'Вы пока ничего не выбрали.',favS:'Нажмите на сердечко у модели, и она сохранится здесь.',favAdd:'Добавлено в избранное',favDel:'Удалено из избранного',share:'Поделиться',shared:'Ссылка скопирована',
+ tom:'Завтра',dDate:'Дата доставки',to:'Доставка',dFee:(f,n)=>`Доставка ${f}, бесплатно при заказе от ${n}`,dFree:'Доставка этого заказа бесплатна',dCart:'Вместе с корзиной доставка станет бесплатной',
+ rev:'Отзывы покупателей',revN:n=>`Отзывов: ${n}`,revE:'На эту модель пока нет отзывов. Их могут оставить только покупатели, получившие заказ.',write:'Написать отзыв',all:'Показать все',bought:'Покупка подтверждена',
+ qa:'Вопросы и ответы',qaE:'Есть вопрос? Напишите: ответим в WhatsApp и опубликуем ответ здесь.',ask:'Задать вопрос',qPh:'Например: до какого возраста хватает ремешков?',name:'Ваше имя',tel:'Номер WhatsApp',telN:'Номер на сайте не показываем.',send:'Отправить',qOk:'Вопрос получен. Ответим в WhatsApp.',ans:'bebiby',
+ rH:'Ваш отзыв',rS:'Введите номер заказа и телефон, указанный в заказе.',rFind:'Продолжить',rNot:'Оставить отзыв можно после доставки заказа.',rStars:'Сколько звёзд?',rTxt:'Что понравилось? Что можно улучшить?',rPhoto:'Добавить фото (необязательно)',rOk:'Спасибо! Отзыв появится на сайте после проверки.',rPts:n=>`За первый отзыв начислим ${n} баллов.`,
+ err:{order:'Заказ с таким номером и телефоном не найден.',notyet:'Заказ ещё не доставлен.',dup:'Вы уже оставили отзыв на этот товар.',limit:'Слишком много попыток. Попробуйте через час.',stars:'Выберите количество звёзд.'}},
+en:{fav:'Favourites',favE:'You haven’t saved anything yet.',favS:'Tap the heart on a design and we’ll keep it here.',favAdd:'Added to favourites',favDel:'Removed from favourites',share:'Share',shared:'Link copied',
+ tom:'Tomorrow',dDate:'Delivery date',to:'Delivery',dFee:(f,n)=>`Delivery ${f}, free on orders over ${n}`,dFree:'Free delivery on this order',dCart:'Free delivery together with your bag',
+ rev:'Customer reviews',revN:n=>n===1?'1 review':`${n} reviews`,revE:'No reviews for this design yet. Only customers whose order has been delivered can write one.',write:'Write a review',all:'Show all',bought:'Verified buyer',
+ qa:'Questions and answers',qaE:'Got a question? We’ll reply on WhatsApp and share the answer here.',ask:'Ask a question',qPh:'For example: up to what age do the straps fit?',name:'Your name',tel:'WhatsApp number',telN:'Your number isn’t shown on the site.',send:'Send',qOk:'We’ve got your question. We’ll reply on WhatsApp.',ans:'bebiby',
+ rH:'Write your review',rS:'Enter your order number and the phone number on the order.',rFind:'Continue',rNot:'You can write a review once the order has been delivered.',rStars:'How many stars?',rTxt:'What did you like? What could be better?',rPhoto:'Add a photo (optional)',rOk:'Thank you! Your review will appear once we’ve checked it.',rPts:n=>`Your first review earns ${n} points.`,
+ err:{order:'No order found with this number and phone.',notyet:'This order hasn’t been delivered yet.',dup:'You’ve already reviewed this item.',limit:'Too many attempts. Try again in an hour.',stars:'Choose a star rating.'}}};
+/* card + instalments stay off until a payment gateway is connected; then set GATEWAY to true */
+const GATEWAY=false;
+function payGate(){if(!GATEWAY){D.settings.card=false;D.settings.taksit=false}}
+payGate();
+const W_=()=>WX[L()]||WX.az;
+const UGC=SB_URL+'/storage/v1/object/public/ugc/';
+/* instalments are only mentioned while the option is on */
+const TAKS=/taksit|рассрочк|interest-free|instal/i;
+const barTxt=()=>String(lv(D.bar)||'').split(/\s*·\s*/).filter(x=>D.settings.taksit||!TAKS.test(x)).join(' · ');
+const trustL=()=>T_().trust.filter(x=>D.settings.taksit||!TAKS.test(x));
+
+/* ---------- favourites ---------- */
+const favP=()=>D.favs.map(pr).filter(p=>p&&p.on);
+const favN=()=>favP().length;
+function viewFavs(){const W=W_(),l=favP();return `<section class="w" style="padding-top:40px"><div class="crumb"><a href="#/">${T_().home}</a> / ${W.fav}</div><h1 style="font-size:48px;margin:14px 0 28px">${W.fav}</h1>${l.length?`<div class="grid4">${l.map(pcard).join('')}</div>`:`<div class="card fav-e"><span>${ic('heart',34)}</span><b>${W.favE}</b><p class="mut">${W.favS}</p><a class="btn" href="#/kolleksiya">${T_().goShop}</a></div>`}</section>`}
+
+/* ---------- delivery date (Baku time) ---------- */
+const MONF={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+function etaDays(city,now=Date.now()){const n=new Date(now+4*36e5),off=D.settings.off||[],cut=D.settings.cut??18;const day=k=>new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+k));
+ const isOff=k=>off.includes(day(k).toISOString().slice(0,10));let k=n.getUTCHours()>=cut?1:0;while(isOff(k))k++;
+ const step=m=>{let j=k;while(m>0){j++;if(!isOff(j))m--}return j};return city==='baku'?[step(1)]:[step(2),step(4)]}
+function eta(city,now=Date.now()){const n=new Date(now+4*36e5),M=MONF[L()],e=etaDays(city,now).map(k=>({k,d:new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+k))}));
+ const f=x=>`${x.d.getUTCDate()} ${M[x.d.getUTCMonth()]}`;if(e.length===1)return (e[0].k===1?W_().tom+', ':'')+f(e[0]);
+ return e[0].d.getUTCMonth()===e[1].d.getUTCMonth()?`${e[0].d.getUTCDate()}–${f(e[1])}`:`${f(e[0])} – ${f(e[1])}`}
+function dlvBox(sum,box){const W=W_(),T=T_(),s=D.settings,city=box?'baku':S.city,cart=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);
+ const note=sum>=s.free?W.dFree:!box&&cart&&cart+sum>=s.free?W.dCart:W.dFee(money(s.fees[city]??3),money(s.free));
+ return `<div class="dlv"><span class="dlv-i">${ic('truck',22)}</span><div><b>${eta(city)}</b><small>${note}</small></div>${box?`<span class="mut dlv-c">${T.cities.baku}</span>`:`<label class="sr" for="dcity">${T.city}</label><select id="dcity" data-city>${Object.keys(T.cities).map(c=>`<option value="${c}" ${city===c?'selected':''}>${T.cities[c]}</option>`).join('')}</select>`}</div>`}
+
+/* ---------- reviews ---------- */
+const stat=id=>(D.stats||{})[id];
+const num1=x=>(+x).toFixed(1).replace('.',L()==='en'?'.':',');
+const starRow=(v,s=16)=>`<span class="srow" style="--v:${(+v/5*100).toFixed(0)}%;--s:${s}px" role="img" aria-label="${num1(v)}/5"><i>${stars5(s)}</i><i>${stars5(s)}</i></span>`;
+const stars5=s=>Array(5).fill(`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC.star}</svg>`).join('');
+const rateMini=id=>{const r=stat(id);return r?`<span class="rmini">${starRow(r.a,14)}<b>${num1(r.a)}</b> <span class="mut">(${r.n})</span></span>`:Object.keys(D.stats||{}).length?'<span class="rmini" aria-hidden="true"></span>':''};
+const rateTop=id=>{const r=stat(id);return r?`<button class="rtop" type="button" data-jump="revs">${starRow(r.a,17)}<b>${num1(r.a)}</b><span>${W_().revN(r.n)}</span></button>`:''};
+const rvPts=()=>{const r=typeof rw==='function'&&rw('review');return r&&r.on&&!(D.me&&D.me.done&&D.me.done.review)?r.pts:0};
+const rvName=x=>x.pid?gName(pr(x.pid)?'p':'box',x.pid):'';
+const rvCard=(x,item)=>`<figure class="rv"><figcaption><b>${esc(x.name)}</b>${x.stars?starRow(x.stars,14):''}<small class="mut">${W_().bought}${x.city?' · '+esc(T_().cities[x.city]||x.city):''}${item&&x.pid?' · '+esc(rvName(x)):''}</small></figcaption>${x.text||x.body?`<blockquote>${esc(x.text||x.body)}</blockquote>`:''}${x.photo?`<a href="${UGC+esc(x.photo)}" target="_blank" rel="noopener"><img src="${UGC+esc(x.photo)}" alt="" loading="lazy"></a>`:''}</figure>`;
+function reviewsBlock(){const T=T_(),r=(D.reviews||[]).filter(x=>x.on&&x.text&&x.stars).slice(0,6);if(!r.length)return '';const a=Object.values(D.stats||{}),n=a.reduce((s,x)=>s+x.n,0),v=n?a.reduce((s,x)=>s+x.a*x.n,0)/n:0;
+ return `<section class="w sec"><div class="sec-h"><div><h2>${T.revH}</h2>${n?`<div class="rtop" style="margin-top:10px">${starRow(v,18)}<b>${num1(v)}</b><span>${W_().revN(n)}</span></div>`:''}</div></div><div class="grid3">${r.map(x=>`<div class="rev reveal">${rvCard(x,true)}</div>`).join('')}</div></section>`}
+function talkBlock(id){const W=W_(),r=stat(id);const rv=got('rv:'+id),qs=got('qa:'+id);
+ if(rv===undefined)load('rv:'+id,async()=>{if(!sb)return [];const {data,error}=await sb.from('reviews').select('id,name,city,body,pid,stars,photo').eq('shown',true).eq('pid',id).order('created_at',{ascending:false}).limit(50);if(error)throw error;return data});
+ if(qs===undefined)load('qa:'+id,()=>rpc('question_list',{p_pid:id}));
+ const R=Array.isArray(rv)?rv:[],Q=Array.isArray(qs)?qs:[],open=S.talk||{};
+ const dist=[5,4,3,2,1].map(s=>[s,R.filter(x=>x.stars===s).length]);
+ return `<section class="w sec"><div class="talk"><div class="pcard" id="revs"><div class="talk-h"><h2>${W.rev}</h2><a class="btn line sm" href="#/rey">${W.write}</a></div>
+${r&&R.length?`<div class="rsum"><div><b>${num1(r.a)}</b>${starRow(r.a,18)}<small class="mut">${W.revN(r.n)}</small></div><ul>${dist.map(([s,n])=>`<li><span>${s}</span><i><u style="width:${Math.round(n/R.length*100)}%"></u></i><span>${n}</span></li>`).join('')}</ul></div>${R.slice(0,open.r?50:3).map(x=>rvCard(x)).join('')}${R.length>3&&!open.r?`<button class="btn line sm" type="button" data-talk="r">${W.all} (${R.length})</button>`:''}`:`<p class="mut">${W.revE}</p>`}</div>
+<div class="pcard" id="qas"><div class="talk-h"><h2>${W.qa}</h2>${open.ask||S.qDone===id?'':`<button class="btn line sm" type="button" data-talk="ask">${W.ask}</button>`}</div>
+${S.qDone===id?`<p class="gr-ok">✓ ${W.qOk}</p>`:open.ask?`<form data-f="ask" data-id="${esc(id)}" class="askf"><label for="q_q">${W.ask}</label><textarea class="inp" id="q_q" required minlength="5" maxlength="500" placeholder="${W.qPh}"></textarea><div class="two"><div><label for="q_n">${W.name}</label><input class="inp" id="q_n" required maxlength="40" autocomplete="given-name"></div><div><label for="q_t">${W.tel}</label><input class="inp" id="q_t" type="tel" required placeholder="+994" autocomplete="tel"></div></div><small class="mut">${W.telN}</small><button class="btn" type="submit">${W.send}</button></form>`:''}
+${Q.length?Q.slice(0,open.q?30:4).map(x=>`<div class="qa"><p><b>${esc(x.q)}</b> <small class="mut">${esc(x.name)}</small></p><p class="qa-a"><span>${W.ans}</span>${esc(x.a)}</p></div>`).join('')+(Q.length>4&&!open.q?`<button class="btn line sm" type="button" data-talk="q">${W.all} (${Q.length})</button>`:''):open.ask||S.qDone===id?'':`<p class="mut">${W.qaE}</p>`}</div></div></section>`}
+const PRE_PAGES=['melek','astronavt','ari','kepenek','bayqus','fil','aslan','panda','xos','qirx','dis','ad'];
+const shareUrl=id=>SITE+(PRE_PAGES.includes(id)?'p/'+id:pr(id)?'#/p/'+id:'#/qutu/'+id);
+const shareBtn=(id,n)=>`<button class="shr" type="button" data-share="${esc(id)}" data-n="${esc(n)}">${ic('link',18)} ${W_().share}</button>`;
+const _vp10=viewProduct;viewProduct=function(id){let h=_vp10(id);const p=pr(id);if(!p||!p.on)return h;
+ h=h.replace('<ul class="facts">',shareBtn(id,p.n)+'<ul class="facts">');const i=h.indexOf('</section>')+10;return h.slice(0,i)+talkBlock(id)+h.slice(i)};
+const _vb10=viewBox;viewBox=function(id){let h=_vb10(id);const b=bx(id);if(!b)return h;
+ h=h.replace('<ul class="facts"',shareBtn(id,loc(b,'n'))+'<ul class="facts"');const i=h.indexOf('</section>')+10;return h.slice(0,i)+talkBlock(id)+h.slice(i)};
+
+/* ---------- write a review: #/rey/:no ---------- */
+function viewReview(no){const W=W_(),K=K_();const o=S.rvO;S.rvDone=S.rvDone||{};
+ const mine=(D.myOrders||[]);const f=S.rvF||{no:no||'',tel:(mine.find(x=>x.no==no)||mine[0]||{}).tel||(D.me&&D.me.tel)||(S.trackForm&&S.trackForm.tel)||''};
+ if(no&&f.no!=no&&!S.rvF)f.no=no;
+ if(no&&!(o&&o.no==no)&&S.rvAuto!==no&&f.tel){S.rvAuto=no;setTimeout(()=>findRv(no,f.tel),0)}
+ const tel=f.tel?'+'+String(f.tel).replace(/\D/g,''):'+994 ';
+ const head=`<h1>${W.rH}</h1>`;
+ if(!o||(no&&o.no!=no))return `<section class="w gr-page gr-narrow">${head}<p class="lead">${W.rS}</p><form class="pcard gr-card" data-f="rvfind"><div class="gr-2"><label>${K.no}<input id="rf_no" inputmode="numeric" required value="${esc(no||f.no||'')}" placeholder="${K.orderNoPh}"></label><label>${K.tel}<input id="rf_tel" type="tel" required value="${esc(tel)}"></label></div>${S.rvErr?`<p style="color:var(--red);font-weight:700;margin:0">${S.rvErr}</p>`:''}<button class="btn full" type="submit">${W.rFind}</button></form></section>`;
+ if(o.status!=='done')return `<section class="w gr-page gr-narrow">${head}<div class="pcard gr-card"><p style="margin:0"><b>#${o.no}</b> · ${K.st[o.status]||''}. ${W.rNot}</p><a class="btn line" href="#/izle/${o.no}">${K.track}</a></div></section>`;
+ const ids=[...new Map((o.items||[]).map(i=>[i.id,i])).values()].filter(i=>gItem(i.t,i.id));
+ return `<section class="w gr-page gr-narrow">${head}${rvPts()?`<p class="lead">${W.rPts(rvPts())}</p>`:''}${ids.map(i=>{const d=S.rvDone[o.no+':'+i.id];return `<div class="pcard gr-card"><div class="gr-item rv-it"><img src="${gImg(i.t,i.id)}" alt=""><b>${esc(gName(i.t,i.id))}</b></div>${d?`<p class="gr-ok" style="margin:0">✓ ${d}</p>`:`<form data-f="rvadd" data-id="${esc(i.id)}" class="rvf"><fieldset class="pick"><legend>${W.rStars}</legend><div>${[5,4,3,2,1].map(n=>`<input type="radio" name="st" id="st_${i.id}_${n}" value="${n}"><label for="st_${i.id}_${n}" aria-label="${n}/5"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC.star}</svg></label>`).join('')}</div></fieldset><label class="sr" for="tx_${i.id}">${W.rTxt}</label><textarea class="inp" id="tx_${i.id}" maxlength="800" placeholder="${W.rTxt}"></textarea><label class="btn line sm rv-ph">${ic('img',18)} <span>${W.rPhoto}</span><input type="file" accept="image/*" data-rvph hidden></label><button class="btn full" type="submit">${W.send}</button></form>`}</div>`}).join('')}</section>`}
+async function findRv(no,tel){S.rvErr='';S.rvF={no,tel};try{const r=await rpc('order_track',{p_no:+no,p_tel:tel});if(r){S.rvO=r;S.rvTel=tel;if(!location.hash.startsWith('#/rey/'+r.no)){location.hash='#/rey/'+r.no;return}}else S.rvErr=W_().err.order}catch(e){S.rvErr=/limit/.test(e.message||'')?W_().err.limit:errText(e)}rerender()}
+const _ca10=clubAction;clubAction=function(r){return r.k==='review'&&D.me&&D.me.key?`<div class="cl-act"><a class="btn sm" href="#/rey">${W_().write}</a></div>`:_ca10(r)};
+
+document.addEventListener('click',async e=>{let el;
+ if(el=e.target.closest('[data-talk]')){S.talk=Object.assign({},S.talk,{[el.dataset.talk]:1});if(el.dataset.talk==='ask')S.qDone=null;rerender();if(el.dataset.talk==='ask'){const q=document.getElementById('q_q');q&&q.focus()}return}
+ if(el=e.target.closest('[data-jump]')){const x=document.getElementById(el.dataset.jump);x&&x.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(el=e.target.closest('[data-share]')){const url=shareUrl(el.dataset.share);if(navigator.share){try{await navigator.share({title:el.dataset.n+' — bebiby',url});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(url)}catch(x){}toast(W_().shared);return}
+ if(el=e.target.closest('[data-qans]')){const id=+el.dataset.qans,a=document.getElementById('qa_'+id).value.trim();if(!a){toast('Cavabı yazın');return}const {error}=await sb.from('questions').update({a,hidden:false,answered:new Date().toISOString()}).eq('id',id);if(error){toast(error.message);return}toast('Cavab saytda görünür');afterQ();return}
+ if(el=e.target.closest('[data-qhide]')){const {error}=await sb.from('questions').update({hidden:true}).eq('id',+el.dataset.qhide);if(error){toast(error.message);return}toast('Sual gizlədildi');afterQ();return}
+},true);
+async function afterQ(){delete S.gl['adm:qa'];const q=await sb.from('questions').select('id',{count:'exact',head:true}).is('a',null).eq('hidden',false);S.qn=q.count||0;rerender()}
+window.addEventListener('hashchange',()=>{S.talk=null;S.qDone=null;if(!(location.hash||'').startsWith('#/rey')){S.rvO=null;S.rvF=null;S.rvErr='';S.rvAuto=null}});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-rvph]')){const f=e.target.files[0];if(f)e.target.closest('label').querySelector('span').textContent='✓ '+f.name.slice(0,28)}});
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!['ask','rvfind','rvadd'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();const W=W_(),b=f.querySelector('[type=submit]');b.disabled=true;
+ try{
+ if(k==='ask'){await rpc('question_add',{p_pid:f.dataset.id,p_name:f.querySelector('#q_n').value,p_tel:f.querySelector('#q_t').value,p_q:f.querySelector('#q_q').value});S.talk=null;S.qDone=f.dataset.id;rerender();return}
+ if(k==='rvfind'){S.rvO=null;await findRv(f.querySelector('#rf_no').value.replace(/\D/g,''),f.querySelector('#rf_tel').value);return}
+ if(k==='rvadd'){const st=f.querySelector('input[name=st]:checked');if(!st){toast(W.err.stars);b.disabled=false;return}
+  const file=f.querySelector('[data-rvph]').files[0];let photo=null;if(file){toast(G_().ugUp);const blob=await shrink(file);photo='ugc/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';const up=await sb.storage.from('ugc').upload(photo,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error}
+  const r=await rpc('review_add',{p_no:+S.rvO.no,p_tel:S.rvTel,p_pid:f.dataset.id,p_stars:+st.value,p_text:f.querySelector('textarea').value,p_photo:photo});
+  if(r&&r.err&&r.err!=='dup'){toast(W.err[r.err]||W.err.order);b.disabled=false;return}
+  S.rvDone[S.rvO.no+':'+f.dataset.id]=r.err?W.err.dup:W.rOk;if(r.pts){toast(R_().earned(r.pts));if(D.me){D.me.pts=(D.me.pts||0)+r.pts;D.me.done=Object.assign({},D.me.done,{review:1});save()}}rerender();return}
+ }catch(err){toast(/limit/.test(err.message||'')?W.err.limit:errText(err));b.disabled=false}},true);
+
+/* ---------- admin: questions + review requests on top of Bildirişlər ---------- */
+const _leads10=pLeads;pLeads=function(){let v=got('adm:qa');if(v===undefined)load('adm:qa',async()=>{const {data,error}=await sb.from('questions').select('*').eq('hidden',false).order('created',{ascending:false}).limit(60);if(error)throw error;return data});
+ const Q=Array.isArray(v)?[...v].sort((a,b)=>(a.a?1:0)-(b.a?1:0)):[];const nm=id=>gName(pr(id)?'p':'box',id);
+ const has=new Set((D.reviews||[]).map(r=>r.order).filter(Boolean));const ask=(D.orders||[]).filter(o=>o.st==='done'&&!has.has(o.no)).slice(0,20);
+ const sec=(h,s,b)=>`<div class="pcard" style="margin-bottom:18px"><h2 style="font-size:20px;margin:0 0 4px">${h}</h2><p class="mut" style="margin:0 0 14px;font-size:14px">${s}</p>${b}</div>`,none='<p class="mut" style="margin:0">Hələ yoxdur.</p>';
+ const top=sec('Məhsul sualları','Cavab yazıb “Cavabla” basın: sual və cavab məhsulun səhifəsində görünür. Müştəriyə WhatsApp düyməsi ilə də göndərin.',Q.length?Q.map(q=>`<div class="q-adm"><div><b>${esc(q.q)}</b><br><small class="mut">${esc(nm(q.pid))} · ${esc(q.name)} · +${esc(q.tel)} · ${esc(String(q.created).slice(0,10))}</small>${q.a?'':' <span class="st" style="background:#FFF2DA;color:#8A5A00">Cavab gözləyir</span>'}</div><label class="sr" for="qa_${q.id}">Cavab</label><textarea class="inp" id="qa_${q.id}" placeholder="Cavabınız">${esc(q.a||'')}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-qans="${q.id}">${q.a?'Yenilə':'Cavabla'}</button>${q.a?`<a class="btn line sm" target="_blank" rel="noopener" href="${waTo(q.tel,`Salam, ${q.name}! ${nm(q.pid)} haqqında sualınıza cavab: ${q.a}`)}">WhatsApp</a>`:''}<button class="btn line sm" data-qhide="${q.id}">Gizlət</button></div></div>`).join(''):none)
+ +sec('Rəy istə','Çatdırılmış, amma hələ rəy yazılmamış sifarişlər. WhatsApp hazır mesaj və linklə açılır.',ask.length?`<table class="tbl"><tr><th>Sifariş</th><th>Müştəri</th><th>Tarix</th><th></th></tr>${ask.map(o=>`<tr><td>#${o.no}</td><td>${esc(o.name)}</td><td>${esc(o.d)}</td><td><a class="btn sm" target="_blank" rel="noopener" href="${waTo(o.tel,`Salam, ${String(o.name).split(' ')[0]}! bebiby sifarişiniz çatıb, ümid edirik bəyəndiniz. Bir dəqiqənizi ayırıb rəy yazsanız sevinərik${rw('review')&&rw('review').on?`, ilk rəyə ${rw('review').pts} bal veririk`:''}: ${SITE}#/rey/${o.no}`)}">WhatsApp</a></td></tr>`).join('')}</table>`:none);
+ return _leads10().replace('</h1>','</h1>'+top)};
+
 /* ================= router + events ================= */
 const app=document.getElementById('app');
 function render(keepScroll){const h=location.hash||'#/',seg=h.slice(2).split('/');document.documentElement.lang=L();
  const isPanel=seg[0]==='panel';document.body.classList.toggle('has-mbar',!isPanel&&['p','qutu'].includes(seg[0]));
  let main;
  if(isPanel)main=viewPanel(seg[1]);
- else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;case'siyahi':main=viewRegistry();break;case's':main=viewRegistryPublic(seg[1]);break;case'g':main=seg[1]==='new'?viewGroupNew(seg[2],seg[3]):viewGroup(seg[1]);break;case'test':main=viewQuiz();break;default:main=viewHome()}
+ else{switch(seg[0]){case'kolleksiya':main=viewColl();break;case'p':main=viewProduct(seg[1]);break;case'hediyye':main=seg[1]==='gonder'?viewGiftFlow(seg[2],seg[3]):viewGifts();break;case'qutu':main=viewBox(seg[1]);break;case'sifaris':main=viewCheckout();break;case'ok':main=viewDone(seg[1]);break;case'club':main=viewClub();break;case'izle':main=viewTrack(seg[1]);break;case'suallar':main=viewFaq();break;case'siyahi':main=viewRegistry();break;case's':main=viewRegistryPublic(seg[1]);break;case'g':main=seg[1]==='new'?viewGroupNew(seg[2],seg[3]):viewGroup(seg[1]);break;case'sevimli':main=viewFavs();break;case'rey':main=viewReview(seg[1]);break;case'test':main=viewQuiz();break;default:main=viewHome()}
   main=header()+`<main id="main">${main}</main>`+footer()+`<a class="wa" href="${waLink(T_().waAsk)}" target="_blank" rel="noopener" aria-label="WhatsApp — ${T_().waAsk}">${ic('wa',20,'#fff')}<span>${T_().waAsk}</span></a>`+clubLauncher()+mbar(seg)+(S.cartOpen?cartDrawer():'')+(S.clubOpen?clubDrawer():'')+(S.search?searchModal():'')+(S.pop?popupModal():'')}
  main=main.replace(/₼-(?=[a-zəüöığşç])/g,'₼\u2011').replace(/Club-(?=[a-zəüöığşç])/g,'Club\u2011');app.innerHTML=main;if(!keepScroll)window.scrollTo(0,0);
- document.title=isPanel?'bebiby — Panel':T_().title;
+ {const o=seg[0]==='p'?pr(seg[1]):seg[0]==='qutu'?bx(seg[1]):null;document.title=isPanel?'bebiby — Panel':o?(o.n||loc(o,'n'))+' — bebiby':T_().title}
  reveal();if(S.search){const q=document.getElementById('sq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
-function mbar(seg){const T=T_();if(seg[0]==='p'){const p=pr(seg[1]);if(!p)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(p.p)}</b><br><small class="mut">${T.taksit}</small></div><button class="btn full" data-add="${p.id}" ${p.stock<=0?'disabled':''}>${T.add}</button></div>`}
+function mbar(seg){const T=T_();if(seg[0]==='p'){const p=pr(seg[1]);if(!p)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(p.p)}</b><br><small class="mut">${D.settings.taksit?T.taksit:eta(S.city)}</small></div><button class="btn full" data-add="${p.id}" ${p.stock<=0?'disabled':''}>${T.add}</button></div>`}
  if(seg[0]==='qutu'){const b=bx(seg[1]);if(!b)return '';return `<div class="mbar"><div style="flex:0 0 auto"><b class="price">${money(b.p)}</b></div><a class="btn red full" href="#/hediyye/gonder/${b.id}">${T.sendBox}</a></div>`}return ''}
 const rerender=()=>render(true);
 window.addEventListener('hashchange',()=>{S.trackAuto=false;S.trackErr='';if(!(location.hash||'').startsWith('#/izle'))S.track=null;S.menu=false;S.cartOpen=false;S.clubOpen=false;S.search=false;S.qty=1;render()});
@@ -1843,7 +1998,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a],[data-
  if(d.lang){D.lang=d.lang;save();rerender();return}
  if(d.add){e.preventDefault();addToCart(d.add,d.qty?S.qty:1,el);return}
  if(d.buy){addToCart(d.buy,S.qty,el);location.hash='#/sifaris';return}
- if(d.fav){const i=D.favs.indexOf(d.fav);i<0?D.favs.push(d.fav):D.favs.splice(i,1);save();el.setAttribute('aria-pressed',i<0);return}
+ if(d.fav){const i=D.favs.indexOf(d.fav);i<0?D.favs.push(d.fav):D.favs.splice(i,1);save();if((location.hash||'').startsWith('#/sevimli')){rerender();return}el.setAttribute('aria-pressed',i<0);toast(i<0?W_().favAdd:W_().favDel);const n=document.getElementById('favN');if(n){n.textContent=favN();n.hidden=!favN()}return}
  if(d.slide){S.slide=+d.slide;setSlide();restartAuto();return}
  if(d.ci!==undefined){const id=(location.hash.split('/')[2]);S.ci[id]=+d.ci;rerender();return}
  if(d.q){S.qty=Math.max(1,Math.min(10,S.qty+(+d.q)));rerender();return}
@@ -1892,7 +2047,7 @@ function act(a,el,e){const T=T_();
  case'copyUtm':{const v=document.getElementById('u_out').value;navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{});toast('Link kopyalandı');break}
  case'remind':toast('WhatsApp xatırlatması hazırlandı');break;
  case'saveRev':D.reviews.forEach((r,i)=>{r.text=document.getElementById('rv'+i).value.trim();r.on=document.querySelector(`[data-ron="${i}"]`).checked});save();toast('Rəylər yeniləndi');rerender();break;
- case'saveSet':{const g=id=>document.getElementById(id),s=D.settings;s.wa=g('s_wa').value.replace(/\D/g,'')||s.wa;Object.keys(s.fees).forEach(k=>s.fees[k]=+g('f_'+k).value||0);s.free=+g('s_free').value||0;['cod','card','taksit','waOrder'].forEach(k=>s[k]=g('pm_'+k).checked);if(!PAYS().length){s.cod=true;toast('Ən azı bir ödəniş üsulu açıq qalmalıdır')}save();toast('Ayarlar yadda saxlandı');rerender();break}
+ case'saveSet':{const g=id=>document.getElementById(id),s=D.settings;s.wa=g('s_wa').value.replace(/\D/g,'')||s.wa;Object.keys(s.fees).forEach(k=>s.fees[k]=+g('f_'+k).value||0);s.free=+g('s_free').value||0;s.cut=Math.min(24,Math.max(0,+g('s_cut').value||0));s.off=(g('s_off').value.match(/\d{4}-\d{2}-\d{2}/g)||[]);['cod','card','taksit','waOrder'].forEach(k=>s[k]=g('pm_'+k).checked);if(!PAYS().length){s.cod=true;toast('Ən azı bir ödəniş üsulu açıq qalmalıdır')}save();toast('Ayarlar yadda saxlandı');rerender();break}
  }}
 function readEdit(){const p=S.edit,g=id=>document.getElementById(id);if(!g('e_n'))return;p.n=g('e_n').value;p.p=+g('e_p').value||0;p.old=+g('e_old').value||0;p.stock=Math.max(0,parseInt(g('e_s').value)||0);p.badge={};LANGS.forEach(l=>{p.badge[l]=g('e_b'+l).value;p[l]={sub:g('e_s'+l).value,desc:g('e_d'+l).value}});p.art=g('e_a').value;p.bg=g('e_bg').value;const cols=[...document.querySelectorAll('[data-col]:checked')].map(x=>x.value);p.colors=cols.length?cols:['#F2E2CC']}
 function readSlides(){D.slides.forEach((s,i)=>{const g=id=>document.getElementById(id);if(!g('sk'+i))return;s.kind=g('sk'+i).value;s.on=g('so'+i).checked;s.l1=g('sl1'+i).value;s.l2=g('sl2'+i).value;LANGS.forEach(l=>{s[l]=s[l]||{};['h','lead','c1','c2'].forEach(k=>s[l][k]=g(`s${i}${l}${k}`).value)})})}

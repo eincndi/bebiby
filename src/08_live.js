@@ -12,9 +12,10 @@ async function rpc(fn,args){if(!sb)throw new Error('net');const {data,error}=awa
 /* content */
 async function loadContent(){if(!sb)return;try{
  const {data,error}=await sb.from('content').select('key,value');if(error)throw error;
- data.forEach(r=>{D[r.key]=r.value});
- const rv=await sb.from('reviews').select('id,name,city,item,body').eq('shown',true).order('created_at',{ascending:false}).limit(12);
- D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body,on:true}));
+ data.forEach(r=>{D[r.key]=r.value});payGate();
+ const rv=await sb.from('reviews').select('id,name,city,body,pid,stars,photo').eq('shown',true).order('created_at',{ascending:false}).limit(12);
+ D.reviews=(rv.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',pid:x.pid,stars:x.stars,photo:x.photo,text:x.body,on:true}));
+ try{D.stats=await rpc('rating_stats',{})||{}}catch(e){D.stats={}}
  localStorage.setItem(KEY+'-c',JSON.stringify(Object.fromEntries(CK.map(k=>[k,D[k]]))));
  if(D.me&&D.me.tel&&D.me.key){const m=await rpc('member_get',{p_tel:D.me.tel,p_key:D.me.key});if(m)D.me=Object.assign(m,{key:D.me.key});else{D.me=null;save()}}
  snapshot();rerender()}catch(e){console.warn('content',e)}}
@@ -45,7 +46,8 @@ async function adminLoad(sess){S.adminEmail=sess.user.email;const chk=await sb.f
  D.visits={};(v.data||[]).forEach(x=>{(D.visits[x.day]=D.visits[x.day]||{})[x.src]=x.n});
  D.codes=(c.data||[]).map(x=>({c:x.code,pct:x.pct,on:x.active,used:x.used}));
  D.club=(m.data||[]).map(x=>({tel:'+'+x.tel.replace(/(\d{3})(\d{2})\d{3}(\d{2})(\d{2})$/,'$1 $2 *** $3 $4'),pts:x.pts,d:x.created_at.slice(0,10)}));
- D.reviews=(r.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',item:x.item||'',text:x.body||'',on:x.shown,pending:!x.shown}));
+ D.reviews=(r.data||[]).map(x=>({id:x.id,name:x.name,city:x.city||'',pid:x.pid,stars:x.stars,photo:x.photo,order:x.order_no,text:x.body||'',on:x.shown,pending:!x.shown}));
+ try{const q=await sb.from('questions').select('id',{count:'exact',head:true}).is('a',null).eq('hidden',false);S.qn=q.count||0}catch(e){}
  snapshot();rerender()}
 function viewLogin(){return `<div class="pn" style="grid-template-columns:1fr;place-items:center;padding:40px 20px"><form class="pcard" data-f="login" style="width:min(420px,100%)"><div style="margin-bottom:18px">${LOGO}</div><h1 style="font-size:26px;margin-bottom:6px">${S.signup?'Panel hesabı yarat':'Panelə giriş'}</h1>
 <p class="mut" style="font-size:14px;margin:0 0 18px">${S.noAccess?`<b style="color:var(--red)">${esc(S.adminEmail||'')} hesabının panelə icazəsi yoxdur.</b>`:S.signup?'Yalnız icazə verilmiş e-poçt ünvanları üçün.':'bebiby idarə paneli'}</p>
