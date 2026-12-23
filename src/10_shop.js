@@ -44,7 +44,7 @@ function eta(city,now=Date.now()){const n=new Date(now+4*36e5),M=MONF[L()],e=eta
  return e[0].d.getUTCMonth()===e[1].d.getUTCMonth()?`${e[0].d.getUTCDate()}–${f(e[1])}`:`${f(e[0])} – ${f(e[1])}`}
 function dlvBox(sum,box){const W=W_(),T=T_(),s=D.settings,city=box?'baku':S.city,cart=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);
  const note=sum>=s.free?W.dFree:!box&&cart&&cart+sum>=s.free?W.dCart:W.dFee(money(s.fees[city]??3),money(s.free));
- return `<div class="dlv"><span class="dlv-i">${ic('truck',22)}</span><div><b>${eta(city)}</b><small>${note}</small></div>${box?`<span class="mut dlv-c">${T.cities.baku}</span>`:`<label class="sr" for="dcity">${T.city}</label><select id="dcity" data-city>${Object.keys(T.cities).map(c=>`<option value="${c}" ${city===c?'selected':''}>${T.cities[c]}</option>`).join('')}</select>`}</div>`}
+ return `<div class="dlv"><span class="dlv-i">${ic('truck',22)}</span><div><b>${etaDays(city).join()==='1'?'':W.to+': '}${eta(city)}</b><small>${note}</small></div>${box?`<span class="mut dlv-c">${T.cities.baku}</span>`:`<label class="sr" for="dcity">${T.city}</label><select id="dcity" data-city>${Object.keys(T.cities).map(c=>`<option value="${c}" ${city===c?'selected':''}>${T.cities[c]}</option>`).join('')}</select>`}</div>`}
 
 /* ---------- reviews ---------- */
 const stat=id=>(D.stats||{})[id];

@@ -561,6 +561,8 @@ footer.ft,.ft{margin-top:0!important}
 @media (max-width:900px){.talk{grid-template-columns:minmax(0,1fr)}.talk .pcard{padding:20px}}
 @media (max-width:560px){.dlv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}.dlv>div{display:contents}.dlv b{grid-row:1;grid-column:2}.dlv small{grid-row:2;grid-column:1/-1;margin:0}.dlv select,.dlv-c{grid-row:1;grid-column:3}}
 @media (max-width:420px){.rsum{gap:18px}}
+.nav a{white-space:nowrap}
+@media (min-width:761px) and (max-width:1140px){.nav{gap:18px!important}.nav a{font-size:14px}.hdr-r .ico{width:38px;height:38px}.lang button{padding-left:10px!important;padding-right:10px!important}}
 </style>
 </head>
 <body>
@@ -1894,7 +1896,7 @@ function eta(city,now=Date.now()){const n=new Date(now+4*36e5),M=MONF[L()],e=eta
  return e[0].d.getUTCMonth()===e[1].d.getUTCMonth()?`${e[0].d.getUTCDate()}–${f(e[1])}`:`${f(e[0])} – ${f(e[1])}`}
 function dlvBox(sum,box){const W=W_(),T=T_(),s=D.settings,city=box?'baku':S.city,cart=D.cart.reduce((a,i)=>a+itemPrice(i)*i.q,0);
  const note=sum>=s.free?W.dFree:!box&&cart&&cart+sum>=s.free?W.dCart:W.dFee(money(s.fees[city]??3),money(s.free));
- return `<div class="dlv"><span class="dlv-i">${ic('truck',22)}</span><div><b>${eta(city)}</b><small>${note}</small></div>${box?`<span class="mut dlv-c">${T.cities.baku}</span>`:`<label class="sr" for="dcity">${T.city}</label><select id="dcity" data-city>${Object.keys(T.cities).map(c=>`<option value="${c}" ${city===c?'selected':''}>${T.cities[c]}</option>`).join('')}</select>`}</div>`}
+ return `<div class="dlv"><span class="dlv-i">${ic('truck',22)}</span><div><b>${etaDays(city).join()==='1'?'':W.to+': '}${eta(city)}</b><small>${note}</small></div>${box?`<span class="mut dlv-c">${T.cities.baku}</span>`:`<label class="sr" for="dcity">${T.city}</label><select id="dcity" data-city>${Object.keys(T.cities).map(c=>`<option value="${c}" ${city===c?'selected':''}>${T.cities[c]}</option>`).join('')}</select>`}</div>`}
 
 /* ---------- reviews ---------- */
 const stat=id=>(D.stats||{})[id];
